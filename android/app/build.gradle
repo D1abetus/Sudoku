@@ -1,0 +1,54 @@
+plugins { id 'com.android.application' }
+
+// Allekirjoitusavain on tiedostossa android/keystore.properties, joka ei kuulu versionhallintaan.
+def keyFile = rootProject.file('keystore.properties')
+def keys = new Properties()
+if (keyFile.exists()) keyFile.withInputStream { keys.load(it) }
+
+// Pelin ainoa lähde on web/index.html, joka kopioidaan sovellukseen.
+abstract class CopyGame extends DefaultTask {
+    @InputFile abstract RegularFileProperty getGame()
+    @OutputDirectory abstract DirectoryProperty getOut()
+    @TaskAction void copy() {
+        out.file('index.html').get().asFile.bytes = game.get().asFile.bytes
+    }
+}
+def copyGame = tasks.register('copyGame', CopyGame) {
+    game = rootProject.file('../web/index.html')
+}
+
+android {
+    namespace 'io.github.d1abetus.sudoku'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.d1abetus.sudoku'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    signingConfigs {
+        release {
+            if (keyFile.exists()) {
+                storeFile rootProject.file(keys['storeFile'])
+                storePassword keys['storePassword']
+                keyAlias keys['keyAlias']
+                keyPassword keys['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keyFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+}
+
+androidComponents.onVariants(androidComponents.selector().all()) { v ->
+    v.sources.assets.addGeneratedSourceDirectory(copyGame, { it.out })
+}

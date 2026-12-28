@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Sudoku</string>
+    <string name="old_webview">This game needs a newer Android System WebView. Update it in the Play Store and open the game again.</string>
+    <color name="icon_background">#FFCDD6</color>
+    <color name="window_background">#FFCDD6</color>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
+</resources>

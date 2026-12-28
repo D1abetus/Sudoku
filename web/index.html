@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8">
+<title>Sudoku</title>
+<meta name="claude:search" content="A sudoku puzzle game for phones in Finnish and English, played by touch. The home page has a card for each size, 4 by 4, 6 by 6, 9 by 9 and 16 by 16, with four difficulty levels and a start or continue button, plus statistics and settings buttons. In play: pencil notes, undo, pause, pinch or scroll zoom and explained hints with a waiting time. Pink page with a white board by default and five other colour themes, shown inside a phone frame on computers. Also: number puzzle, sudokupeli, logic game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* Rubik (SIL Open Font License 1.1), supistettu pelin merkkeihin, jotta peli toimii ilman verkkoa. */
+@font-face{font-family:Rubik;font-weight:400 700;src:url(data:font/woff2;base64,d09GMgABAAAAAFCkABUAAAAAtJwAAFAwAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoJEG+5wHIFSP0hWQVKCJz9NVkFSMwZgP1NUQVSBHCcqAIF+L1wRCArzZNwBMOpyATYCJAOEBAuCBAAEIAWFSgcgDAcbSaY1zLPuhtuBZXfze5aRgdyOKm8ez7NmI2zYOBAgoxtL/v/Px8kRtXzNHPBMcGYqGt2uUV9HD/5mn0IOrIT3Oqgz50btqe+4Fs6BL1RIRQl2sHDfZP2pFI0RrCAIYqNQmcaiwimYKuoHyXdrcUvsLDj2TGpB8cnM9iT5eIWiYgOCmBoriCiIqHPdwoiaeEl2w0lHl/P+9h/vC25IsSkU1DCiREerwpKDTQSxBRFr2I09YfzTXxg9ySLAnR6iUcZ6+vD8Nv/ce3mPVMl4FpONKJFoMVfOMXQGKjNyxo+ucHja1H8HBM447BANfpgGCARI0OAR4pUsbZJ6Kv4lzdRrX7w+6770L51p1SdWzTqruI6hJoDgnWgdz9Pv97+197lfQlRBSmZookk9iYZIIlRrFjKhEKpnGv3x8LT2v3PvzK4/sY8ksUwIbRZLmUxJhEz3DPn5gJ1fLyv7Y3dHyTfCCcdeVqequCsldq7kGT7P+rRL4DT8tI/gbY0OXCNpA79AlecX3PJfSM/IhTPrjDkhnTMxZoRc2Be+cdZZzxrS82Zh1jPSEM6MGVk4Nb4x41tnfGPGmZELU+0hTu1kScYkJdz2gOAn5D4ObbfrHpgG3HXUAUO7chLHLFv8U3+P3h/KTHjfREIeDnJhpZ0aFqmkBwvYPUnnlpLSFYNzpXbv1dTsA/IA6AgKGGq4TXK06e16E5etpA3gh4V5/y5kJ9UqM72rTPiHvH2BGQ8m2HlSGnTRA+Vgg7o0KWH5XBSUaVh5mA1h3FuWxvrKL0MQ2GcP+/v/LX2ler5us7YTXSlNLKW7NEBM4eys2+q6tdG6VSlNf9z3mIfCL61bF/owMUpDDeMQwENYiP8YS/WfDbuTkTdRJzMRJiwN0puLJC7ieCAlKyskKVSdClVJwrZXpmbpNnDkgbLkGRlLVIn14FueTGycyd4E0fvZnQVmDRYEQIcFaBZ0twQJaQEQ96DTwRA6AKT+eKTMifKOcn5JHHVOBhT5xpvQGJt+kn4QGR9kH4SfROFDqf+pnmWvYx9kmmZkRshX0XVU6Rr3e2azdYkzspBLKGdRH6GcNX0fG0trAd1SJzZUTLzWnjeMTS32LNlEiZYo7zKcNfrLi+e8x8SoM6AhSOXlDwDBqAF1AAC4HEURcURCBlWNY9Sk3bhd0bNJACHCksOXj3Ag0FLdghlZzhryH4sEZugCM/AaK/RW+NPoVn3TE5j+JxGAEgWYAcciCGRlYRZAQOTjbwiGEyTDA0GUZEXVdCOdy9sFx/X8IIxYnHAkYEJF6d3c9nd421/6/Htq12j1BiNlslhtdrfH6/PXBYL14YZYIpnJNucLpXLERqdn2KoXgUMQwCGOdaI/iREByBQdS3TseP84zDd9Q4LzXqNqIPiItRSkiQBY5YjilmxL0kLy8LahwExQh7V3+gEUQ6kRI1uZ/8UARGQ+bjI7UBKEBHWuAuDWxbfVEDtmJWRK+pSNGlMxb8FOizaV5asU7boVZDf7cEdv/6VdeFQVxL/ix+MdFcXZnRL9tmMWgwP9SGQvo1KQUAZqn9+BGD1v+0dPndeF6nTUqznavYt96NfsDyIuxfNclrpr9absyrdFO+lCmSwfq7pqq/PWmnxKJ+LCXXzHdKUoiJ/FCfJ1RZp7E1IYrpIcxptO1XzL6du13bMmhhJuRn3kpymTQhuh9J4JqR81BTljBnaKFAqM6SdNDucalSHaGKDijyh8GSv777fS9sCuuB0GZBYY5LDyVjlQnZHA3BSQI+jRQatGF1emW4JIInkZDyG6CVXBAldepmq1s56zUItkNkC5wEEO1ytKrM7ru43KgXTVZBEpUamsUkRPW6WPMORTEwIAU/LYOaMGtdipL5MWyc2AbUEOheETy17tIjUqea2H9cEsw1yRKfsovxs1RKGxGyqz7ipGd7vT+gAQWgDWLftpVJZTNGRplIIwUxkx3K9OzANwLVRBKy6jCoRd0n5aR1Dyirn60rDsD9eOKEejMo0BKj4YoYe53Q5QAa2tXMniwmr0xkiFfNiuNLVVryAynYx06dKQAQQ6JjGR5KytqJwQcK08h8Lxo34hWFtAtHZ/cfmtLZF+QkAhwLgAyAh0VqNqtda3N/mOUq2h5tDxpwDW/hqUDgRDdQZU6hLArKY5O5v3ikoLZPWd3uisxQowVJEFUAW7kYXykNODs7wW3LWC+oU2lnYdPuFtUoVXAbEiy47LICvVbacMkN6YcZmCjmrGS0Zq16x/TKdMMV0QrcYD+pvE8CTAucBgIkDbVMBsMwGfAzQViOQ9cioUGOF6GoA+/YlluEvRbT3keNlqKyBI0LJLWzPDPsCxb4/CvkvM72M5TiHx3RQF62aIHhLRdhlKNkSFCgTUoV4NgAj0Zno1CksyEWKZRDgRFHyHOWIbK1tyCKmGMyBVpmY0h59zntECxJ0sWgSPNN62R6impqNjk8TgHMgieaDRSjc7/GA2XwUW3f04hgSAOHN/zqMo3MnbgFf9jt/zzdWPXGiKqyuU3Re5bIqrz7njfkvJkFXHvXfBtStaSyULuzX+4A2V+L+L/OJ+xm/vOeP1Nw/Ds+HhuaQgoFj+i1vpGTEg3NnrdFt1kCVJWKx86lYbzoeTXhcBsF0HQJKoCPMrcVtrja3SmgoHBB60+2Dw8r4T9CtxM16nOJWluu64hfWryrUymzk7Ja5KJZXpmroHuxl75dAx3B6vTNHTqlTQbJlS9thk2b1cymfxfvHknl53qNCCFN6yUSeX6IXIOot9rV25nWFnn6MpmuHH3Pfuqf3JfdH+wr5j/+fetXcfFh/Yw7mD/fpsVr953H/ET2lfLT3PXnfdvjzIenuPQkEOZPvGbEU27qzU9roa2nhj5Sptapxbm2SxaW2z9ZcqtdRK/VWDSTNXcKWsVESeibJB+ZHTAdCBAeiSvyJFID1+UP+dM+TTP9GI97l+2WfH6T4Rs5dig3VVhJ8cLQpgCzGoTjaTcuqZgxxjofdNVqze3BQARMMgbCz3Xubh6XH7Mas92Umf3p3sR+P3fjyYqEuxmMA5pNs65i+XxZN47WZWcymeU3TTgLW0av2arU+xZYyflvBllyiVXDzKfbe5AoQiRJo1Mm+jwtmTgG0LzRG+9UJRBFud42cApKmCn34dVLnUAG3UG41nMRmnkSUof9jFqeMACKvXMZ9JPRp+2IidB5xx+EUbFl1mpG7qez0PyiuWD+RnEVAw3xniDT8BhOm2V7PqM4soHq2FSJ2oFuViyKLE9bJSoqqSBCmkkYl5lmDJ3CZF6pOFleVUFKj+PrUd0rI6gNGqGgNUPgI61+6eAZFcZ1v6Fz3T85HVusDscsTXMa24X+AhonaLHOuqjm8otggF5S0vWE9lbq3H4/bVzNv7416Pu758v1QRey7kqe70L+GuiH+7gE+viNcXJ0oFady7nYx/8OAKfuskPGj3aOlSa6bxyKwEuAO6urMt9foI7003CmA7FTzx3GMim47Z9OhZwsAPrcS+ydaOAbAbVTkIhFhncljWUwVqQHPuHnaEvKx8qIBsZ2vcdtwK2O4LOB8cRnHKQZXc7SZ9GMLc8jnZCwo3+YoOgIqH8DAszrDn9fSWg+IegGdACib893Sqshm6X+Gr2102GQqq+4Rl42N2BFnKfBTwCc1AI35CbC7y6RvZz4yJ+xJXuD0/nys/iZilTZR9Pn/aY4aVML8g3Q98un2aAuo9a9OzsX8YjriN7sln0SHLZoocOfhhwdcM1x7Tf/GKYBoMBWVUYHubKbPcxlMOLEF8rbtjTSYYS8wU+wGaIZsnInyzT6Ngq3M8X09JW4qdKalyqRO0zXrFVrL7GWaOG4Qv1/k79erzgRoSG1Ut5/wAmoI8lFsvBY+8MvlAflaBcgXxySE1AGFux2vmTeMqu7JYC5k2jiLrqRiRxkFXStRTEpBCGpmYpQ9jjq1lvu3HB9Nsm7xy2J1Gqlw8bgAU5YO05Hmj9JHV+8H92vbmwSB7quzV1Bu1XmOAytkleYa2ksxenYNo4Hco0DqqnRjhitjMnTQ7AGvieNYMpJgq+In9TpVLDdDOojdSI2PgUfagiOe4QWCdIq1H1j0N8MNGxsWc7ZFqnLDiTD6igLgdMgsWO3xLBtBrtWWuNGbYDBJaSgJSSCNzNhukzqRth0fmZ9DFloPavMioP/21MVS8TPT6NeCwtSQifq4Lon7M27LIvOZxX0PQdgBf9HCyZem8WYxby0o9i0VpunWQW22WNJm+LO6BKERklC/Ug0s241V9UkuvjG4/HNdAg/vsmnr4krMta9mllJGXpjG3AHrj/9CkNSUz7OLPdtX/+xkCeW4wYN+GiCXAiD72bUJ7njQlVImOPywU+Gt4qKO0LZvkrHGwTbioJp2/Vx2kwXZ1gl6dx9ZLXzMFUxDJuYLEtWUGKr7YELfMw4aM6ygEoe0kKDuMV7DvWD/z1YQSUfZwg+wf1BHJuMZGCAddBFvOEL0D6YDcivUngLwF/FvTSLSgLcaOs6yParr2H4sxyqZ/ZGN8pFfTjodDopB1z4r+2X6naQXk43eicaXbKAP2E4fAoaD3G8UA6hncFeGRtnAtyEH7nrnHMvejxk4CXNsuBqqpOIzvLxzbCj7Y0uRDwh4K7HQH454Zk7EWKdWs2rhYFeecCgIp+qnhpFIrpBYw8aFeD1zj7oa4jp8yLv9xUIuY1nJmbdha6rURPi9mlIB51aOKM9jGk2HPmmYdlgJWP7uJTadHs+N4niNBSOuINq6+RA05nPDKlxRgT4eoFsN44EojQ0PjlHzX9/pwWNYsph9Faii0UaSzxgCV4YR6BI/YNUez38Yts+EPYNIIs0kSCfr/jc2pPZLqFpGdY6cNMG7+s8T1veUg+oUjDiBiSUmq4KtqpcqlBmib9YH3hsEZ7mWEaFIwNAey2KCxamf3fyxHWiSECJrZybyiQc4EL3wKCGYPBVauOYgzjcBmMipupcZgUSVcFZwHEwVBUJ27h0MEZfUeDLTF2LkVMBgks0asLWxVkkGNrELvWvwqR//VMydEwiCHu05WIjMnXbjMehxQ+KwhiMY1mVXK4AFliPV8kNTn+/2JiTOJa5/Ii0u6UdEtIIQ7q9aIYkoATARKwIYGNj6umUfWFSyBCWCFQ4n2sQxxc5xHoP4ZaiM6IZPbV3KLZT4vf6Hjx/QHgZryXmYpu6Fk4KM00db8O3ZgQPh/cRolYKEelXNXsFtIRhyGLiSwoYJXCM7n3EhkYb3yvbl62JigAMELHIGTAcE8Axh7G3ZuJytQpjs2YgwrFBH/sAVxXKzmSQmBkoAU0shMZmDyHN5cKj/8AdV3hHuu3vnAKcxQ7RV+pMxCJZk0Qz9JG+E/eT1KwGR4gZraEddxAATWKWI9NFNDTqcidXO+jCfJm+QD+VkFShTEGCJ3abORV2IL697aIiB+FYW58Ecc63VxvMCrpCRVAPA8VS41QHtOH0i/Y5LJiLXR5FWcNfPKZLYvy/oPAt4uCAQPS3xOjZ8DjhphIu1UH/Ky8hEFZPVQwP/C0phChZ/ZxP8M8Sc9/B9UVCSJUtIyTUC7GBiV6cmZqKjbmj3Q2jaGxZ9vuxgTiyA2KSoy94/F7YYizQVVKGL3ingrRlxcmA2fR5xIIj0jI1eValBDGZU4aogGos3pvkcPmYORMY5dhxs5EqG1TsOc6g8cGuBOo1yfXr/7s1zbGn3RL6Z4ZfFB/GwC5Qni+0M6ZhdGKNdcFz1/vU6FFg5sop1/PCaVNnEh1RL1kiRS0jKrPwJmI7u1WquwGdyTPcSWEvZxEe+4EcdDqcfnEQNJpGdk5KpSDWoooxJHDdFAtDld3jQ9picZWdX86MZypQuE4KFHNYdAQM/OIoKp7lbJhNsCyCuQD+RnFShUEOshkZ4Uxk1lpDg9actiIaKCSHoIqQqVlCSYlLTMvKT1izBLJAlth7WyRcAAG5wqohyfpQ9YLKqJNeGcwG4m/pnAcrYVCMGDkAHlS0IjZHYrUypC8ihEhIFVoFDB3Ec3loWmYUJVxyfhldMBxB01eRQgjEAgEEXI6LNBg6zG1AKL1JYQ4X8ZNhQ1woN4MBjCmQmCO4sKway6iGbjEM0VkA7oWACchI+7mobKgQBQiGKfN6ijOxMPPZmVKG3wXgztf0Xl6tIHnGG62ODNnQGen5Pg4ufNOrCm6jaquAn0xBNiEjJyVarVUNLQlWuz1JAFYH3o/rlJg/+tEDTv6zJrcnTcBE6tkW3SNQoTn438moTrb9ZzyW1UWb2SPcb2ijWhtuCGcrlq4/z6MXGSK15Q9XOyMbwCVxDTLr1yopC0j+tkmpU9DEuMJ+UT5PR+LdhGMJYmF1k6lYDahozBhe7PIe1Q2/pq/c+a+fzdntrGl5nxrX9ZBj06BJftzo5F+WQuC9PSFaXtaY4osS47boRC6PL/QGC6KZrOYyVRtWM66F9Pjo97nJSXswNrZ2pGKQl9FsRcxo2V8T7/mX17bCIoYqYNeuVA6+9CZdig7B3XSLDX5u8EC13cTGQj9ATmdm9aUT5rWwh9st567Juf0oRtHBE6XYps417ncbwcVVoeT+W3CtY9cvbq9BkpsFqo7USeCP/rILWkxU2vILfC52v+IF7KHeD+zQhFnh4kStkRZhbM6Hoq1pt1+IjIHBEUScrVd7Xm14lTqRAfstngd35SaEur9aVLb3M8cFaQFtvSu+jkSed+EgxetxF1aOMxp7vLTuBjIlZ5URdA9B9LWhlnOdsuwn57IuNimZlobJjPXl9yUiWZ8Xsm4+wnlZOxhqQgNKQXw7ztk+gk7pVrg2j2BD7DraenS2zDq4pZ03g3G4nNkwK6SjBIdmVlSl/K/drKk6+DOP4RjMWIEJ2/Mby1hVckvR+YSFBry18abLzrmBWGdzlP4E29cZal1HOBOK8C8Qvupw0xz8cUvjAjmvqZTA0nazq2+BDbZZspEgvIqMiO6YShPTO1idV898F97pzezQh/JQLIWPF85vKskRx9idVl+sV10fniLdrT6iVd6G21H8EhsaTUXhsrnP9MuUuMgsA4kghYR9eH3y//ORtZdatdWu0nychvza8Hjk1XvKnUlpx2jWxT1y5Hel1VcJN9emCUZI9un/RbwjORm9vxxhFGjLb+0XxUaQnvfTry4Jjr2FuBYWej/Rx7mdlR2O/yl76SOXoS4682mzlHvf5W32t2ZWqWeC4erY+mNxf7Kbw0i46STFTA+5cksk8Se2baSCbTpiH1yFZC6d4c4fX5UW5HYqTNGNto3VsjPy+7+3+5/MLO4t0fptON4eVa+ke2sXzSluooZktpxE0saaF9iFZGYXRTaa16yFLvMWb21kB8SB5h8drE64vExRIIfIZMh7yF5GP8dg4p1K2is+xXxrKEmEyinpfWNlprLrhWpQ2Z9UFLRcxXLQ2BPpKj7GgkUh+4hiCMlBiz3Myl2mNoSiFRw6nlKbeOCK97ycEbMXYPrceqx3J8dVmTxwR614sb5EXjfk5+HkyhvNVgmLB9Je7UR270Ub01vmbdPaJD6B9/LqbU5M3/lvcCO/BeTAYJK+R8WpPxcyFOoDEzrQl1Zw5LPCcN9jhWEJ7NWUiMC8ZVUlcH0V/p5KpE5jFX6v1crzkHmQNSbpAnnaf4WHqYyR9QnYoearRtCGisR8628nAfRbiREBtMNLFOh28yLUhjR3lf4V871U8oEF9aRVPqeob/yrqm96q1os2cDn0J2cf0TkX6QBGeavhzmuTpiC7sR3TMF0YpEAzAEWOk1HhaRkrmzxvrWDXTa0n9YjICvz4yRpWJSaPcmjJvURahu0g6G6BgIAKoAABTqyoreQIZGVUzVa+rARpmstRsU0OOU48S615xkBNjEj/QopWyUBK+BOgAelb1CPnjpR0b2qi6Tgw4AfbRUY3V8ESf+wTj1uiJCYFiYU01tPiqvllDh7vflKH09m+o6oEYut8QRdE9Eb3uVjGQGHRipEiThVKWBYL+YobRUfVQFrr6K/7F0kBggjhceDSGNOtRNl1WP7c6eQOapJTITNVIKiDEyC9BoU+UTZWDEoWvlppBUjs9uzQTkpWHj5OZloWXXD2VMBEdymkYKelIVJUhxEM3o3pxv+fumnDdYKta+p13BEK38G4BEPTR/RaL6u2FLUPLhuDjAMVLMiX5+XYK3dbbYKNNNuuxRa+tZs2hqKwuwLgJMiIS5JEI/TRHQcuqTpMkpvEm1VwngW6ko9Ekk3VtaAza2r7YEcK2mY83+nm9/HsfBf8G7vzBYVX6ycBANBZPZvJMd09vX//A4PDI6Nj4xOT0TKFUrTc5XlZUzTBtx/XqrRjwjx7sEIc6zNGOcawTne5cF7jadW7xrp8JT+piUY6pVCAoipLKCK1QzXMoHhILUaNEJJFpHIiDOyq2qVQqqUoqGlNq9dZHdWyrQiGRPK57Qq2VW436Z57/5OMPD3/sYWvkieYHtBb98W7g3ibOmkdYGnAxfC91GkdHDWP3Y0/JnsRqE98O1TMVck5DxQlM6W9/XXdpk/aZUlefqijI6/qnCGEsCF9gdGfcOKBvsh+wnk5Nrggm6Hj5A4Fh/pexz4gHqbdsbOPdG0RH4+A3OTvoIr0XIGCIa2RAG/mBBvTFXc7KAPjL14TMW7w1JSu3qIIeQ6ZvvQBVbOpGUjQngi4+X0kG+TXfeaL9mXOyneeZ4Ftgh+pRpCNSACSSeSTfXACqyj6t0F3YQhj03XLmMJovnHvKloQudjPXiVCKfK2GSfrlRXxicjYbMGbR3vZ3occc852rAimYBNtqChD4xeX1GFSxZB8XetRR3w6XCcaVsDqHNXGWa5xk163n8m3jpfF//NP5BkC0Qbd6E4pAYJoH7DRsF/tYtjiRf44hu+ozqqSs33Z72t0eBi0hpo2YsbcdDmA3acWUvajthgCUKEJLTDLCXgmUm3lga/0gSGCeb8BbGPCfmrCnxLkRBkDmgdHUkIVy/N4GZ2wAcBCoLARXgeYdGAOADYCCo4TO2FFOgNwZiZtAylP8oUQ+JFmy4lGSuw2JBrCU/DIApJ00tY00myU2ZXBKH7+NImkwgrhJQl8b0nMNlNCqFZEiREvWIhGZWul0aLQ2tl7o0QstmN0npLhcGdfEjVEifotCUUftxhnl2nSu3O4JKEipO6Sl12u4cuUUJdQdVMdpv4v8VzFcNzeTYzwk9FdVGwzKZMnN57+x6lT2ixHcgl6v1NYa5XKR/KHrV0kksgi3oqQwxXKgYLmuqyhRm2TbgJEItVVqRDSpvKaasciZKPbTqNHYEdCG5x/MpIp/GDVmVg0hEaAIvsTmW8HRjkZxO0QpFo3VKm18yECZ4rf71Sa92t7JzIPrfdjwgxKsNvAbPm406K8T4trWDMSB2wbCNUTAn+K45GgHiUNJMsGWH3jt6jq1q0A+BsEOElEIeDIAPGgDgRr/x46YqAbGU0hAkxCKtUe1s17SckKcXm19BPUQBb5St2vqYHBRsQUm76Ql5JNJjFlMkp7piNWYmCbVGy8jYXlmOacYCSqS6IfYgevYd3c2iVuB7ZCX6/lNH79b2AMEJKQjc/fvXbVVS99tozh9mm4plgZmZqprT9dBSy3NYEB8S1JJ46tZOXJNWT3aETDKbZZdxIXWyQnaIH3D3ApsNpnICri3acAB7WyNgOMmc+xmJ83ZW1lL2VFSDhicJUVlgRUgMmailVQ6O4myx/agfxfcI9fCMjNI7pieWZuWrieyAVQOHlMBTnqbI9wCijpW6V0MgqNMyRrd0pC709Siz9pXPCHtHlrSWfu7rwEBiIDQm/ebIsCj+YcpemGn3wocYIHNb+phKKYbOa53kn2O1dZda1QVkpMGwf60zBGsek+oiaPTtvU3JW8CCHj189P+JtdRlbc3gfHsMMxaYb/fSq/ZFRTUeFf7+Ml+JNplwYGJWk1744zNINm/f7hHhWKzAMxWHR/mjPNgdkZoWQZmrHmj/b3t1LGB1x7YSRIMTyLK93i11yfsMyP28DsCpktifne8WOwA4b4oHsMgpwgCLNbGzLXlBSYWc31CTswvGabvjNHys3tS1FyIEB7oC9MRdIG5z7y4DVLMGpW0VMVxl6G1X0/V5rg56dS5olTIkpPucD1QQr10ZNMTWdcZNepeozKsdZB4YlKb8JTe8dYgdRLRtjM7LzEYpDePbt/jzQFie5zeWU8dv9hALLVx5LV1D496ICaV6Hj2FWiK5JRkItFxPdhWJ00pbtluk6QLkiPiapOYolpMwwZZuv9k6E8lhibpW1KLUF8mh1N0WWlxUVohmVaUiojEWoojRjCtaZzEw9YEWWYmjU3p0yUtSGdrG2xrxCI0NZxfac7cbGuFe7WdN7cAhyvkeTTZSalTx3Y9E6kySunS2j+cNcpYZp1N4aFjrcB6EU113Pq97xXqbRoOcP22OsMhmg4NDy54jghNe52rE3WZb74CNf4QIDkUDCcMoI56p7u72azPMt0joFdz9wYMmM1TQqJtaIgVUjS0eKq6gxxTBNlkMIKort4s6amJK6s7P/vDpomJgzuklN6p8H2Pj5nCO02JLc7q2hEhjIUB3uH+K4GYK3M4X/fTgXlMCqsy3/5+ATt7schxkAsr2pRezfItcsymZEhv3rQ+l1ngR9JQnEJwr/DQofflTWehJBEec+CIot7fv/8dmogDLBGZz5xaJooGj5R62+0i0RtqNAko3ijOmeUAt4PctD1s1REeqJ4nspOKl1ZQ3W4qQzJd3Gg7J2ZoPckK8b3ohb9gPvLmM4h69FZ/Mg68p/Ib6MdKxX/oxRnMqA4TVnT+kPTM/N1mobXW/v5Kex5tm2qjR/sv7VWOJB7pMBn/6DPa2W19zPrGsCYmeuGwJ56nY6EFMLF3U7fsn4jkG3lKOgDwB7h7GGc1qr/n2Hr/GCTCcOdiKxTBeyMjFCQTFuMlKQquoySfgf8cvFXNPcVfcyNoCjQqcyk1HAw7CEqNwp4/5EbRdLDGYEy1htfjen/3OTDbS2X/+dQFif6Ymau+zC2k5w41QTc8mbZ5zS1Xzypj3mYFQ+zOBLgQMq/8my+IDbNO+DRnIN+uD4W6EjZFffPw8BO9bRLmsfhixva/U6V37uj9q3iK0d2wYEQplSvedwYfYUcb/Oet7pSBaYuHdfIV2tkLhf1wj504G7ipE8p0IjM3+s+PJpnY/E6TF0vrNacVI7nyYJJZ55cWFtiM6HK+XWNrPJwnZeGJo6ZYW+PLCl2XJkqiMfyLJeDs27O4CaCkfo4tU7u3UWuSEWumsZS5/DqbowhEv3ENqaBcN1biAyh2iS5trbje9vswZRM5er/LXNP1OlPt6uO/LPH41ZqGmRLEXJXZLxeCeXKtRcctOe0CYOZfRfv0Lr3I6uZ6rHS2YjdGTSLV8Iht6kXKXEoiYWxoJ3IvtRMqXMJE0WK19vLLpoLwdRffiyr/93jfQW6fQ7+VOZTo3Sbd5TZXXNZtD4YWNnTGPI6evmDy6/CJXE8x0lAp5E5E9uU2NIbDhXBuH4hFehekA8tpRXgySisGVixI9WYGqGhclRPAnyEkvEPO7xpurPTOHKSP0FpoVfqIcvZWGBkx8h0wiXwGC1ajCTRFBPgYHZm5R4NnGSjhKRzqdS9dXD/0anhbpc9imgw2su02NjSnf3jZxlfuoViKcdCmSfcyf5ZnkOlkYdHY8m52yp3SoHxNFZGORU2RpbQiPg2nlSJLFjdVU/2m02cY8BuoCFlW/+dzpYZI99yp9BFaN62bPm9uf3d4ks3fl/W+jO5ECWwcPYqNY12V6PJlCYrAb9KP6Uf+aeL5ZrNzzCmU6RlUEvx8x0At4q6Km9zGAolsQ0l0K+x1lhSOrp4FvaPz1/Dc+E2uw8axDaXA0plNbObAcGAeOZcLj8NwstU+lKvC5T3lceWeBKWhVz+zWy9li9FdKH7DUnQd7ev/f/N//qOohFcd1VtLQ+dxEX6iueBVF8KUE850QCNeM/uZnkJ3oiL0Ud48twlzQTmkbWF9wwraJLyE0/oaVywKl0pRr2kF1KcoKaBJ0RUrCmgNd8wdoi9SJBVQ0dffZQsFCeUqrYgncaNh3hCrmF/Sg45gbzIpSDzpz2CJxUTdH3YW85kMf6d2fgjEcezH1M6dFZb9GE8lmmLdQOvoF8PEAsYzn5+x78BgpTwlzf0rz7C6H879sfvP+F6+CKaBcUh/0aY7x4ETaRnxhluU8DhColtZ4dUt+sb7utMR05dTnDlxWtTrsqQCXn9l0JkLd9a+cBpn/REja87KW/riudykUNT0XLcxLcqJ+53OZKAh0j7PBth7xH+UODmYkz7bK9eHM3kW0I20LAg3rOxfrXvNupHhGT3dEhhZh+1Cxcu/uj+ycn4YuNm38mcfCG2NEN1CPzmwtGnWo8LYR9bM4VsEjuGf2R65n86ElukLHItCK1ebJtgi4oypQBW3Q4DugZh0ibV9hnPwi+EH/rV0hS/iwGP1ZRihc00f1PlZeloJa0PmE/EH4swGlug0kOU/HTwbV4kY15WN6f3qZeb0RhbwoOPolV8UmuFZQ7L+Gzg+leg5ID0MId8Ursg4WxzdiZKc7bpHHSt0AK+sSrJ/n37Y9YjTfgBPI64K5W6yJOe0dGJ/Eur88UjGd/3VEsHF/4gQzTtSck+4UPt3paq453nuPXW+9npSss6Rp2ytMe0orwVt85s13f8EdUi0YlvlRJTW/9z0xGjFHg2Xze6UuIoRMgJzqEQ1vXgonPAq22oxrDZD6k+qcCDt1RZZhIuQqCspPxAi6f46zxCUJjwElPEM9tel/QWFag2KnEII9JF8NmvzJ7taaZP4fNqkrtakP2vL5h9BCeQUUnMLWaUuwKX1FbM7JarKCRkhF1XdqYq5Plqxj05w+TY6V1Vsy0Mpv6YCEy6CpS2mvMH6pHiICwA8pH/+71iDhIdgJPxDk0ON9Ilr8C2scNBd6DQgoQpDJeVxWR9VZZ54AeMin8HsTzLrpbttUYbHUM44PJ60Q1/2gLWycXRHd8ITbmh3yC5pjlsbfLAonz/r9z1w73pgh7yjgH8q3qN5h0sgpxEC/m/DlC2v+ALNcmM6llpVsUU/IDYqjQyxegt2oDtRLrobPRtvHJra0ImFUn51RUJYDJsjJFvW8E7N9veCNZ7sqbdNiyvmpxFXij35TEdPRbx3gSEvnr7J/nTJF4hsRHdG2B3chQL6fTJEMcyT/qaC0b9FsFOSj9samG3uLYk8zOW+zzed/JAjQLYgjNyi24PCa7t8dSiX88Gpm5+7KHFFzvUivSW6p5Na94hz0swuT72/3eWaktXd3Ki0yZA9o1edMWWbpPMUZdCO2yjDdoGchtiUCMlODXuGaok6Aop7BrWQhXGDRF+4WgvxpjKhdGc3rZ2wEbRqZ1faL+miVbl2YzIw9abn6UfDZZM7IW7DCD2BpahENUfYS8f530SMWHcTO+k5aS/Y9WZ46dZXTO6EqE1O6Al5ikpUy1kfih2fTARTETYBrPEFGJJOOU+Ug5/QeAzWDLNGUqlI3X59UK+0cE5+dTqC3mTVMO8ffkfVaIoU7XbFV82miR+aXEvUOqqpZIm4k9J/J8L0I8GBV/v/Mv6lKfKMUTTSKPvhTrPprNFkS3SZAPCNi/NOqsSmrrSJ27pNv4FG/Ubnt9rrZlYHAiTZVW+ZHtuT9q0vZqqXbN7urZ6zAoaSnfvfvkzt3PTKQnpkDa5XcsFx9qnCsUgg0Fvxl7H1wjfZJHtPTSGsaNZEwQo0Fhs5RfDYWOS3jy6ByC0CgdQ60JR+5asNR9JNDBaWm30vvvPi20k7efssm46/8rnzT59KhG8zCjbdhxBpLLz+1ruTuWnAJuHGx7c+bli72l8zWf5U6QZxVaLgp9OGh0nlxQq04qmM7mFXulnkgp1JLQKPzMV4ZgfOonmGefCp4zSxtfB3ssmvOD56JZc0sKcvWuqV6VMvAHiRZI+1riAeEMlZsIIpGdCoJSbhiINMLBRE+0IS4e7qYmgQ93pRaFp1aXdXx9JckdNoSvJ2LAYWfa727Y8uhjpf6uQuPvyPaa+xmlM+d/nIc9C/n6bRWhd+XZso5DP2Rp0h3oPdZGrRLTAkzRZbjKFCX8jc6zeLk8544/mJcuF+J4ESCXYq9uEAuQsh4LPRLU9lufrifc25XFes2IU9Cs759vzsqPywWIfDzOoOXiWzg5bpPommhr5ZLrB6RPgzL325NPcM5/ZXpWZIdf/tDcau3j/HZyR0mfcgECPN0/z+diX8f0QAfxzdYkiI9e4K5SwGfc5sxeg2/HRN4/KR07AyjW5F0xofz1ryqw0ng54ORVNQ3xooxYdme4EZqcxK1M2KKD9oSD7+AZncyxYg2xCGkffioUNtykiPMdKoardHRmioVw47WyhPKRTyFLPgzKFIlVxg3fuCdCGYWu3QMPZ+wB2h252Bv2LAh3h7ZAmfseCJN3RRS5x5f0O4Mt0cjS6UnQ3+zrmE2hUaTzT1jjiTYV+bzt1od7jjbVqft10rp8MuvXadZ+pfs8oPjdSGpLHbmpUbqFJ4swJ8imxDavzQn84c00W6qPomRcViUbQEqnyko8IFtVio2Cuv7tH69hIhn7NsduZ9/kWHy1kKk9+H+DcAVndp9kB3oRxsdWxxPDMPdLHttz9aP/OvrrLWJvvZIZrP2Gau7ohYZzQc6Ee657Af+HOydtvas1S2+NhVdUjAA6FT0HHUhe6MsLvgXSjI5uBZMH+p/GXczlrORIKWkdAWbDTXJJDTOTsh6Fw9Lm3T6Bp6iiQojwrQEfEQnxKuQj/guAR3aFISTzXavC6jpOo7G/CC4jjMRd5AEHXmXyWVK1Cp9YmbtGZDvE4v08/Qk7kVGL+Kn7z8GsH3Q9V8Zgh3qaH+UcmHYnE/NNDr5g/S6RC8BzEhe2CIThcM9XkGoPks8YeSkfmQ2jXMLqSrUIq/6Nq7vDTEE9in2KfQNVCdBuxwIuOwYKyudCxVvL/iN3e/0Sb+I8pfkrnxrzTniVs8XrQsuIo/picn5rfHc2DDQOsG4Gir932MwvsDgvUoj6iWMKgV6VtQ8NhWdL1AoMKDn4duoVNirGkCUwhdiaJx7CGvKo4dY5dcj3N+rCVgm897dfnyhVRAS10M2Y0QyE6WZbWuj/OnpUtB+NdYWDvf6NwNsD8LDrKmaLUTiX1AvNrbEQCaP4cTxtocPDMV+t/2pt8LceHv217fEEw9japtThjDNW28NTXe99E5PfW6/OCfsZvUDDrvPfWbVwL6Dlhn+/++fizbN+q5tqNzu8O63OBf0NsLZtG5r/uEgXcl/MolrWGbR7wj5+BOxktrCq40sHrXp+cEu7ZookPKZ89Ia3BCUBRvCnx9C96bRfwd3oLYkS3ww7WzVsBr2QnAJOFnGDy3NO2ZZOuD6FS2yqfAWWnvSLW42JTvGKW6Co4RWlYWQFlOZXyqWfO/lenfvCMy5rqHBwZ6ZjRb7g19z+PP65POOQrVe08QGJSiasrReStD01oW1yfnImUum+Dji58aXVHolB3Y4dmEyJBxhGHkr885ZyvbLoetLfG4tTUcsrfGDYKmT0EkEh9wBzqDTlOy0ZcymAs2azMlq8dbNOctORy2poxnyVtvuBUtbUKygU8pcz5zTaR/yiMsZB0qQj9MdDV3zvE3h+29xqEDn8mzCZ91PKMSTPOeaxEcV5zHmnxO8mgZ4/vQcVT/LWCTDNQD6TFPpxn9Pm9B9iNKUZnhaf3M1A/mPcbppprOgC1H/6GlAUFfy32OJCP1XQzUdadOuMt14gjAqTtyki05eSoGVKePD/IG15pfd4+/vsO6dfQnx1qgR4hm0P/4GrLS8ZbceK0u6NEMEdyilqDvTTlo4eWyvPe4iRZZ8k8x7qrOm46n51e/9Nl9HWp6Jh1oe26ePw3PzJu87bsJhW8XbP4nfC1Vsf1ihfrC///UDQr8133TXHmUXIUHmFUXfltSX4DrZqyZhCa33j5+7xoJldf8GzqPy1qmhLl3d7njeibPN+PB7EEyT7v085OvTuN9uslHM79TMTKTsyI6zJrIp1JLtcp1UmtbaDygMl2pXCllJ202nxJRYvzvVlHW+SGnTi0V90yWhJD631bI9R63Ck77u0rSvNoLr0LVZPh1BXM9kH5z4fWzwoefa6eZhZqLq+bYq/2jzCLlEaedUH0qeoAAePu+zrvF9nPDqahilu7rQNEuHbP/CdzmwCd279kjuQg/IaOBI9oI9PHI0dC95Wfuua3j1rLn8UwfL/tUkP+dAAQgpI4s/WJwWPl/TMAvKms3t/g4+kjkmLgrXqmE5lrpGflI/y88C5Ql4+ryZ62rxWn3yW/DcaRAD665ef4X9Af6B+0Zb2I+veB/sXdCZuGwhX9LeybK4dPhwYtGy7snnp/kRF5e/KeSVU9C719iqS1qpB2N3by0JXUk/l1qzzQT+6nlH6V3TPcQT61om0EvOpEzeGVrESv2cUe5K2femlVc/QRvIh9mt67JrimvmbnmYf5//E1z8LJZa/9LiuUaMkK2r5u97gHyO3Lh3Cvz0uufEc4Q7p/PFUVFyza8KGqbf3xBfuMm8QzJwZLcppWb/iFZsvDnRWppYvNm6ZJFpxbdM1tktjhAAAw6GwaQC5IoioLbFU7eBJUrk0IgCAL98M/CHrfxCYNUzKOwyrq94GUGRQJK7IJFC3aCBGRRUf3vP1U00KneeFqzRiCAAQsAMJp5eEpTWnw69PvFBJ50JZxYF5uq72L7rqFTvmqKw+yrz55x1/7qRphPtqn5zlQTf3saLGdgQhmzNOztVoshA0V0p2SUvMgu9MZLA9TRuzA2n/+IbQYWhsg36en7WHS4cZRZ6+/QVMX5Hxr9759j8kfdx6DWvj9NfXr40M8X//xn9ORX5qxqk+e14B4GyvV/i4pSpqZl/E1IQmEp4tjFqZ/2BU/ew8wFpmu5bw9lIcJkgvNOY31odwg6LXiTMjSFrVbZ8mWtOQ5zOfrytV9++fW3X+9q1h7dXfHUoSJPohhRbKoPHZ47A0YBg52VayxIMMXBqSA/PFM0Sh4S/JU9MMVTPRZW4dDquTRNeKzpVM52ud//3nC/71Iw71O4MSgZV1ZLLfm+8elACalToQwMMMydEi7dYFGlgMkNroBTO9nldvu//vmTTR0eClFslN5kGd4FtlZn8pSEKAqD8IHx//83fg019TGoNKitHj94DF1zmbKTT7KZXe65ijHXmYvgYYYURKooAAqbKZHmt6QQd8SD1z580qLIJBiLXmeoen7y6G2PzP7ADqcXpfaaKGo0FdqKWXIH1MtgOk8Twzy15RlRReF6dOoz+6WnjCy8wTwGxl1T1HX9YKawk5Kmk9DRo/vNsupH3wiHK7xzbvganDJOiModURlMfbtgSnbvKwzHSaITtkih08c8uu7kz5b/hcv4/6E54a+/HuYrnAX3MVJyhc78u8OoSpk1j4gz0UtTHWe3uYMiZhHGsOPW/hCGeYEMSt6yOhKN3oZUJt/IZVzSECPxMKGgLLJZ7RrQrEMEiszhnBtNC/HExBwJyCKSPO0uAuQIXTVgMLnomPSqHktahUK+S6EVlER0E/qXGHBsMxj+jOR4Bw7FSOlN1QRKnje8TrwdNEnbbfKloPBSENDRIYW8jseRL/QZhTT6/xVEpWKUbFeDkkOhrvqi7of32zxl6j358hT52fdcgzMvQsHF43r5jp4phwaFk2BMikYhtnaA2dUaEwgtlJsivbKCytLkRdMvZ/8e8s8yasrngO8F/OmdyXuxjCEhHrpEiJkps1ggbsgRNPb2kP7yfyoKXfuH/lcVP19LkSC6nBj7Adzx8v3QXVAo5iqLnWXWEUMnZSnEAL7q9bWH/ge9sEocXoPFVdQqYWfKOzBd5ZQY8tm7MLedNK1XgtFp7UGn3R4vHim5wdC0ApMvo8I9klwmKXHla0l88Oczf83691JC5XJASjV8A2Xeg2Us+P6+uoukJ0C1eBWNC8ioM0xxsOvoWZbkXSkiYM7PP4Qs3ffnr3/0X3ZHa5j9IV8fpWbfIW65eEU/eQ/M0TEzjfJaMWz/Wm3utPDim48LvIXnW1lWdl9/+tlOSFXVk2uz+uzeoxd7bLEmLMPsnZbFanOoKrr5Lff5nqnjxheO7qGRgZabH8iW7Ihpq53gMYYmV2u0OnQajeEhqpnPDbsYe92Wf0fPXUEWTS3o5yhC1KXONcNWtN/WF6o8iaHei3YN3giQU0iKRFVWC11zGA0Or6HkY+AjZWNLRCHfpWlDdPJcQLacFxpYEqfBUGyHFezexrV3tiCLXecbt549AvMff941W9pAz2Fw4OtVJGGBOQTgmgWp8JVr4Czorj1RFrJa5JPh3hmdXQ5X1HZoApIOn4979bUZC581EZdK170h2/5S6zZNVUWAu9wKp68F3+KHwpcpeQICohpaDLrL2tXS3iE6IMltUGzYpi9X/1F0wqsHBwf+PvHnpLvzBT4YxRIFgQQub/6V6TVWV6fG+jCLIWYyEkkSbvll0jOFvoX8UM9UgDxdexIiTVA7RMF6eoRg5crwGzf7W+NWKdqj6Z63kb4ENzz1nK02vuIIorfDZLHB7LglNSbzjEV1nWtwznkJPPTEHW3TgdhXGNwFYRWqscl2LcxwbUvxcpDenQ2ykCbrqYxkTRFoUbB9AY9LcZwsiKLbwbHFwuXI7a9Mnf+corpb0xmQQAGhuV5K6lxvhuBSBpmSOgHR1rtF6PZLmo0AzX7QTEVyQ4NHvXyPwF+FllBy4jjfBMJEB8jhcUxELGlep9nU2OTi4fcq+2ovEFyaZovmD+1+iAaDg4Hn7SIPhDQ+yNdQlS6lOJ/AUSzDEXqX+Jw3MKuZggAFlOcZrGFUCpJaVCzk/hA9T9myvcIfARDUAjMp5j3wOIZVSmg+68HdB7VmwhdOlCtdxVk+e/Iu6IHq48tgTOXMtOJENYFvZoNQkuoEi9PzaYhPhwn5yWKLY51mYSK//Yr94tjxX6PmOwMSdnZHvLOvNDBe7rmF3nEMyyco/CDhWG2mXo7T2NlDGdDH79jmWxA9e67Z5xnTwa9ruLaFF8LcEPlKGRB+UBVhVCbU96nOlk39idYpU+ZzQy+DQCQm8JnON++nLbBMbp3+krmbV5y61FitUsK4PvWlmYdmiQSOIdglBZ/90GI2lPn5y7uOHzaaovQ6m1mJcwhYGe4SiszpkoRlPnI7onab2eV+23BqDL2L1Bi+l9i+4e39SGyary8H0fGJyTOvmPc2wLMp/RRTiGmqTkGYuELNikKsGkJ789RnZAtd83nHBa/9v4OCWzVt4C38dnP8jcztPAA8kyujEuUWgvUagwhigtOQ7gPQ6i52ndb6JF+lMX0ljqgfE75MoAoU4K6Y5Dix05ddItKJeZStZvcyRFjgLFs/pXM38qhJr6vTKnks0K1RM1add+MqolbEsMSTzfRSZgK3SwFNzLK4PDsDjMTCfknY7ihWUikrUTVq09Fshkzou97shx9FzBQ2NTRLYdFHH76LjgmbTPk1ccyGrWrMgtod6iurnciUKo+S1nj3xFXxlyOqYovyaSfXKXBSVrP7kUiYzcUT7zu+HwTj5z3oZusIBlmTkz09OfBOCT+bmc+7sZpxkFJRq9a0g6o22AutsJg+ChrawT2cJCnhdN7MssZii8ZMsm24qEqDT8+cEnPZtOfSV5Wo8s8jNuwPmOZgGU/kjdAZHNyQzcPEaw4NtAmZh8Wvue2IqhzXm4UjpjToDbZ40dOVYCbRUjElllp3Lvgx1l0QUZef9RWF0aQUfWMH+E+5dA+Z07kG27umbYFg532NomW+UHitwUSKQX8g1LD1gBl+bhKJcSUkOePKHsrN8cTYqLEwdH6mzX4ln+WhBecKQAglBOQ7UkeplPyibrOv1t3mp1/v6FQx7aoOpOUCX1yjgDFvYdlc/+2oNXqb/fbdjCPAZd2QWlX2sox+xKo5PMG0wlpS5G2qARVLiRlLUBJjgi2iwq44JklfBRGMQQ+GdGg7YMwRbHHP+07g6QzHiSxLrbHlCtyFvH1CVFoLCzZVbbeuVRMxRF5gi87MgoNVKGSDSReh5E3FhQQITkyCUUiJVVTKl//bHJf6Zjl/q+Xr5Unvw6RiuOPLHMDY1w+RoONLSqd3WeaLtiFE5Y/syMKAKRVyg1U1nFjBgwxvoS9EvVl0QwKYg9Sss4Q6REVVFTF/xQJNmYzAFHRMe9YWW9Eb5a1XePskNx/hhGZUs1bN0ARHeRceP4/fqlG66t/wrKI1j+seP8jkl3dA98H9DmX/eD4OklghsoT8RKHJDW0VJ/NCkoUw2lydw65EZEpaGeKnm5dXaSyr8C85JZlKsVLK5CjoEnIm7tPGMYzyr5XaY1dBNYT/KC6X0+oXdkRAIbQPVJHykdOOxSPtCfgtvbc9Z/GtM6fNtiKxad7eHAQeJMbPmoS850YW0Kt/o9gdcgVxsUbJHaNLqVtjxd2PbIYUN24fE0SArH5TD94JAHY5r0u0q1BqcYpSEdeJfR6pUpqOHiyAxZYQM6kRseiyVOYS54oG/FF8D48EYKv4js4sXFJrSwe/HuI4fN+Zu4O2WJvnxasfv3C+0hZqF4NZfsw4nh2UWqfS7a6F83NVwYlwc4whhdYhqVSh0FC5wREtjc7pGNPeGQu67RGgV8zapNRJEimUR/39Y0fn2eDgCp3FoRGIea+NiJQ38wfuqIxFnitipQ8Jd4XzYoUVjVa/qdVIZAfImmq9gqv1FE3HYDOUKH3SWGRHkXmdWfyrRi8FFNWBsRlaG4+KIqzXCSU+8D8+mbYAZo/3Iz8u973PknE37MnlhBHHxhEb5Zz0TUntOsjyoTrP4RvQGIaeFVWV4zmblz6ngNDY44lHYYx+390cCAzDcUeFhcOIVULMEgtFno6n4UWWkLDYgBF9B/eFuFRZUoBHqbB33Dgh/m9iev3w+MTaIwmMfkmQ/DbKHM+1fk7n7WOmslUWKxmUwL1Tu1/EKwRNzEWAujkkFFaB+CZGQKvACoX4jqVtpvAgkMNVvR0qKwU0Wz33C5wGdwDCpBBO4yRMTwCjjkysuwkMO5h4XkIXxVFjWlUgAooFnDCW7GPYo/81LDWJn2ixGCNMhP7mgvC1gHvGzb7opxUIOIGXZVUz2oGxBGJ/xhfU8+7PkxwAzovCoIEcjL1MGfHIw0q9IZg1CS+0KOf/K4p4fsiKklAART37fuDJj7dErCiLBD5NQ5zUxrVAjHZo65HEe+T65FOmUuoH73/w0cs0KLIejeZDNnUY+535gmYvIPQJFjVIRCrsV0QUzgULVSWTWiXaMqiU0WCqkcVwsOOeEUdpeGU4B8g8Z8VaOFijIjb4vukD0yeISsb7RVJphMkAHQYd9GH4dTsif6MwW63EXyLAkfDlomaUDOTBxfXykBOo4uKADrjoM/Q5+hqVns/gDzh7pFHTI7BBMKzbsGt7WO6PLmUuylycuRxRybioSC5tKuTUn6DsYT4ksQsS2NVIcnVkVbPQqalN+jac9QUee9PqypRCZVBVox0DfqTTRqRtYFkMtdtK3pFFEHMXlVGJ11NXaPhRnMSR3xpu81ztmjK1JYZ4p8zOYbAY+7TSyeexm6FGdk+YzJIQLtPUxOIzT6u25iK4SIOc/Zk11iQW725LAx4up7gMDmo7DsTBEj6kFK4ZxV6IfiUcuqQZmbSmKFfgltvuA62Ct5qOJNH1Q2W5zz0e8pjuZiUJGmWu8Jyf9avdj36y0fp/iZ/D/6cG7+JMhS3pt4Y0cv6ct3OKFg+NpScSumMjQdxwNpupTKzZvDxatzYdKnlsmd4/KwhEqpKvlu1jzl2chthd+cR/Nm2ItlU0S2TiPArqp11X/74UekHJJPe2Dfhza1RxXfasIqQOlHpKaesnQwevCg/YPMnP5WiVykSHqoHjDcLrRxbCp2dGLvWZ01UJG7eSw6cxLWozUumBJkO0EU45qwEFWnSt9xz81Y2B/sBMsUadTH3RFPMku/2M7zVelHrclQ5S8vASIR+mapiucL7jqLBmiALhfoG/x9skCZ8slWUTSaRIyQ4Bmk6gVG669Wa3tfR1kbfTLLrG7V25Z4cSz06kU5v28U7YoGXFd17leXDu60Tsx+h1GuRyG7nroi8C+trGSbNaz2FLx25FVQquIA7PRgLMrc80POgFw2UQNc82FbJBbD6B09JJIlY10S56Z9nGdK09PdMm/Ml63ktbFq5xFyIPKX6STdHK1aSiOaqSqeXe1VlYqbJ9xjs404FcwrdjDH8zAm+MIJ75rh62vMkWVQpoo12foE4Lvx5hADvfXbxGIxUBkNfh8DzYW4KqZJQ/Fr9DO95sMGgpu0XBnhfQrs93Sn61no7A3EJ1ZG56HG+h7CcmNIV3HRlL5wFGrgFTdyvOl0ZpdTJe08FvFhIgudVNk8mtQWBqNjmfRpQgA4KnNeR2pIsVLWMBONNwo45hR4dpNlVG7l/DIiidILb0RG/JOIoM0ByTFi3XnRBf9NNLmudIWxQD8paGHKN7f2ipaoWQlTCWbye0b47to8R8zIAKVHzw2j15krwR6dcm1gTlzg5ph5LIbh4+8ql7/dq2OVOsqjMsVYTxeJSqkYhlVVZOx92Di9pR9QWJBtbB7hxa6KbvPE4KdTpf+0MgBuqrGroZCIbgIyTkXThipLo6mSISvgijlGJTIiTsYbyn3rfEa/tP0/Zaf8/HPwT9bO5es7twy1EGdlkEt6UcnZ4gN6vsbn++7oU/daLQaw5dcl+xTL7Rsc09eVbOReLLMq9u4nwOhKOEIb+QJFCYCDL/QpGA94Hd6TY0RelISAs+vlgMiWgArtQaEE5TvgoyG/St37Pc4iZ3uEe3ERwHjQ76RItl0wYy06cTS7b+T45qxaPa7B/rzjlbMPFoReS8DUfVO50+2hUbphjDw+fTbapsBsADXsTVyQaEJT2DFfIl3hpe8DrwA7PFcjLZ0dL3uQL28+cuO2vabK4cDkajSlicK0u8WZLft/0NGXIOb1iUFAd5V5YXukE4z5MNUvGhJBozIbIiA0F3vnA0HDLV+lGwhYMnOXw/+urp20kRwLC+X0A0gWE4QfS5GK37iIl3g/svib+2eoH8kmBRiElInNMemmFUrRK/5ubYn0lPKCh4OIZfo4EaoGR4KX3XePxjsGGR4tRcR2IgrVfCTTBO3TRSiS6Cp3Nfdx0uT4xxsSyql23cM/39dpTYsgGFQLjL4F5JsIqv0zNclEFncVlFAEjbRWsIclxIBvpMg75LZBn9R0zTGmYAqLvwXqBYJsOpTCOY3VN9C0bXVQ2zf5PWmD3Nq0f09hJ3hQEVjGup5cbTsh9C6qUudOdciirv6vJ6LwhnCMsUcSgUkI7ff37GbltLR+2eISMe6s+0EgoitOcbU3SOIoZFTWcpz7s1UFoabGdAq4ufCXTeCsJIbVkESWJRd8geigBQc1uj7m9WCdj9PMDTMPPguQbX1qhjgSNik7YSgzQRswa3roAkYFiSctHzmm2txzCdXtB2OiVGaHDc9XEQRBND035Ao0Nzr8sv8RLG5bkyZn6iVSP0TfObMg78+cQqsakBZV1dOORxoyivPVVteQXhQp3DcEkRzIr6iqhceFFQK+W5YbKD1SrDzFvbDlWwD8qdJKB0TetFQMrZZhQlxoWRVhkSv4R/e3mK/nvrRjksHMCQaP74XJNB5xolqcUU+A55oqKz+6IheLJJhi03HnoPhXBzGDLgbze7PgQnbF7fbiNO2T9fHfaWeV6RhUo/dUrO5l3J7vcvTl3RpX2/fVcKhVE8LRbNoiDngCqstTaO5WVbex+TlxOHOSGMiOqkBvCkNzb38O9dosMUTVFQ2SMMNsGLNuxqrCG0bKBKuZsqarXABUqymHivQici+4CmUTUvX7APtRt9wrAwj1QLRt9+xXHoores79cgud2Z+S2tw2k7NW+h48Fu02hY3Tc2MjI0ZPG8AlBqWNT1Cm3Q9mZr9Qajs3D/lJWvzOcGOoRiNHIOG8jDQxbS1zs+6RoI4mZUILTY5T7fXn8gTvgfpHOegRDJ6fdt6H7cK/d3+Ej3N/iohm/B4BTO7Sh0lSBrx+LgKHYn5KDsKW8oOLvor5TnfBNPmouUpiNDAYZwxw5OrRF7KThKZoZhT+CPQpwRC6UIJQl/MT/HkYDA6OdJIgezKE2AU9PLEvxoFLW2zpqtk1koJPHMYPMfYsExzBQfCjPDmmiiIiD4VqHTps2cdaHOkEJcffutxlpAUaN7oXgG4KoE7X68yYmBVq0h6Dltn9Co5bw+lhz2MsTID0GCiSnG0TujRjYZeuqSxlkw/SPA9sPDwHPm48bcnF9uhjtigShJPDvgJYSiN4MgYGcMz2e31ScvYKffLKaveUF4jQBbB5N49nH3rKLRNHLUO1FsikSW4Ka/rg3WxjZGYy63r//WuwogFZdTPKh451X751Yw06+mMZYj8CnTm/ZroWWlgV7IvOiR7IePwgsTPpOVSIj9EDr+sgKnzlVIFaQEjGdhbl44mj6PbGoa8e0mlWaDQvfco4YIwHFoFIZRRkCoXeHxKPptdtycoYg5OhBqDVBsV5thab9Xzx2/02Qx+10eeB15pbyUVZRRzIUDlYDRDwEUK3zEIC5SJFQrUsmUwgle5FXJdCtMBCS3gFR4PhEBcHn80LVmBvmJqm3+d0SjwmPg/7pHB4sEks92XUYMDmfAmnVgoETPqGbLcYvjqnmigoyD5xrHwLKTzPZyBnbvnBRqvhR8KOrsLY/TPGqODWul+mLpLLRDbSbv5BZhtXL1pjj33m2IzTo3hl3MILQSDXkfFgx4kO8LZAMO7M1gFIsnD3i5D8D6yGkmTNNKmDmPmrlys+l5fUB4/4AjgmUSHNqU18j5WxbDdL0MrzyB88U9PeQl0NKX7RJ/Ymshj1DBtWgcctrYeFl5CpnhIquegWskwXnFez4yYlhHQ+njy1oqNRsz0wW2C2+FxcW4uIy4foyzPQpJMMI9U/nZwcHuTtDSrY1+993vf2d9S/Ozf/9erSWLqPXcoM/NO4N46GOKI+B0eGwTswtI0kiVB3CqWehO50jmt/5JuUolRAiVxZhhl3t+IVcw+8FJbv8uehWH5iOYnMAqlQg5NRThzdEkNZN3G2K6mNedr5TLpeJsz1n5na1KXBdKSO+qEyz/WrqPK4nJkIuXknfEKj1/jHmJXC5AJMEkbn+uEJmCDDdMrGo+dban3BqjqonH17ATvx1ZgspNU6nOzIXktGaSiYKjHm6qcOCnNoIZoLpYTeE1lVwOZ/dTngzDSsWC12e6VJsJK/KZ9G4gmqqWiVIRG7t2KpS+vVRtRb5sOXzR7nSV8tLAmgWnD7uKAgDt/HhbqY1ToOOgaB/Nmj5PQD6JQwwtoSWYmim+nWtXSqbqdiv5wHMeJjbgliIQTZVS1bdHk8YBCPZ+h169eg7t2OvVB3pE8pz0Bms/Qs+8PcZ4A82DxsFzGfKTlTpfV6WM+XPi8JaC0YWEwp1eVdN0vROuWGnglvjpExeu2m2Bj1OJ7sqmalIu4KcEpckIGb9n9iuhYYXd2jeDn5ugU6mDzHx6mKcBXJI8DtWnFIHHid9U0bUTrVy5lPAg+28tblQjZmVY5Pfz1ILCgxStNMnZIt+CZsXQ+8Zks6lSV67A/qhOaz3iSKvKLiiGS5HRoYyA2Iw0oUspD4Z2uHwht+pWmkW//C7n/uBbCb+qTObf+nUIg1/Jc2v/yOgZLk8kzr7k5cnkqLIP4FQl4nE9rSP92OHQ0bI6tQbaRQPh3vHxMWt0bGz0G0CRJq1GIX/Fpg9Gs4OCtF+jqSJmVZuCF4+La9x0cN0YtMjl8+/xBVF83j2+JmmyehaSXrWhY089aA5YdNbIJHlTrhv6DpXCZOjw16p1sUT8Bc02Nr35RtuSR2cLmr3e2GswU4iopZf6YoqQiRHdMjwz+1M+B30XuHtmuLcPBlyOE7g56pdf48b4P6VcP+CfwZa1o62UYahZ0nMVim9Y+2bVNrgG9zGS+HaNeymZ9eVmKZKXcyFNUxEhImfSKrxUwBZjp4fXtEyuD8oah8+1euGt/njWpTRxRQmF6huSxm854h3uo3Rm29wOl8thaxciHkUSRi8kibL+WJllA9Nz1InOoNsgFRAq5NSWk1IpPxCIGCWOX3lSMp+kLYlUMrzvGi+oEsZUvI/daqVSLMrczNTk1NQ0LxvZ72vZez+0vCxPX/X7UndJ7ob4c9U40WXzAfyWlQ4AHgChzFAJP16YB7GOgM1qxut1Pn9/n4UPXvbx8egFlkAt8SOR0sqhfYweR4GMssusl0ZygFKH+W/VmDWEULOWJlQY54bqMLguweWvgwxownXQdD7DKdMtuTOADt33iy+hKJqGJ2ToVVWt3btep+iOxowhUhFUKG45i4mQoAiC6L+uTCRJ8KlXqt6kwMtFlG1c3sw6oxHeDyVAHXfRB1z/FUXrIWhh+dk4QNqGoDkRgR4kEwovGy0AMSSmASSfPcImYTrSdAUt1FiTFDR/AGiFNy+3rPIeYFZ38n9l7EsA+PDj5QJd+NcImV6UYMxwtQB4FAAQ+EtfXPzOgBIzbOKx+kG9Q0+PZnz0fVK5x8j1ssz3AHH1TPnei8s/tWuWpzHMDcpDQV3b1tPlUdo18QfqDz/MXztLX9ff/TUOkr/97F2moQlrK0lyUi8Q9USqZY4ZpmlKS8t6fSDtqxm4vqjcR1QaO23ppqVeUW9Kr/wDmD5b8i1HhmjbbEONGgafq0zUl1SfCywdoxkIVMqUyyW1fiCGteZ4lrqEG+drG6ERgaa15CxlZ0p26FzukhCMSp051EMGsrANQoFoaAC8A/hes+/U+wm5MHT5SCZ/0OWtCH1TOLvIqSzLWbnmYLXyTxLJyJpN6dJotsRuk9naLk9YXpNBGa9ZpF3KC6ZRb+rf337vKLfI3UU8VWptwoZ8KJOPUPXamFn/rn7GD2iHkuwJLZQbOyP0IM9guZYkPhFF3DNpfI2OTFIA50NeQeidX0FVu7WCcXs4UySr4MR9X8HTx1RRLZLoPiqy7BpFAEX2h0xyFl+PIiiKjq4QQZnVFRwkubyChzovV4ghy4MVEijyNC/VO/66hEVL9rJixpRpuxIE+QU0ExRbmOjqtZvKiJ+roT1WLJoNcUeBnLNblqctit+lE5uU0FV5yS7ifN4pMyKsI3vtGIsLJ/KixdQ1b8JkWX2nXe3CZ6Vetqt29YYm5V4Twe92/IsfsyLIK8TPL2GTzTZpk7gd1AMlplFxpma2UI4Ek0xb/PyIH+ybvGKSUQxrJu8WZXGHmeJSP6K3Gjcf2J6HnuKzWbsNGi19JnLYuOK4GbtZsBUWxHxD1eNUbrPnuGXFGCvmjejaYU7Xlh9rYEbstRnRthNzvKrVFXmE35nV7z87Dg==) format("woff2")}
+:root{color-scheme:light dark}
+:root,[data-skin=rasp]{--bg:light-dark(#ffcdd6,#2a0711);--ink:light-dark(#350612,#ffe6ea);--board:light-dark(#fff,#3d1420);
+--line:light-dark(#e9b3be,#6d3442);--thick:light-dark(#350612,#f3a9b7);--peer:light-dark(#ffeaee,#54202e);--same:light-dark(#ffb9c6,#86354a);
+--sel:light-dark(#c4122f,#ff5a75);--onsel:light-dark(#fff,#2a0711);--mine:light-dark(#17633d,#8fe0b0);--onmine:light-dark(#fff,#0c2a1a);--bad:light-dark(#c4122f,#ff8b9d);
+--key:light-dark(#fff,#4d1a28);--track:light-dark(#ffb1bf,#1a030a);--pick:light-dark(#fff,#6b2a3b);--rule:light-dark(#e88fa0,#6d3442);--desk:#3a1220}
+/* Teemat. Vadelma on oletus ja seuraa laitteen vaaleaa tai tummaa tilaa. */
+[data-skin=forest]{--bg:#12403a;--ink:#f2f7f0;--board:#0e302b;--line:#2f5f55;--thick:#a9cfc2;--peer:#194a41;--same:#28604f;--sel:#ffc94a;--onsel:#1d1a08;--mine:#ffd979;--onmine:#1d1a08;--bad:#ffb7aa;--key:#1f5a4f;--track:#0a2622;--pick:#3c6b5f;--rule:#3a6a5f;--desk:#242e2c}
+[data-skin=sea]{--bg:#bfe3f7;--ink:#06263d;--board:#fff;--line:#a9cbe0;--thick:#06263d;--peer:#e6f4fc;--same:#b9dff7;--sel:#0a5fa8;--onsel:#fff;--mine:#983b07;--onmine:#fff;--bad:#c4122f;--key:#fff;--track:#93cbeb;--pick:#fff;--rule:#6fb2d8;--desk:#0d2c42}
+[data-skin=sun]{--bg:#ffd84a;--ink:#2e2200;--board:#fffdf5;--line:#dcc98a;--thick:#2e2200;--peer:#fff4c9;--same:#ffe27a;--sel:#2e2200;--onsel:#ffd84a;--mine:#1450a3;--onmine:#fff;--bad:#c4122f;--key:#fffdf5;--track:#eebb1f;--pick:#fffdf5;--rule:#d19f10;--desk:#3a2c05}
+[data-skin=paper]{--bg:#fff;--ink:#111;--board:#fff;--line:#c9c9c9;--thick:#111;--peer:#f1f1f1;--same:#d6d6d6;--sel:#111;--onsel:#fff;--mine:#1d4fd8;--onmine:#fff;--bad:#c4122f;--key:#f1f1f1;--track:#e4e4e4;--pick:#fff;--rule:#cfcfcf;--desk:#3a3a3a}
+[data-skin=night]{--bg:#101114;--ink:#eceef2;--board:#1a1c21;--line:#363a43;--thick:#8b91a0;--peer:#24272e;--same:#3c4352;--sel:#b79cff;--onsel:#160d2e;--mine:#8fd3ff;--onmine:#06202f;--bad:#ff8b8b;--key:#262a32;--track:#050608;--pick:#3a3f4b;--rule:#343841;--desk:#2a2c33}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Rubik,system-ui,sans-serif;overflow-x:clip;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--mine);outline-offset:2px}
+svg{display:block}
+.main{background:var(--sel);color:var(--onsel)}
+#phone{container:phone/size;position:relative;height:100%;overflow:hidden;background:var(--bg)}
+#scrim{position:absolute;inset:0;background:rgb(10 8 12/.62);z-index:2}
+/* Etusivu */
+#home{height:100%;overflow-y:auto;display:flex;padding:20px}
+#in{margin:auto;width:100%;max-width:430px}
+#logo{width:92px;margin:0 auto 12px}
+h1{font-size:40px;font-weight:700;line-height:1.05;margin:0 0 18px;text-align:center}
+h2{font-size:28px;line-height:1.1;margin:0 0 10px}
+.game{border-top:1px solid var(--rule);padding:15px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 12px;align-items:center}
+.game h2{font-size:24px;margin:0}.game p{margin:2px 0 0;font-size:15px;line-height:1.3;font-variant-numeric:tabular-nums}
+.go{min-width:104px;min-height:50px;border-radius:12px;padding:0 20px;font-weight:700;font-size:17px}
+.seg{display:flex;background:var(--track);border-radius:12px;padding:4px}
+.game .seg{grid-column:1/-1}
+.seg button{flex:1 1 auto;min-height:44px;padding:0 6px;border-radius:9px;font-size:15px;font-weight:500}
+.seg [aria-pressed=true]{background:var(--pick);font-weight:700}
+#more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#more button{min-height:52px;border-radius:12px;border:1px solid var(--rule);font-weight:500;display:flex;align-items:center;justify-content:center;gap:10px}
+#more svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
+#sum div{display:flex;flex-direction:column-reverse;justify-content:flex-end}#sum dt{font-size:14px;line-height:1.25}#sum dd{margin:0;font-size:32px;font-weight:700;line-height:1.15;color:var(--sel)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;margin-top:8px}
+th{font-weight:500;text-align:left}td,thead th:not(:first-child){text-align:right}
+th,td{padding:9px 0;border-top:1px solid var(--line)}thead th{border:0;font-weight:400;font-size:14px}
+label,.set{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+#langs button{padding:0 14px}
+#skins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 8px}
+#skins button{padding:5px;border-radius:14px;font-size:14px;font-weight:500;line-height:1.2;box-shadow:inset 0 0 0 1px var(--line)}
+#skins [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--sel);font-weight:700}
+#skins button>span{display:block;padding:4px 0 5px}
+#skins i{display:grid;grid-template-columns:repeat(3,1fr);font-style:normal;font-size:17px;font-weight:700;line-height:1;background:var(--bg);border-radius:10px;padding:12px 8px;box-shadow:inset 0 0 0 1px var(--rule)}
+#skins b{display:grid;place-items:center;height:26px;background:var(--board);color:var(--ink)}
+#skins b:nth-child(2){background:var(--sel);color:var(--onsel)}#skins b:nth-child(3){color:var(--mine)}
+input{appearance:none;width:52px;height:30px;border-radius:15px;background:var(--line);margin:0;flex:none;position:relative;cursor:pointer}
+input::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;left:3px;top:3px;background:#fff}
+input:checked{background:var(--mine)}input:checked::after{left:25px;background:var(--onmine)}
+input:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+@container phone (max-height:850px){#head{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:16px}#logo{width:56px;margin:0}h1{margin:0}.game{padding:13px 0;gap:10px 12px}}
+/* Peli */
+#app{height:100%;max-width:430px;overflow:hidden auto;margin:auto;padding:8px 12px 12px;display:grid;grid-template:auto auto minmax(0,1fr) auto auto/minmax(0,1fr);gap:8px}
+header{display:flex;align-items:center;gap:12px}
+#info{flex:1;text-align:center;line-height:1.2;font-size:15px}
+#time{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+header button{width:44px;height:44px;border-radius:50%;background:var(--key);display:grid;place-items:center;flex:none}
+#bar{display:flex;gap:8px;min-height:46px}#say{flex:1;min-height:46px;display:grid;align-items:center;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 14px;font-size:15px;line-height:1.25}
+#say:empty{visibility:hidden}
+#area{container-type:size;display:grid;place-items:center;position:relative;overflow:clip;border-radius:10px;touch-action:none}
+#fit{flex:none;min-height:46px;padding:0 14px;border-radius:12px;background:var(--key);font-size:15px;font-weight:500}
+#area.pan{cursor:grabbing}#area.pan .c{cursor:grabbing}
+#board{width:min(100cqw,100cqh);aspect-ratio:1;display:grid;grid-template:repeat(var(--n),minmax(0,1fr))/repeat(var(--n),minmax(0,1fr));background:var(--board);border:3px solid var(--thick);border-radius:10px;overflow:hidden;container-type:inline-size}
+.c{position:relative;display:grid;place-items:center;font-size:calc(62cqw/var(--n));font-weight:400;line-height:1;color:var(--mine);border:0 solid var(--line);border-width:0 1px 1px 0}
+.c.r3{border-right:2px solid var(--thick)}.c.b3{border-bottom:2px solid var(--thick)}.c.r9{border-right:0}.c.b9{border-bottom:0}
+.c.g{color:var(--ink);font-weight:700}
+.c.p{background:var(--peer)}.c.s{background:var(--same)}
+.c.x{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px}
+.c.on{background:var(--sel);color:var(--onsel)}
+.c:focus-visible{outline-offset:-4px;outline-color:var(--thick)}
+.n{position:absolute;inset:4%;display:grid;grid-template-columns:repeat(var(--nc),1fr);grid-auto-rows:1fr;font-size:calc(28cqw/var(--n));font-weight:500;place-items:center}
+.n .hit{font-weight:700;color:var(--onsel);background:var(--sel);border-radius:3px;padding:0 .2em}
+#board.hide .c{color:transparent!important;background:var(--board)}#board.hide .n{visibility:hidden}
+#tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#tools button{min-height:52px;border-radius:12px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+#tools button:disabled{opacity:.6;cursor:default}
+#tools button:active:enabled,#pad button:active:enabled{transform:translateY(2px)}
+#tools svg,header svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#notes[aria-pressed=true]{background:var(--mine);color:var(--onmine)}
+#pad{display:grid;grid-template-columns:repeat(var(--pc),minmax(0,1fr));gap:8px}
+#pad button{height:54px;border-radius:14px;background:var(--key);box-shadow:0 3px 0 var(--line);font-size:27px;font-weight:500;line-height:1;display:flex;align-items:center;justify-content:center;gap:7px}
+#pad small{font-size:13px;font-weight:400;opacity:.8}
+#pad button:disabled{background:transparent;box-shadow:none;opacity:.4;cursor:default}
+#pad button.noted{background:var(--mine);color:var(--onmine);font-weight:700}
+#pad svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.n6 #erase,.n16 #erase{grid-column:span 2}
+.n16 #pad{gap:6px}.n16 #pad button{height:46px;font-size:21px;gap:4px;border-radius:11px}
+.n16 .c{font-size:calc(66cqw/var(--n))}.n16 .c.g{letter-spacing:-.04em}.n16 .n{inset:2%;font-size:calc(21cqw/var(--n))}.n16 .n .hit{padding:0}
+dialog{position:absolute;inset:0;z-index:3;border:0;border-radius:20px;background:var(--board);color:var(--ink);width:min(360px,calc(100% - 32px));height:fit-content;max-height:calc(100% - 24px);overflow-y:auto;padding:22px;margin:auto;user-select:none}
+dialog p{margin:0 0 14px}
+dialog>button{width:100%;min-height:52px;border-radius:12px;margin-top:8px;padding:8px 16px;font-weight:500}dialog>button:not(.main){background:var(--peer)}
+@media(orientation:landscape) and (min-width:640px) and (max-height:460px) and (pointer:coarse){
+#app{max-width:1000px;grid-template:auto auto auto 1fr/minmax(0,1.1fr) minmax(0,1fr);column-gap:20px}
+#area{grid-area:1/1/5/2}header{grid-area:1/2}#bar{grid-area:2/2}#tools{grid-area:3/2}#pad{grid-area:4/2;align-content:start}#pad button{height:46px}}
+/* Tietokoneella peli näkyy puhelimen kehyksessä (näyttö 412 × 892). */
+@media(hover:hover) and (pointer:fine) and (min-width:460px){
+body{background:var(--desk);overflow:hidden}
+#phone{position:absolute;left:50%;top:50%;width:432px;height:912px;transform:translate(-50%,-50%) scale(var(--s,1));border:10px solid #0d0d0f;border-radius:56px;box-shadow:inset 0 0 0 2px #77757a,0 24px 60px rgb(0 0 0/.5)}
+#phone::before{content:"";position:absolute;z-index:4;left:50%;top:14px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#0d0d0f}
+#phone::after{content:"";position:absolute;z-index:4;left:50%;bottom:9px;width:120px;height:4px;margin-left:-60px;border-radius:2px;background:var(--ink);opacity:.5;pointer-events:none}
+#home{padding:42px 22px 30px;scrollbar-width:none}#app{padding:38px 12px 28px;scrollbar-width:none}}
+</style></head><body>
+<div id="phone">
+<main id="home"><div id="in">
+<div id="head"><svg id="logo" viewBox="0 0 104 104" aria-hidden="true"></svg>
+<h1>Sudoku</h1></div>
+<div id="games"></div>
+<div id="more">
+<button id="bStats"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg><span data-t="stats"></span></button>
+<button id="bSet"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span data-t="settings"></span></button>
+</div>
+</div></main>
+<main id="app" hidden>
+<header><button id="toHome" data-a="home"><svg viewBox="0 0 24 24"><path d="m4 11 8-7 8 7M6 10v10h12V10"/></svg></button>
+<div id="info"><div id="time">0:00</div><div id="lvl"></div></div>
+<button id="pause" data-a="pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button></header>
+<div id="bar"><div id="say" role="status"></div><button id="fit" hidden></button></div>
+<div id="area"><div id="board" role="group" data-a="grid"></div></div>
+<div id="tools">
+<button id="undo"><svg viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10H9"/></svg><span data-t="undo"></span></button>
+<button id="notes" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m4 20 1-5L16 4l4 4L9 19zM13 7l4 4"/></svg><span data-t="notes"></span></button>
+<button id="hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 15a6 6 0 1 1 7 0z"/></svg><span id="hintT"></span></button>
+</div>
+<div id="pad"></div>
+</main>
+<div id="scrim" hidden></div>
+<dialog id="dStats" aria-labelledby="hStats"><h2 id="hStats" data-t="stats"></h2><dl id="sum"></dl><div id="statSize" class="seg"></div><table><thead id="th"></thead><tbody id="tb"></tbody></table><button data-close data-t="close"></button></dialog>
+<dialog id="dSet" aria-labelledby="hSet"><h2 id="hSet" data-t="settings"></h2>
+<div class="set"><span id="langL" data-t="lang"></span><div id="langs" class="seg" role="group" aria-labelledby="langL"><button data-lang="fi" lang="fi">Suomi</button><button data-lang="en" lang="en">English</button></div></div>
+<div id="skinL" class="set" style="min-height:40px" data-t="theme"></div><div id="skins" role="group" aria-labelledby="skinL"></div>
+<label for="chk"><span data-t="showErr"></span><input type="checkbox" id="chk" checked></label><button data-close data-t="close"></button></dialog>
+<dialog id="dPause" aria-labelledby="hPause"><h2 id="hPause" data-t="pause"></h2><p data-t="paused"></p><button class="main" id="resume" data-t="resume"></button><button id="pSet" data-t="settings"></button><button id="pHome" data-t="home"></button><button id="pNew" data-t="discard"></button></dialog>
+<dialog id="dWin" aria-labelledby="hWin"><h2 id="hWin" data-t="won"></h2><p id="res"></p><button class="main" id="again" data-t="again"></button><button id="wHome" data-t="home"></button></dialog>
+</div>
+<script>
+{
+// 9×9-tehtäväpankki: helppo, keskitaso, vaikea, ekspertti. 4×4- ja 6×6- ruudukot luodaan sivulla.
+const BANK=[["...86.1.......1.52.6...938439528741.1.45...38...3.4.7..561.294343......19.7....2.",
+".89.637..7219584.3.3...1..9...3.7.95....19....95.462.76........318..2.5.95.68.31.",
+"4.......2.624..3898956..4177..39..6.6.9.54....13..7...5..149....765.28....1786.2.",
+"3...7..2..5.4....91.25...4...13.7986..4..82...8.9.1..5.1.8..35797.26...4438715..2",
+"36....75......3.8..19.56..4.91.....3678.4..155.41..6...43.851.292..71.38...43.5.7",
+"..8.3.4.74327695..7..5.4..9.6.9....8.9461.7251..8..69.647.9.3.2...3...7.3.9.5....",
+"..8.26.1..9.8....3.164..7.89...8413.4.1.9.65.5...128..13..68.9.84....276.2..47.8.",
+"6..9853.4.39..6.1548.3...262..4.71...64....573..6..49...6.....157...46.2.21..35.9",
+"3..962.78....3..16.6.7.5329751.9....4......9....25.76..7..2..4.1.28.9.57.4.1769.2",
+"..5..1.42.79.....54.1.6.3.8.4.3....66.2.48537.37.26984.9...48.37..6.3.59..3....6.",
+"7.89.45.6.5632........86.7948.6.9.1..3.....6.691.32...86.4.5.23..289...5..326...8",
+"63.19...5...3.....184..7..327..8.1..4.8.2.956..65.47..941....6.76...958..53261.7.",
+"5829.......3.8....9..6251..6.1.9372...9.4....2..81649.326....1.71836...9.95.78.3.",
+"92....351..73.5.2.3.5.9...6.7...184.....4..19..19..67.19.5.6.3..6842..9.543189...",
+"47.9.6...6.34.5....512874361..8..9..5971.2...82....5.1...5.17.3..5...18231....6.4",
+".3...5.29....235.7...1984.3.7.8..6955..6...848..5......2.3...48..825.1.63619.475.",
+"3.1......9..124.7..7.9381..4.25.39.......1..3583..74.1.374..6.2.2..86..969..12.35",
+"21....9.7..9...354..3..628132597481....35.....47682..3.........56.43.72.984.6...5",
+"5...78.3..74.3.1863...91.2.748......19.....6562...3..4.51.6...2.391.26782....9.51",
+"8.54.2...79218364..61.79..3.....8...6473.1......6..37...89.6.343..8.4..29....7186",
+"2..14.68...83.751.541..827..5.7...2...6.347.572...63.847....9511..4.2...6.5..1...",
+"...973....9.865.7..681...9..25.3716.146..9.3587..162...376..8.4...35....41.7....6",
+".3845.1.7....923862.6.8....4..73..6.1.7..4.3.8..6.57...41.73....8.54127..7...951.",
+"2.6.83.7..1.....6......624995.8..4368.1..45.7.4......11.472..53329615......349.1.",
+".....2.45..6453781..71....3.519...3.298.....76.4...82.362.7.9.4...3..5721.5.4.3.8",
+"6.7..19..5.4.6...721.3786..86.5.....3..6.7.81....13...9.61.5.3414..9.25..58.3.1.9",
+"....421..734.16.82.12385467.8....2.....697.4...612.375549.61.2.6....39...7.......",
+"...9.4.6.9....65....6812....98.25..7625..7.4..7...82.58534..7.971.2....6..95734.1",
+"6.7423......16......178.4.2..3...9...5.34.7.81.89.6.....52..6.386.5341.734267.8..",
+"..2.8...568421.7..735...2.83...9.8...6...3..2...7..3614.9628.3...6.3.5.9.1357..86",
+"7.3651..256.942...92.837..5...37......61...9..47269.3.69..1.278...5...1.4.2.9...3",
+"..36.749.8.6.1235..9745..2...15.4.82.5...81.4....9....9.423.8..26.8.17393......4.",
+".9.....8665.8719..7.26.....4.815..2.521.8..4.96..3.5.8....62.75..5.49.6..76...294",
+".1.9...7.849.7..3..37682.....2.6.3597..2981..9..1.......5324.1.4..7..5.33..8.9426",
+"6..41...7.75...93.8.19375461.25.4.8374328.1.55.63......541...6.......4...17..9...",
+"..82.3......584.3..5..1...9819.....5..71...98..5..9412.8234..71.937..8267619.8...",
+"6....32..1.2.94.5335...71465..3496..78..6.9.4.96.1.......5..49..349.17.5.1...63..",
+"89.753...17284.....6.9.278..1..9..72..6.7...872.....3...712.54...9.3...7..1487269",
+"..984.2..4.3.95.7.258.7.9...85.174.3941..2.677..4..5.1....5.7.95.4..93...9.....15",
+"..817..933.49.67.1.17.....2.....13..5.13..92...329.6..1.5749236.7..631..4..5..8..",
+"178..54.6.23.94781...7...53.1....3......4..1.83.15.6..7654.89..3425..1..9..3.65..",
+"6....17.85...6....72.3..69......593.2794..8..36.8.94.2.8.5..12793....5641.2..73.9",
+".6..81.2.2.4673....814......7.31.98.....9.....98.462.54.69.2.5.7.5.641....9157.46",
+"51..7...94...3..61...5.67..39..826.58...93.42172......95...74.662.8.59....39612..",
+"7.8..1.5..92654.3...6.9..14985.7.64...3.8617....9....28.1...3.5.647.5..1.5.2.84..",
+"5.89273.6....51...91..36.743.5.189....679.1.51....2.63.94.8.62.8...6....2.3..4.5.",
+"...6497.1.43..2...6....824.586.14..2.31527..8.7.8...1......69573..78...6.6..9518.",
+"..2....71..72.9.46....7...595.13876...3.9.4.8..6.45.1.245...687.3.8.71.4.8..2..39",
+"..718.6.5..356.7.8..8972..3......9622.971.38...4..65.1..5.312.7.1...9..64.6....59",
+"..5....9.....7.5.8.7..6.3.2..24568.1.863.1947..3.9.....61.824......3725.2.7.49183",
+".314.756.....2138.5..8.67.42.7..5....4.7..2.5.5.6.2.47..82.967..2.36.4.....1.4.28",
+"6892...7415..3....2739.8.65...1....3415..7.823978......4..7.8399.85.3..7..6.....1",
+"25.4...13.8..5.962..761.4.514...7.297...9.5.45...4.1789...6....61..258....51..3.6",
+"879......5........1634.29.7.875.9.6.9156247.8....8...9.54....922.1.....5798.651.3",
+".3546.2979..5..6.34..73..1......4....581764.937....1.6.2..8.37.8..2..96.79.6...52",
+"79.....2343....6.82....15....7.259.494..76.1..5.3.478.51.4.2..78..5.3.62..4.6..51",
+".523..96.1..489...8972..14.32.65....9.81..23.57.9..48.749..68.22...4..5.6....2...",
+".78..6...6..2..7.8.2.9.751.....2..3.78649..5.3....1.645.1.4.27.2.4.1968..975.2..1",
+"1.....8635.3..89..9..43.7..6.9.8....374..1...8.5..913..9.513.8225.9.4371..18..6..",
+"9.642...845..6.29...8.7.54....9...835..8.6.2.6817.2459.6.5..8....921.....7.68.93.",
+".2.9765..6.3.82.94...........81.576979.2...1331...985..324.76859...5...78.7.....1",
+"..2.9.3.5..3.27.6.8591....424..53....31962.8...674...31.5284...3.46...7..28.7..4.",
+".73......98.12.36...6..7..9.4..321.6.1.8...43.394.1278....48.....2.197.44..57.612",
+"37......8.9.85.23.1.8...79...9.153642...7..5..5498.1...435.1..6.6.74..135.76..4..",
+"41975...36..3...4..3781..951.6.859379...7..62..369.81..6524..7....9.8........74..",
+"12..8..6.563...2.89.85......8.9.2..3.15.74..9.49.5...64..79865..5..613.7..6.35..4",
+".5.72946....86.59...45.3.2..2...5.4647.1.23.5..16489..9.2......16.9.72......36.19",
+"6..49.......853..6..5.1.89....37..213..1.8.5419.24.7.3.4372.56.85.93..47...5..3..",
+"14753......54.13...287.915.7.3695.4..6.1.37...5..7..36.........479..6.1.5.62..479",
+"874..6.35.9...4.7.32......65129...6.7.6.1...8.83.67..1..7..2..3238...6.9159638...",
+"58...73197.31594...918.3.7.6423...98..896..4..5..8.2.3..5....36..6...9.4.79.....1",
+".1.7....99..68.5.2..7.94..387...5...6..172358..1....2....3.9.844...57916129.46.3.",
+"67...24.9..4.69.1.1.....2.658.97.64...658...7..76.3...7.82.5.6496.8475..2......98",
+"3.256.718..9.18..6618..429.86...15..19.345..22.58.69...2....35...3.9.1..7....3...",
+"287.....1.3..81..2.69...45...637..4.3....528...84.23.77.......96428..5.389.7.3624",
+"8...7.132..48519..19...345.....4256...2.36.89.1..8..2.67..2..15.3.69.2.....715..3",
+"9....547387..3.296436...8....319..487.4.28.1516.54..2.3....91....7.83.......14.3.",
+"26.9.......1.8..3684..5617942.19..681.....49.396.45.21.....9.8.6.45.8....89.6...2",
+"1..6.2....85491..6..25..91.7..8..1.4...1.93.74.9375.6....9..5..96..548.257.213...",
+".5..6.91246.8....3...7596.....52....52163.47.67..4.2...1.3.45....72.5..1.951.63.4",
+"276.5983...32186.5..17.3.9.5.7...2....9.25768.82.7.1.99.48.7..6..85.....1.....9..",
+"7391842.......37.88......3.2.73.18.53..79.64.4.8.6.3.....256..31.6.37....238...67",
+".17.2...86.48.91....8.5.6.9.....37.118.6.5..3...21.....927.43168...91254.3..6.89.",
+".5...2...62.1..59.871......3..5.417..923...84147.68...736.51.4....876.53.8..39..6",
+"46.5879.1...936.42.....17..7.36..1...512....828..7..9..2..5.319814.6...7.3..1..64",
+".6.....1895.8.1.6..3....7....61.92.3.19.3.6...784.6.591..3748.669..1.5..7.36..42.",
+"578..2...24..3.57.1.3.....87...89156681.7.3..9...1.8..3.9...645...64.....62.93781",
+"3..2.68758.93471...671....3..3675....7.....61.2.....59.8.763.12..14.259.7..5...3.",
+"..24.78.5.6.28..71.8..15.4.6.1.793.4....4.12..491.8657..3....1.2.47...3..168...9.",
+".479.....63127...8..8.56.473.9.4..2..5....463.8.5.29.18.376.214.......5..15..93.6"],["...86.1.......1..2.6...9..4.952.741.1..5...38...3.4.7..56..294343......1..7....2.",
+"..9.637..721.584.3.3...1..9...3.7.9.....1.....95.462..6.........18..2.5.95..8..1.",
+"4.......2..24..389895....177..39..6.6.9.54.....3......5..149....765.28.......6.2.",
+"3...7..2....4....9..25...4...13.7986..4..82...8.9....5.1.8..3...7.26.....38715..2",
+"36.....5......3.8..19.5...4.9......367..4..1.5.41..6...43.851...2..71.3....43.5.7",
+"..8.3....432769...7....4....6.9....8.946..7251..8..69.647.9...2.......7.3.9.5....",
+"..8.2..1..9.8....3.1.4..7.89...84.3.....9.6..5...128..13...8.9.84....2.6.2..47.8.",
+"6...853.4.39..6.1.4..3...262..4.71...6.....573.....49...6.....15....46.2.21...5..",
+".....1.4..79.....54.1.6...8.4.3.....6...485.7.37.26984.9...48..7..6.3.5...3....6.",
+"7.89.45.6.563..........6.7.48.6.9.1..3.....6..91..2...8..4.5..3..2.9...5..326...8",
+"6..19...5...3.....184..7..327..8.1..4.8.2.956..65..7...41......76...9......261.7.",
+"5829.......3.........62.1..6...9372...9.4....2..8..49.326....1.71836.....9..78.3.",
+"92....35...73.5.2.3.5.9...6.7...18......4...9...9..67..9.5.6.3..68.2..9.54..89...",
+"47.9.6...6.34.5....5..8.436...8..9..5971.2...82......1...5.17.3..5....823.....6..",
+".3.....29....235.7...198..3.7....6955..6...8.8.........2.3...4...825.1.63619.4...",
+"3.1......9..124.7..7.9381..4.2..39.......1..3.83..74....7...6.2.2..8....69..12..5",
+"21......7......354..3...28.3.59748.....35.....47682..3.........5..43.72.9.4.6...5",
+"5...78.3..74.3.1.63...9..2.7.8......19......562...3....51.....2.391.2.782....9..1",
+"2..14.6.....3.751.5....827..5.7.........347.572....3.8.7....9511..4.2...6.5..1...",
+"...973......8.5.7..6.....9..25.3716.1....9.3.8...162...376..8.4...35....41.7....6",
+".384..1.7.....2386....8....4..73..6.1.7..4.3.8..6..7...41.7.......541.7..7...951.",
+".....2.45..6.53781..71....3.519......98......6.4...82...2...9.4...3..5721.5.4.3..",
+"6....19..5.4.6...7.1.3786..86.5.....3..6.7.81....1....9......3.14..9.25..5..3.1.9",
+"....42...734.1..8...2385.67.8....2.....69..4...61..375549.61...6....39...7.......",
+"...9.4.6.9.....5.....812....9..25..76.5..7.4..7...82..85.4..7.971.2....6..9.734..",
+"6.7423......16......178.4.2..3.......5....7.81..9.6.....52..6.38..5.41.7.42.7.8..",
+"..2.8...568.2..7..735...2..3...9.8...6......2...7..3614.9.28.3.....3.5.9.135...8.",
+"7.3651..2...94....92.837..5...37......61...9.....69.3.69..1..78...5...1.4.2.....3",
+"..36.7.9.8.6....5..9745..2...15.4.8......81.4....9......423.8..26.8.1.393......4.",
+".9.....866..87.9..7.26.......815..2.521.8..4.96......8....62..5..5.49....76...2.4",
+".1.9...7.849....3..37682.....2.6.359....98...9..1.......5.24.1.4..7..5..3..8..4.6",
+"6..41...7..5...93.8.193754.1.25.4.8374.28...5..6.......541...........4...1...9...",
+"..82.3.......84.3..5..1...9.19.....5..71...9......941...234..71.93...8267.19.8...",
+".........1.2.94..33....71465..3496..78..6.9.4.96.1.......5...9..349.17.5......3..",
+"89.753...17.84.....6.9...8.....9...2..6.7...872.....3...712.54...9.3......148.2.9",
+"..984.2..4.3.95.7..5..7.9...8..17..3941..2.6.7..4..5.1....5.7.9..4...3...9.....1.",
+"...17..9.3.49.67.1.17...........1...5.13..92...329.6.....74923..7..6.1..4..5..8..",
+"1.8...4.6.23.9478....7...53......3......4..1.83.1.....7654.89..34.5.....9..3.65..",
+"6....17.85...6.....2.....9......593..794..8..36.8.9..2.8.5...2..3....5641.2..73.9",
+".6..8....2..673....814......7.31.9............98.462.54....2.5.7.5.641....9157.4.",
+"51.......4...3..61...5.67..39...26.58...93..2.7.......95....4.662.8.59....3.612..",
+"..8....5..9265........9..14.85.7.64...3.8617....9....28.1...3.5.647.5....5.2..4..",
+"..89273......5........36.743.5.1.9....679.1..1....2.63.94...62.8...6....2.3..4.5.",
+"..2....71..72.9.46........595..38.6...3.9.4.8..6.45.1..45...68....8.7..4.8.....39",
+"..718.6.5..356.7....8972..3......9622.97..3....4...5.1....312..........64.6....59",
+"..5....9.....7.5.8.7..6...2..24.68....63.19.7..3.9.....61.824......3.25.2...4.183",
+".314.756.....2138.5..8..7..2.7..5....4.7....5...6...4...8..9.7..2.36.4.....1.4.28",
+"6892...741...3....2739.8.6..........415....82397.......4..7.83...85.3..7..6.....1",
+".5.4...13.8..5.96...761...51......2.7...9...45...4.1789...6....61..258....51..3..",
+"879......5........1.34.29.7.8.5.9.6...5624.......8...9.54....922.1.....579..651..",
+".3546..9.......6..4..73..1......4....581.64.937....1.6.2..8.3..8..2..96..9.6...52",
+"79.....23........82....15....7.2.9.49....6....5.3.478.51.4.2..78..5.3.6...4.6..51",
+".52...96.1..4.9....972..14....65....9.81..23.57.9..48...9...8.22...4..5.6....2...",
+".78..6...6..2..7.....9.751.....2..3.7864.....3......645.1.4.27.2.4.196...9...2..1",
+"1.....8635.3..89.....43.7..6...8....3.4..1...8.5..913.....13.82.5.9.43....18..6..",
+"9.642...845..6.29.....7..4....9...835....6.2.68.7..4.9...5..8....921.....7..8.93.",
+".2.9.65..6.3.82.94............1.576.7..2...13.1...985..3...7685....5...78.7.....1",
+"..2.9.3.5..3.27.6.859.....4.4..53.....196..8...67.....1.5284...3.46...7..2.....4.",
+"37......8.9.85.2..1.8...79...9.15364.......5..5498.....43..1..6.6..4..13..76.....",
+".2.......56....2.89.85..........2..3.15.74....49.5...64..7.865..5..613.7..6.35..4",
+".5..29.6....86..9...45.3.2........4647.1.23....16489..9.2......1....72......36.19",
+"6..49.........3.....5.1.89....37..213..1.8..41...4.7.3.43.2..6.85.93..47...5..3..",
+"14.53......54.13...28..9.5.7.3695....6...3.......7..36.........479..6.1...62..479",
+"874....35.9...4.7.32........129.....7...1...8..3.67..1..7..2..3238...6.91..638...",
+"58...73..7.31594...9...3...6423....8..896..4..5..8.2.3..5....36......9...79.....1",
+".1.7....99.....5....7..4..38....5...6...723.8..1....2....3.9.844...5791612..46.3.",
+".7...24......69.1.1.....2.65..9..64...658......76.3.....82...6496.8475..2......98",
+"3.256.718..9.18..661...429.86..........345..22.5...9...2....35.....9.1..7....3...",
+"..7.....1.3...1..2.69....5...6.7..4.3....528....4.23..7.......96428..5..89.7.3624",
+"8...7.1.2...85....19....45.....425....2.36.89.1..8....67..2..15.3.69.2......15..3",
+"9....547387..3.29..36...8....319..4.7.4..8.1516.54.........91....7.83.......1....",
+".6.9.......1.8..3.84..5617.42.19..681.....4..396..5.21.....9.8....5.8.....9.6...2",
+"1..6.2....85491..6...5..91.......1.4...1.93..4.9375.6.......5..9...548.25..2.3...",
+".5..6.9124.......3.....96.....52....52163.47.67....2...1.3.45....72....1.9.1.63..",
+"27..5..3...3.186.5...7...9.5.7...2....9.25.68.82.7.1.99.48.7..6..85.....1........",
+"7391842.......3..8.......3.2.7...8.53..79.6..4.8.6.3.....2.6...1...37....238...67",
+".17.2...8..48.91....8.5...9.....37.118.6.5..3....1.....92..43.68...9..54.3....89.",
+".....2....2.1..59.8.1......3..5.41...923...84.47.6....7...51.4....876.53.8..39..6",
+"4..5.7..1...93..42......7..7.36..1...5.2....828..7..9..2..5.319814.......3..1..64",
+".6.....18.5.8.1.6..3....7....6..92.3.19.3.....7.4.6.591...7.8.6.9....5..7.36..42.",
+".78..2...24....57.1.3.....87...8.15.681.7.3..9...1.8.........45...64.....62.9.781",
+"3..2...758.934.1...671....3..3675....7.....61.2......9.8..63.12..14.25..7........",
+".....78.5...2...71.8..15.4.6.1..93.4....4.12..491.8657..3......2.47...3..16......",
+".4.9.....6312....8....56.47..9.4.....5.....63.8.5..9.18.376.21........5..15..93.6",
+"..8....6..64.9...8......3.9.3.764..5..5.2..7..7.5.....8..3719..21.659..3.9..4...6",
+"629..1..7..12.3.4..4..5.9...8.6..42.7.4..85......3...8.5...96..4..5.2.39...1...8.",
+".8...7...2...658...3..24...8.765.29....7..6.8..9..2.5...3....4..98531.6.1...7.3..",
+".8...173.....39845.735..6....18....339......4..43..9..23.91......8..639......3..2",
+"...9..6.841.5..7.986..........63.9....4.28.767..4..........3265.8.2593.72......9.",
+"7....1...5..3.7..9..2..9.57..5.4...19..8.34..36..127....3...1...1.....7.697..8.43"],["..8.3.......769...7....4....6......8.946..7251..8..69..4..9...2.......7.3.9.5....",
+"....2..1..9.8....3.1....7.8.....4.3.....9.6..5...1.....3...8.9.84....2.6.2..47...",
+"5...78.3..74.3.1......9..2...8......19......5.2...3....51.....2.3.1.2.78.....9...",
+"2.6.83.7................249.5.8...368.1...5.7.4.......1...2...3..96.5........9...",
+"....42...7......8...23.5.67.8....2.....69..4...6...3.554...1...6....39...7.......",
+"7.3.....2...94....9..8.7..5...37......61...9.....6..3.69.....7....5...1.4.2.....3",
+"...9...7.8.........37..2.....2.6.35.....98...9..1.......5.2....4..7..5..3..8..4.6",
+"89.753...17.84...........8.....9...2..6.....872.....3....12.5.............148.2.9",
+"..98..2....3.9..7..5..7.....8...7..3..1..2.6.7..4..5.1....5.7.9..4...3...9.....1.",
+"6....17.85.........2.....9......5.3..794........8....2.8.5...2.......5641.2..7...",
+".3.4...6.....21.8.5..8.....2.7..5....4......5.......4...8..9.7..2..6.4.....1...28",
+".354...........6..4..73..1......4....58..6..93.....1...2..8.3..8.....96..9.6...52",
+".5..29.6....86......4..3.2........464..1.23....1..89..9.2......1....7.......3...9",
+"3.2.6.71...9.18..6.1...42..86...........45..2..5...9...2....35.....9.1..7........",
+"..7.....1.3...1..2.69....5...6.7..4........8....4.23..7.......9.4.8.....8..7..62.",
+"...6.2....85.....6...5..91.......1.4...1.93..4.9..5.6..........9....48.25..2.3...",
+".......124.......3.....96.....52....52..3.47.6.........1...45....72....1.9.1.63..",
+".17.2...8..4..91......5.........37..18.6.5..3....1.....92..43.6........4.3.....9.",
+".78..2....4.....7.1.3.....87...8.15.6...7.3..9...1.8.........45...6......6..9...1",
+"...2...7.8...4.1...671....3..3.75..........61.2......9.8..63..2..14.....7........",
+".4.9.....6.12....8.....6.47....4...........63.8.5..9..8.37..2............15..93..",
+"7....1...5..3.7..9..2..9.5...5.4.......8.34..36..127........1...........697....43",
+"1.....6......4......6...7.4.7..24.9..519......9.81........5..2.5....7.1..43......",
+".....4..31.....9.....6...1..45..1...6..89.....82.3...5.6.........3.4..68.2.9..43.",
+".....92.3...71......2..5.4.....8.9..5.4.2.....3......7......41....4..3..1.7.9...8",
+"..1..2.5.5....8..4..9..3......7.4...19......3.762...........3......4.5.9..51.78..",
+"..426..9..39..8...62......81.8.....9....3..6....48.1.....37....4.......7...1.4..2",
+".2..8...9..9..7.4........38..812.7.4..53..68..7.......96...3...7.......2..4...8..",
+"1..6..3.743..1.........3.243..78....85.9......9...........9..8..4.2....9..1...6..",
+"........79.5....1..34...9...17....9449.7..658..........59....4....8.3...8.1.92..6",
+"175..69..6...91..........4.59..14..........2....7....6...3.5...4.....7.5..38.....",
+".53.6.....8.4........7....847..8...5.......2.8...2.7.6...35..9.3..9..1..1......5.",
+"...8.6......57..3....3.2.5..52.......1.4..7........12...6...81.28.614...5...8.9..",
+".9164.5........4.......7..2...1....9..2......68.3...7.1.6..97......7...652..8..3.",
+"..8...1...34..7......8...9....4.....3......6..46.5...35.7...9..1...6.4.......987.",
+"....3..6.5..8.9....4......1..45....2..93..17....76...49......1......2..3.62......",
+"73.9.......4.1..5..5.....81...3.64......4...69..1....2...2............1..8.4.3..5",
+"7.....3.....5.4.....31....294...71...7..1.6..5........4......7....32..6........89",
+"....1.7..2.8..5.....3..7.49........886....9.39......6....5..2..7.6.......42..3.87",
+"...6..4...8...3.....35.2........93..7.5..1.9...9....74.28.....1..1....5.....8.64.",
+".7.......9..2....8..5.1.2..6...45...4.37..6........18.....98.4......4...5...763..",
+".6...584.........6...9.1..55.....71.4.2....9..9.52.....57..49.....2.3............",
+".3......7.1.32..8..97.5....9832.....5.............9..4......178....18.95.....4...",
+"...2..7..6.4..5....7..93..8.....7..53......8.81....3245.6.8.41..98...............",
+"..7...4..........9...697..81...548..........4......73..1..25.6.6..3....28.5......",
+"5.....98.3..56.1.........3......7....9...854.6......1..36.7...8....8..62.8..2....",
+"..2...5.8...1....2.......7.9..5.176..4.......1..926.8...3..8...8..43..97...6.5...",
+"....3.7.99..5.2..1....1......937....7....5..42.6...8.3..1...9....4..8..5.6.....4.",
+".4.5...766...9......2.6..9..6...8.5.......9.84...2.3.12...1....1..652.......43...",
+".796........4..5.76..2...........7..3.2......7.....9.4.68.3.49...5..8...4....9..3",
+"......4.94......1....35..26..4735...683.........9..........7.....2.61...519....4.",
+".....4...7...6.2.3.3.2...7.8....396.4.....5......9......5.......71..249...6.8.7.1",
+"8....9.....7.....343.1.....5..4.8..99....3.78.1...........7.1.4....928...6.......",
+".3.8...1.51....9.3.26...78..8...7...........947.693......25...6....642.......8...",
+".98..23.7..7.6.....1....5.4.5.2179..8..4......3...........2......3..87........4.8",
+"19..3....2.......8...9.2..7.3..5..6..4...9..5.2.6.....6..8..5.3..37....1......8.9",
+"...9.21..................28..26....491.8..5...687.......6..7.....43.....7..5849..",
+".167..3.95.......8...2.9...78...4......5...43.3..................819..2....8.7.61",
+"1.....59....49....5....1....7.9....6...7.4.3.....8......965.2.14.3.....7.6.......",
+".93......5.13.....2...7......6.1...34...6.2........91.9.8....7....68..5......96..",
+".....39..6.2.4..7..5.....2.9......43..3.2.1.....8.......13...8.....17.....6...4.5",
+"..9..2....2...5......43..6...39....4.47...8....6.....97.....6..3..2.1.....1..64.3",
+".3...9...5.8.2....4...6....1...82.9.36..1..2......3.5...2...6.........73...8.4..5",
+"...849.3...2....49.8.......64...7.1..........2..18.....1.7........391.5.473.2....",
+".2...8...5.9...2......2...5.8.54.32..9......4..4...7...4......7..89.....9..8.1..6",
+"64.2............323..79.4.15...2.9..79.1......8...35.447.....6...18..............",
+"..19..786..5..34...........28.3....99............5.....7....3.4...6....8.34..86.5",
+".....17....9.2.54....65..2.9.......6...2.7.8..258......92.7......7.8..13.........",
+"73......6.2...18.74.....9....8.6..9......3....9.5......7...4239...1...8.......57.",
+"...8.6..59...........1...391973.2.5.2.....4.756..........951.8.6.2...............",
+"...7..1........6.8.82.6..3...8.......3.4598....4.7.9.1.........7..94...3...8...19",
+"4.......1..36.......7.........7.156.......2...7..6..4..3.5..79..1.8.94..95...46..",
+"..1.6..8....1..57..4...31.....6...2.23......9.....9.18.....8.....8....5.7..3.2...",
+"...4..9.....69..4...8.35...4.2....6...6..48...7.9.....3....725....1.6.8...4.....1",
+"5.........1..83.7..8.74..6..3......1...82...69.5..14..39.4.....4.....2...6.9.2...",
+"8..........2.5..4......359..53.92.....6............23..48.39.......263.8.2...1...",
+"......6.2.1.63.5...3.....7...54....6....2.3..8.3..9....24.8.1..78.1...........9..",
+".4..39.....5..7....3..8.6.43.1....7......45..5...78.2.7..2...5......39..6.......2",
+"............9.472.6.1..89.5.8......27..6.2...3.....8...3..6.17.....7.5....9.....4",
+".5.....4..98.276....7..6...7...14....3......9.8....134...765..8......7....39.1...",
+"8..3....9...6...7.51..........5....842...9.63.6..3...4..98..5.....1.24..2........",
+"57.3....29...16....8.7..93....42..8..26..1.......6.......13.2..4.....8...3...9...",
+".....8.9.78.....6.12.7.......684.........57..9.....1...4..5.........7..33.542....",
+".6....5.33..497.1..........9..74....71............1..51..936..2...2......4......8",
+"..4.......36..1..5.7...82....12....7......1.38..6.........5..7...3....9.41.7...3.",
+".....4..7.8..9........5..4.6..53............1.18..6.25.3..1.7....4...2..5.98.3...",
+"......197..1.8....3.47..........862.5...26.1.6.......37..269.5...9.......8...5...",
+"..1.94....5..3..7......7.2....4...59..9.....8.458..1...9...........6.8..7.....546",
+"...72.4....1....8......6..94.........5.6.2..........26.3.5......2....8.3.15..96..",
+".3.4....2.6..1....2....5..8....7......82..9546..5..2....43....5.9...4...1........"],["3...8......49..76..2.1...5.9...3...7.1...24..7...6......1...52......4...83....9..",
+"6.9.1..............8...2.65....3.5.9...7.....82....1........8..75...832..4..6....",
+"2...9..7..5.....6......632.4...7........827..86.4...5...8.......918....4.....49..",
+"..8...9....25.......9..617.....15......9.75.3........28.....7..5..3.....26....859",
+"....5.12.136.7......2.4.....678....5......43.....2...67.9....4....7.......8.625.7",
+".....1......8.......36..8.41.9.2..6..6.3..5..4.....2.9.....4.92..4.5.3....6.8..7.",
+"..48...5....75..1.........3.2......5.5...93..7....38.....17..36.7.....2421.......",
+"......3....76..........57.2..63.8.9..8.......2.19....784..6..5..154....6...8.9...",
+"..5....219....5......6..3..6..1.7..5....6..8....5..4.......98.23...485..7........",
+"....6.75.....438...87.1....23...4..994.....2.7.........9....5....6....7....1...36",
+"......2....7..6.18...5.....6.34...81..8......4.27..6...9...782.2......4.....21.5.",
+"..2.6..3......4.5.5.7..29.81...8.....7.......435.1........46.9.........33...596.7",
+"72.1..8.3.61........8.7.........4.5.987.....46.......2...8.3..9...6..517....9....",
+"..67....1.19...6.........4.....6.5...23........19.7..2.4.69..5..6....3....7.428.9",
+".......6..92.6.....615..92....3..7.1......5...8..5.3..3...1.....5.....19..92.76..",
+".7...5....1.89.....84.....5.62..7.3...19.4.2.3..............2..63...91.....14...6",
+"5......1.36.52.7..8...9....1...7.....59...42.......3...8.23.5...4.8.........67...",
+"6...1...7.4.3..5.6.2.........19...8..6....4.5...2.8....9...1...7.3.5.......4.93..",
+"5..8....2...........2.6.9..65.72.......6...3...1.3.8...4......7....1.3..1....54.8",
+"2...4..3.6......7..489..2.........6..3.27.......19..87.9.......5.76.......4.217..",
+"...28.9..3....9....5..4....18.....7.2..7568.15..1..2........5.2.....7.....4....36",
+"2.....93.4..7..........5.825..1......4...9..8.3..2..1..2.9.....1....4..5.....13..",
+"...........6.54....48....21....8...3835....7.1....65..92...........6...5...27..8.",
+"5...97......6......21..39....821..6...........97.5...........4984..751.......8.3.",
+"..1..856...8.2.1.9....5......5.6.......5.9.2.8..24.......4...37.16.......7.3..8..",
+"......4......259..3...9..614.9.3....1.8.....9.....76....3.....8.51.62........95..",
+"5.14..7......89..6.......8.9..2......43.1..5......6.......5.37.........82.4.....9",
+".7.....31..9.18.72.....7.........61..4..36...8.....4.9..57.......28....7....6.15.",
+"..2..4......5..7.247.....919.....36.7......1...5.6......6421...2...9.6.......3...",
+"..64...7....2.7...2....39.4.54.7...6.8....1.3.6.........3.514.....3..6...256.....",
+"7....4....18.7..4..3...68.......92.....54...1..6.21.5.6..7.....2....8.79....5....",
+"..6..3.1.7.......8...62..7..2...91.7.4.2............9.1......5....4.6...96...28..",
+"...9...7.4...6.3..3...85..2.2...36.8....5.....1.....9...3..9.....1....2..4...21..",
+".94.82.........8.......5..2..57...389....4.76..7..9....8..2...46....7....723...5.",
+".....3.4...1....96...9........4....24..7.51..6.............635..8...2..937.......",
+".4...9..2.6...3......27..15..8..1...4.....5...598........94.2..3.....9.41...2....",
+".1..3..7.7..21.94...34.........25..9..41..58.................57.9.......561..7...",
+"2..6..9.3.....9......34..1..39.....4...1.....48..3...7.9.8.6....6......95.7..2...",
+"..1.6..37..2..9.....6....4....2.1..8.6.97..........5..7....26.3...7..9...8.35....",
+"..8.5......13..6..65.......2........9.4...5715......644.6..1..9...8.........954..",
+".9..2....7.5....6.....8.7.1..2..437.........8.4.8.7..94..3...9...61.....3.....2..",
+".1..3..8....5...6...26.............6...3.47.8...7...298....2..4.59.......36......",
+".2..3...1.6....75..18....49.9.8..5.....2..916.....3.....2.8...7..7..5...1.9.2....",
+"..3......9..4.3..6...2.65......6..9...2..7....5...1.43.4....9..5....98.16........",
+".....42.8....2.13.7........6..59.7..3.7.1..8.......4...3..5.82..5.8....42..9.....",
+"..24....9......7...3...1.4...7...5.339.2......4.....7.5...17..64.6.8....1...9....",
+".5......8...6...2.93....6......5.8.7....9.3..3..21..6...........7.9....1.4.12.95.",
+"....64...6.9.8....1.....3.......5.71.8...7..9.6.8..2.4..54.....3.852....2......1.",
+"...9....2.27...14.....3..68..8...315......2..5.......63..45......67..8...9.31....",
+"....48..7....1..5..5.7.9.........6..3618..........5..22...547...7....3...4....268",
+".3.1.....1.85...7...56.3.1......69....1.5...4..4....3.....2935.5.........9....2..",
+"..5...1....3.6.75.8.....4.2.7..9...64......2....8....5..7...5.....6.9.1.....81...",
+"3.....8.6.59.4...........9....3.......645.....7581.6...9.5...87....7.2.3.1..3..6.",
+".36......1827....6...9.1.8.7....8..3....1..2..41.........2..6.7..4.9.....6.....4.",
+"..963..8..68....1..75.18.....72..4..2.......6......5........1...9...5..7....87..4",
+"..5...47..9...2.8...43...2.....36.4....5..........97.....82....8.91..5...317.....",
+"..3...7.4..82..5...5..4.2......2...6..51...9...1.5....4......1.1..86......7..98..",
+"..16......3....7.9....91...7..5..2.......8..1.2.....3.8...5...41.6..98....97.....",
+"4.....2......261.......9.83...135..4....4.61..........3.6.5..9...97......45.6...7",
+".4....2..85....41.2.3.....79...2..7....7.........34..93.2..9..6.94.6...8..85.....",
+"...1.......1.76..2...8...47..2......38...4.1.....5..6..1..8.5.9.2.34...173.......",
+"9....52...3.62.8..6......4.........1....5.7....7..1.8..5.16...9.9....4.6....72...",
+"..26.49.15........4...21.5.......3...8.7....92.1....6.3.5..96...4.....17.........",
+"..7...3.99.36..8...6..7...4.2...864.3....2.9.......2.1.....4....12.6.......5....2",
+"...729..........4.1...54.6957.3.............6..2.......49.8....6....743..2.6...1.",
+"5...7...8.82.......715.93....5......2......1.6...54......7.5.6.....6...4.3.2....7",
+"..7.....23.....5...6..8.....3...9.8.482...6..9......2..9.5...4....8.7...57.6.1...",
+".5....7.....42..6.9....14..8.26..94.....7.21...39..........85...14.6.............",
+"4............9..1..3.27..5.1.9..2..8..7..4..2.5..3....96.3..8.1.........5......3.",
+".6.83.1....7........5.21.8.......8...2.....754....3.......9...2....84.5.3.92...4.",
+"....8523...32...5.....394.1.....6......7....9..692.8...2..5.1..........741.......",
+"..31....48.2..7.......93.7.258..4.1.7.12...39.......4.....26.5...........847.....",
+".....2.4.......6.72.5...1.....5.6..4....8....9..7.4...43.8...9.....75..61.......3",
+".728.3.......7..3....92.5.7.....6.........74.5.97..8..6.......4.4.1.8..9..8......",
+"6....81.5.19.7.3....34.....9......5.........9.3....72.....89....2...1...8..32.6..",
+"3.....8....76....5..6.1..9.....4...8.7.2..4.....7....9.3.........9.2.3.76.1..5.4.",
+"45..2...8.....192....5.34......9..7..3...6.....2...896.46...2.....3......21....3.",
+".92.81....1..2........4.....4.51.7...5....2....3.9..167....8.....4.....1.6.....84",
+"43.92....1...68...97.....28..3...9....4..5.6.....9...4....41..9...2....6.8....7..",
+".2.87..9...3.....78.45......45......1...........19..6...625..7........1.73....6.4",
+"...4........2.1..9.....526...1..259..3......27.5...1...9....4.8.5...6.2...27.9..1",
+".2...8.37...7.......7...2.98.9.........4.3.6..5..8..7.1..6.2.4..9..4...2..2......",
+"...94.......6.25..2....5....8.3.4.5.....9.34...1.....8.57.28.1.1......94..8....7.",
+".5.7.2..6..4...2.........4.6......97...5.....298.1.5.....46.........3..11...5..8.",
+"..7....25.3...6...9..4...1.....62.5.5......7..613......58...2.1......5....4..1.8.",
+"....349.83..95............7.1...3.....628..........4.6....478.9.6...83.2.4.....6.",
+"18.64....2...13..9...........4...16...6.9.3....78......3..8.4.2........39..4...7.",
+".4.2.9...7..6....9..6...4...6..7......74.18....4.5.3..5.9..4.72.2.......6.1.2....",
+"...2..1.......4..954.....6.46.8.2.351....7..4.9.........1.3..7....6.......8..94.3",
+"...9..6.36.4.......178....2.7...5.2...........25.3..1...8....5..3..2...1....1.9.."]];
+// 16×16: a–p = 1–16 ratkaisussa, isot kirjaimet ovat valmiita numeroita.
+const BANK16=[
+["eApJKDlHMoCIGnBfLMGDpOJCFAnbIHEKiBHfANemkGPjClodnKcoIFgBDhlEApmJfjIBEpOKANDGHCLmMDAHGlBNcKJOEfPiKlOECMfABPihDjGNPgNCJHdILEFMbaKoChMlfEnPjBgdKoIABifAmkhOpcENLdjGdpKGbjcLOIAFMenhjOenDAIGHmKLPBFcGEdkHIAjNFbpOMCLOFBmLCKEijhANGDphCLPnbMfgDoKJIAeANJiOGPDelMCFkHb",
+"chIPLfNajBMGDKEoDFmOBPEiKHNcaGljngJBCKhDElOaPmfiKleAMgjOIpdfbnHCADKHiJPcFOEmGLNbepLCOmKhBGjnIfDAmIgNALBFCDpKHOJEOBFJEDGNHaILKCMpJedgkhcLNmAIObPflkaFNEIjPcBOmDGhpnbMfaOgdJKHCEIlhCOiDBMpGflEjAkNBmnLJcDKaEhPfioGgAPkHOLEMIfBNJCDiOcDPNFBLKGJEHAmfjhEGiAMONcdLPBK",
+"PHFeClJBOikGNDmaJBciFaKMNpdeHoGLLknAIgOdMJchEBPfGdOmNeHpBaLfKicJDnJPAcMgEFOKIlBHmfeOHiBJpLnDgcAKCIblOkeNHGJAPFDmAGhKdPFlimBCOejNKPiCmDnAfBHljGeoEjDfPBIKangOMhlcBmLNGhCODEPJaKfihoAgEJLfKCMIDPNboEgJBNPIchfMLakdNCKBJOAELDIPFMHGFLPDKMGHJOAbCNIeiaMhLfdCGkENBJop",
+"onFAHKMeCLDgBIJpDPkJCfGLHBIEonAMIbhLdJAnOMkpEFCGMCegBPIOFJNaHklDhDIFPaNCjEbOGmKLlKnEoHFgMAPIjDbcgMAbJDLiKNcHfOPECJPokBemgDLFAHiNKAldGCoFnHMbPJeiEOBNiLDKPGJCmaHffGmpAEjHlIoKncDbjHcimnbpAFeDKlGOAlgKFOCBIpHNDEMjbiocemPaDKFJlGNhPFjmNGhdECAliBoKnEdHLiKJBOGMCPfA",
+"oPFmnGchkEBDaiLJgCeJfILDAhOmKNPbKDLIMbPANFgjoCEhbHNaOKjeCLiPdFGMEMJCIhFBLOpAgdnKNKoLDpAGBJHFCeMiFgdhKJeOImNCpaBLPiaBCnmLEgdkJoHFAnMeHoiPDBLgFKJCjFGPBdkmOCaELHINilhKeaGCJpFNBmOdCoBdJlNfMIkhEGAPLEKNACOJHdmbIPfGhbIoGFDNpKELMJCaDaCGPMbiFnJOhLKEMJpFlEhkGAciNbdo",
+"ceilmBOAgDNJFhPKFBModNgEHAPKJILcjDkgHLPfIOBcmnAEHNaPICJkELmfDBGOMHGiFPbnLeKOADcJBOJfADKlCmIgNehplPndOEMcajhBgfKIEkcajgIHPnfDolBMpjBhNacoFKLEIMDgNADCBKLjoiGMEpfhofemGHdIbPANcKJlIGlKPFemDCjHBAoNaIFelJhBMGoPKCNDDLHbCONgKFeIpjmAkcOJEMFPnHDaLgIBGmPNKIADJBCLHOEf",
+"MdCBFlpagJOHenKIgKeLJMHIDfncBaPonipODkGEBMAlJFCHFAhJNocbpeiKdmlGPLfeOJAGidHmNKBchCJAPNDkLgeBOIFMbgMKHifLOACNPjDEDonIBEMckPFJLGhALmIpAHnjECBDKOgfAFGnCDOMhKLpIbEJoJKdeBLfmNGIcHaPeHBCKgiPfoJaMlNDKBaMgcEHjLPOfDInipOFlAkDNHMegCjbJELHMFBnCiDgAPOKcNDGiPJOAbkfHeML",
+"FnOlDGHImkBJpCAeKGMJENpBChDAlIOFibEcFJlaPNogKhMdPAhDMKOCIfElnBJgnIgEBDCmOPAfHLKJLfpaKHgnJIcMEdbOJOcKALIEGDHBMpFNbhDmJOfpNelKCgiaOCfnPbAJdmKigELHDLKigenhAojPfMcBmJBGciKFELnHOadPHEAPlMdObgFCjkNIgkNOIPjdLAMebfHCeDlfHCBgKjINaOpMcPIHNAMkfBGODJELAMjboFELHcPDINGK",
+"hMCdBlKNiAfOgjEpEBaKCJiPgDMlNFohfNIGHMdOJcePBaKLlOJPEFAgBHnKdiCmcknjPEbiHoGAmDlFMLbaOngkFedIcHpJIpoejDHFMBLCKgANGHdFaCLmPKjnIOBeNEkIMPFJoLCdABHGOCfLIbEakNHGJpMDPDHmgKCLaJBFoEnijaGBdonhEIPMLKFCdfeNkAJCLpIbhMGOAjMCLGPbdFOHENiKKiLOfHmdnGAePCJbBgPHNIOECMkJfLDa",
+"MpACiDFLeogBnkJHDOBKnHAGlIJpeMcFGnLjpeKMcFHdBIOAeIfhbOcJanmKdPGLChDPAFOIbmLGKNEJIkMAGNdEOhPJlFBclFgBjCPHDKNEmAIONJOelMbKICFAhGdPpAKMDgIBfLoCJhNeObNgkjmapedHFClIJEIdClhFmAKNoBpghlCFePNOGjBIaDMkbdjOhiECnpAFGlkmfGEnMKJPHdCLIOABAMPifBlnkGEOcJHDKCHLOAgDJBiMPEfn",
+"BAHJOPNkLCDGIEFmCOiMFbdekJApNGLhePGLHJicFBmnKAOdFDKNaMLGhEIOBPjCIemfKogdPHLaCbNJjKLoNAPHBmGCEfDiANcPBleJdiFKHMGOdgbHmIcFJnOeAKPLoJfgPhKACLbIMDeNHipElDbMnakjFoCgncdkGeJIOFHMPlAbMLAbcnFoGpeDJiHKGfjdECHlMkpBONIaKbNCIGOpADJfLhmeLMOIJfabEGNHDcKpphEADKMNIOclGJbF",
+"nbgFLakjPOmdcHeIIACDHoEMLFKBpNJGKEpLDCBINGJhAMOFOMhJnpfGaIceLKDBAFjOMbIndpgKeLhCbPDcOGhKEjnLFIAMhLEMfDJPCbaigOkNGKNIeLaCFHOMBDpJecAhBmGOJkFNDpILFImNKJdLGepOhcbAlokPIFChMdbANJGedJBGpEnaHLicOfmkCHFEaNoBIMdJKglPpnOkJHMfBaLgiECDMGIBCKldoNEPJaFHJDlAgIpeKChFmbNO",
+"OCBdEnmgLHfAIJKPPAIHLObjmNeKcDgfjKLmFaIhgCDPeBNoGnfEpKCdOjiBmALHaIdKOLNpbFcGJhMeLGHcJIAENOmDFPBkBFJpmHGcElkIANOdMoEnDBKfAPHJLciGNLgjBdFaIeOHPKCmHbOFGjpLkmNcDIEaDmPIKCENJBafOGHlKECAhmoIpdGLnFJBEdKLiFJBCGpOHmanfhabnELKDiJmGoPCCJMGApdohKLNbEFIIPnOcGhMFaBeklDJ",
+"PDJFoeIknABMclGhHImKcLJNEGPFOaBDeoBAMGDFCHlkPnJiGnLcaBHPDIjOEFmKlKDMEOBJPNFahGiCbPfgNCAHOkMILedjNEAJDkPIgLhCFBomChIOgFMljBEdNKaPJAGdIHkBFeClMPNOobChJMEDApkNGILFiFPeLnCgBmOjkDHakMnlFPOahDIgjCeBMgOPKALeiFdHbJCnFchNpdGOlJaBImKEDJEbhiNMkCgPaofLALkiBjFCmoNEdHpG",
+"EgdbCAiJONPHKfMlhoPngbELFcKmIDaJCAFKMnHDIGJlBOePIJmlKOFPBdAEgnchNMAdbhOFLjGIEkPCkFoCnPjiHeMADLbgPlgJEDCkNoBfAihmBEIhLMAgCPDKnjofDIeGpjLMAHNOfCKBLBcohEkAgFiJPmdNjhKAOFBNpmcDLGIEFPNMDiGcEkLBOhjAgKBFjCDeMlOPhAnIonHeILMBDAFcjPgKMDlpAKNhJiegCBFOACJiFGPOkBHNmelD",
+"BCjGAIpdNLMEkoFHDKfijGChpBAONLmEMLenbFOKJCHiGapDOHApNeMlDkGFJbCInMKJphLEoiBgcfdALEdAMJBFcNkPIghOpgBcKaiOFHDJMnelHIOfDNGCEAlMbpJKEPHklBJMIFNDOCAGFolDGCnAkmjbEhIPJAcMEKHiGPOlFdbNgNIbfodPAECHlmKJaJnlIPFBHgECdKOmIdmHoLkGBJfApEncCFpoHmEnlDiKAJgBKBgECdAJMOPnHIlf",
+"FlMoHpdkgJNBEiaCkIHdogNCFELaBPJMCeNgJIaBPHOMLKFdpJbAELmFKDCIoNHGnFOEkJLMBcAGPdihiMkBPCfoHNDEgjLAGdjLAbeHoIpKMFCnAhcPGNIdLMJfkeobJopNMaBECkghFLDIBAekifOJDLMNhCgplcihDKgNEpfOABmjmGDFLHcpIaBJNOekHBfjNEKGaOicdMpLoKaIFDjLmbHPCGNEeplMCOHINGkDJabFDNGCBMPAJFeLIHKo",
+"FGJCHKeAPLDiOMnBiMNHlFJPKCBODAgEkEOAMCbDnFHGJiLPdBLpGnoIEJmAhfKCpNgLKhicOaFbejDMcOKEbAMfJngDpliHMjABnDLehIPCgkoFhfIdoGPJlEKmCnBAGpBoCJhNfdaKIEMLNchiFeGLmPOJBdAkjDFKImAbcHeLNGpOAleMDPKOGbINfHcJOHPGabFKDMNelcJIEKdnplCMIOjFaBHGLaMFJinHBGcPKoEdBiCJeOdGaKlHmPfN",
+"OjDbpNFEIAgKhLmcGfNkaOBhLMDciEPjLahIGKcMJEfPnodbPcMElJIDNhbOGAKFEgJLMIKBaCOHDNFPNmCFJEOGbDPiAHlKHkIpNADlfJEgMCboaBOdcphFKNMlJGIejLGAOFMNPBhekicDmeKOBdGIClJafPNhDpbhKcLjGFiNoMeAcIfNeHapMoKDLBJGFHaGiBeKDPnMCjOlBnPcdGJAOIlFEKHmKdLJHmnOEGcBpfAIIoEMFlPCHKajbdGN",
+"CnkHJIFDolGeBpamAJDGOhMkBIfpLNeCEMBLnCPGDaHJfIOKFpIOEBLAKNcmDjHgLGPCKnOeiBDHJAmFKbJNIADmcFEGHoPLHAMeFPcLnjOKgdIBoDFIbGjHMPLANCKemCnKpdABgoILEFJHDfEbhOnIJkmCAglpJIHALFGCPenBkMdOgLOPmEKJFHadIbcnbkldGJHnAmPoceFiiHcFaMepldBNoKGJnegmDkIOhcjfpLbaPOAJCLBFEGKImHND",
+"GPmBkCDeOjLNFAIhNkeIGhjfDcmAPbLOJALdIbNOPefHKMGCCoFHAPlmKgibEjDNecKmLObnjHgIADPFLfpghDEJBANkMOCIIDoNMKGAFLPcJEHbBJhAPFICEMODgknLoLgeCAkBmDHfinjPhmnCdiFlaKJpBGOEKIDfJepGnBCOLHAMpBAJoNmHgIeLcfkDmNCKbJoIHPAEDLfgdEionGAPlFKMHcbjFGbPeLhKCODjnIMAAHJLFmcDiNBGOpek",
+"MGDcJLhINEOaBKfpApbjOEdFMIKgLCnHkFLENGmBpHCjoAidhINOKCapBDFlJMGeELaKDHCGJNmpIObfInPGMfJLeoAbDhcKoBCDIPEaFgHkNLmJJmFHbOKNiLDCaEPgDEMfpIgKCAbOhNJlbohILJFcdMgNEpKanCkaedBMLPJhGFoIPJGlhANOKFiEMbdcldJmFnOEACPIKGhBCAongKIDHbLfpJeMgkiPCblHoJEmFdANfheBAMPJGKNDCILo",
+"GKNELoHPaDFBJimcAfJHcDKImGElbpoNIDPBMnFACOKJLHEGclMObjEGhNPIdaKfKOLFdPgnBEIAMCJhNPGihFJoKLcmABDeHbaciEMljpNdGoFkjEDMakbCFhOgplNiFaHdEBNJLIgKCmpOpNCLOidMEBHfkJgaEjOgkCPhDAmNIFLbmIBKGlAFPCjoENHDDgFNPHlKiJacOeBMbhiJFmcEOKdPnGAlOMKPnAiBGfLEhDCJLcEaJgODNMbHFkiP",
+"lIpgaDOHeKFcbjMNnCemIFBPhlGJAOKdDbfOKCljMNAiPgehKaHJNmgEpdOblFcIAHIBpLMgKEcFDnjoODGKFNhIlJMpeCabFjcneAKOdHBgMpiLPemlJBdCaINOhKgFHoKFmPJBIGLDCENAcgbEoINDJaHKfmLPJMdACKELFbPnIHOGinLpGHfAcOEMjDBKePJhdGINBcKLoAfmMLNCHJpkofIAgbDeBKODLeAFGMJHnIPCgFAibOCMNPDekLHJ",
+"AGIbdomcKJNELHfPkLPjhFneaOgMcdbINdfEkPIjClHbGmAocOhMALGBdiFpNKEjfkdoIGEpLCAhmBJNIhELjcdAgMbNKoPFmBGCNhOKPejFIaDljAnPFBlmokIDHcgEOemdCAPlnGKjfIHBbPCFmKHDeAOiJnLGlNJGEIBoFHmCapKDHIKaGjFNBPDLOEMCGCLKpMJHiBEoDFnAeFOHLNAijDPKBGcmDJBNOeKgMFCAplihPmAIBDCFhNLGejOK",
+"ABOgHPjifdkLCNeMILCPOKdENHmgajBFeHKfbmNgocJapIdljdMNlcaFPBIeGKhOkNdACoFjIPbHLmgEpcIHNlGBKMeJFaODLmjOpEHkAGFdNCIBfEgBdIMACOlnJpKHcahEGnKMBLOFIDjpnfBdiALPeJgKOHmCMoLiEJbchAdPKGFNGKPjfhoDmNCiBELabPAKmginDFhOelCJOGNCJBEHlKaMDFpIDJEmAFCLgiPBHONkHIFLKdPOjENCMBAG",
+"MEFhKbInolDgAPJCbkODmCALPIJFNGHELaNJPfDgBHECokiMCiPGOhjeNKAmBdFLnbeKILOHMfGJDCAPPhafCDnjEOLiMBgKGjImEaBPcdKHlfNoodcLgMFkApBnHJEIaCgpJEloKMhBINDFkobNfPhIjEcDGMlADlHEANKMFgIpJOcbFMjiDgCBLaNOPEkHINKAbomdGCFLEhPjepdOLkGCHJMAFIbNJfmbhIEAdNPKcloghGLcnJPfIBOEKAMd",
+"cBGmHPKAJNOFelIdAONJcDlFBhEIMKgPEdlHNbOiPKgmcJFAfIPKEGJMDALcoNbhKlaPjOmbnDHGFecIOCBFAeHPLiMJNgDKdhMeGInKAFCBJoPLIGJnlfDCoEpkAhMBhMkIOLpECgAndbJFgFOdBHANMJiLPCkeJNEBiCGdkofPhAlmlPcAKMFJebDHGIOnbJFLPaiHgCNdKmeonEDOmKCGFLbAIPhJpKHCFNELIMJObDAgmaigdjBoHpkeLfnC",
+"jgNkBEDiMACpLoFHpEoMNKGcHfLJAdIBABfDHJLpOgEICMKNHLIcoaMFNdKbjEGpEFdaPMihlJGCnBOKmHJgKBcNEpaOiLDflNKiEDjOFmbhpCAGOPCbFlAgIkDnMHEJkoaLMPNEChJDgfBINIPfAhKdBoMGejCLBJGecoFlPNiKDAhMDCmhGibJAlFEKPnOcDlJiNHBGEpFOkMaiaBoJGeMkChLfnPDFmHPLCokDinabGJegKEnDFPaJBOMHILc",
+"nJFHlDaPgiCMboEkcdGbJiFeKaPoNhMlKiAMbcnoLEhDfPJGoElPMKHGNJFbDCIaDMHaPGecfoKnIBLJGFNJaBdLpcIEHMKOLCKIFjOmhBAGEDNPebPONHKIMDjLAGCfJhiDClgAENoPmkFBpNCEDfmHJlbKGaOIFaBKEojNIgMhPLDCMLogKPibcFDAjEhnBPJCOmLDahNfkiGEakdNgeBJOMLIcfpHHGmliNpFbKECOjADIoEFhACKDpgJlNBM"],
+["HaFpbEcIKoNjdLMGcImNGFjodlHbkPaEEBOlNDkmGaIpHjFCJGkDPaLHFCeMINobgMJbCledIFkhnoPaodeIFKmnlPagBcJHLNhaopibjMcDgeKFkfPCjhagbeoNmDlIFHLjdCBpekmIAgNoMpDEKGofNjBaciHLAKbOIjNLChGFeMDpNcigEmHaodPLJFBkPONKMBfeHiJclagDbLAMHogCPnDefKIJDeGFaIPjmBlkoHCnijchLNDkAgFoPbem",
+"jknHmCbAEPfiDogLaDeinhlGCMjOFpKBlpmfoDjkBNGaieHCBcGOfiePdkLhMNJaiAdnpGoJFhebcLMkOghcLMkbpjiNEAFDmeLjIFahGDKCNBpOpfbkdnCELAomhgIjdjOgKLmIaBcfpHneCmkBhpGFJoNElDaiFHapBEnOmIdLJKcGNLIEjaDcKGHPBFOMHIcMgBfdoepKAjlnGNfdAoPLICBJKMeHKOPAEJINhlMDgCbFebjlCkHmnFagOIdp",
+"nMjGAefKdcpHOlbiLHCOGnMjibkAdEfpdIFkbHPomElgcjNaebApdClIfJOnmKghbJKCmOAlEdGIhnpFiNDFPKgEJMhlBAocMPGAnjbhcOfkEDIlOLhEIfcdaNbPkgJMKgiMhpjaBFNoLCEDcfNDLMEBKgIjphAohaoJcIDfplMEGbkNPebLKgonHACdFImJGKeNFaiPoHDCJMLBjdMiolKcgpABNfheaoLBJDHMNKeFIpcGFCpHEbnglIJmaoDk",
+"omdPIbaFkjGechNlGKiFmhnoLBaCpdjECANjDLGeOhIpbFMKLBEHcpJkMFNDIGoAMHonpkCdFIlBjEagPjClAfEgdNHkOMBiEdGbHIMnJaCOlPKFaifKOjBLePmgHcDNfekmGnDIhLBJaOcPNcPIFaHbgKOMDlEjbljGKopCaEdNmiFhhOADJelMicPfNkGBIfMcbDkHpgJaeNloKPBOlcFjNDeigahMjgLENmiacoFhkbPDdnHaEgoPbMKlfJiC",
+"cLAhbifMPdgEKJOnfmpKncdJhBioGLAeEDjOaphgKMlniFBCNBIGkLEoFaCjDHMPAklpoEiBcNmHjGfdjNdBCgMPIOFaLkEhHocIDFlKBeJgMpNamegFJAnhDLKPbOcIBIhNfJKlAGoCEdPMGamJiHpEnFdBoCKlPCEDmObnljhKfAigKFoLGDaceipMhnJblHfepmcDokaInBgjIPKceNgFjHBLAmdODJnMHbOAgpefcilKOGBalkjiMCndpEHF",
+"FgnHkDAimLBcOPejaDibneMfpJKoHGlcLPEcGjbonhFDKamIOmjKLHpciGaEbfDNDBgOjfNhkeCAPmilnhKfoMEDbIPLCJAgjIlEAPCbhmgfdKNOmcApIglKjODNFbhEKAbmeLDPfcngIOjhEJPiCagnobHmlDfKHndgfbOjLAiKmeCpCfOlHIKmEDJPGnBagKHnmCjedFoIAlpbBOcDPnILaKmJehgFIEMJBofAGplHnCKdPLFaDkHGcNeBJIOm",
+"pKMJEoIAdGfLbCnhOfHBcLJdaKEnIGpmelAGmPnBHIcOdfJKcnIDFHkGPMBJEolAfdKLnbpiComHAegJgAjiOCEMnPdfkhBlbOcEHGdKJLAIPmfnhMPnjAlfgBkeodiCmgBhpkFcOejdlnAiIjLfAEONKcGBhpMDDCnpbMGJiHlAfKeOAeoKDIhlMfnPJbcGlpgmkDAEBJHcNIoFnieOgJmhfAPkcLdbjHDCIfBPlnoMGAKeKbfaLnCoEdiGMJhP",
+"eKmDifGBNAhlcPOjALHipdNceKOjGBfMCobpMEJaFIgdHNLKNfjGLkhomPcbIAedoNAcDGfMbLEpKjIhJdfHcOBngmIkLeapKPLBjHIEacnFmOdgiMgEKAPldhjoBCNFfecmbIlHpdKAogjnpAijfnOKcElGdmhbdBKNGjEPhomiAFCLhGolAMCDjbFNekPiLINOEpdGkJBcfHmABJPFHlmIOGAEnDkCgheanCkjlFDMPIbOMcdkoBAfiNPHJlgE",
+"LaoBpIkJEfgndhcMpgecnBmAHLiDfJKohkimflDObCAjEGpnNDJFHCgeKpOmBilamCfHIJNpoEBGAkDlJPNgKOamFdlICBEhaBDogFELnHKcJMipeLkIcDhbJAMPNogfdicLjpbFgNHAoeMkkmanOHCGpbDEilFJGFHjekLdMiCoPANbOebpMaINLjfKgcHdihmeAgjKdOpFlnbcCOgdLnFhAKeBMPJifjlABMPcIGnHkDOEBNpKdEOiCmjLHFAG",
+"NacklgPbhMOIDfEjpmIoaJCkdEnFlgbHHJBgEfdIpKALNMcOdeFlMnhOgCjbaPkicHKNbejMOLFdPIagGodPhiaLNBKEjCfMLbJAKPfDmgICeoHnFIemCoGNjpHaBkDlANmIFCKeBoGPhLjdbpOhNDlJIfcmKEGaJcLeGbmpAhDkONIFKdGFOhiAlnEjmbPCekhDIMnFCApoGJlBofpCjaBgEdLnIhMKmGaJPLOckibHFdnEIlNbDkEhFjmgcAOp",
+"PogaKEbFMJnChIldBkcdlpoIEhAGmnfjLmIjnHgdFBoKAePCEFhnaCjMlpDibgkOOPKFhJINGLeBCadMIBNgEmKaPDcHjLOFAjeCgLdpOifMNhbKmldHFBCOnkjAepigdgaeJoFhINBlKMcPnhFOmaplCEKDGBjikiMpbGecjOHFLdANjCblIdNKAgMPfOHeFDlBPnmjkaGoiCEhGaOKCiHeBmPJDFNlHNJIofagdclepKmbcePMdKLBHfInoJGA",
+"IMAcnPBOeDGHJfLkLKHNGfDACBmJEiOpGOjPkHcENLIfDMBaebDfLmJiAKPocgNHfCOKPdmLHiAgNejbdPehJoGnbMLciKaFAGlicBeKfjNPoHmdmJnbfiAhDokelpCgPDMgolKFJaBIhNEcBLiJaCHdpGENkOFmKefOMjnPlHCdaBgihnCaeGibMFOkPjdLoHGEBnlckPDmfAiJcIBDHkojgNFaMLpeNfkmDaPgiEjlbcHOJapLieFmocHBgdkN",
+"CDHGNbiKpMFjLAeonEaLfMjpGcoBhIdkpMKogADhlNiEfcJbFiJbClOEHakdgmnPGfIpjecmObNLDKhAhAEMkolBDFGIpJcNOBlNdIpAcKJHMFgeDJCkhfgnaePmboiLLKgDIJhOFPECNBambpfcAdNGmIhKOeljehnImkFlBjaoCgPdaOmJbpEcnDlgIHKfmLPEOHKFjGcnadBIjCOFPGbikLdAenMHinDAlCMJeHbFKpOgKgBhEnADIOmpjlFC",
+"iOHbEfCGjkMlPANDEDlfajmnBgCPhOIKanGjPkibhODeMlFccMpKLoHDAfinjebGGEDiFcJLNHpaBkomFBjAnHpoemkdgiCLOkMlbADifjgCNHPEPCNhkegMliBOFdajMAbnIGojpdLKcfEhKGCPhlNEiaFmDBJOHlFeCdAPObnjKGmIjioDMBKFGcehaplNlfiMDNBHcEAgoJkPbpkoGMlAdnJIeCHfnjeGopfckLHBIMdADHAcjiEKmPOFLnGB",
+"hIOCKflJEGBmdNAPFnDgIeOmALKPBjhCKEBpndagJhiCFolmLjaMPchbDoNfGEKiEfpabJgcKDmhiLNOmkgLDanhOpeijCbFcOiHFLmPbaJNKgdEJBNDoIekLfCghmpAbDMolgJIpEHKcAfNIAcEhODFnjlBpKmGGLHKCBpnFmaoEiJdnPJFamkEICgdlHobpGkjEnbOmIdLaFCHDHebmkIACnFJOPgLAcLNgpFDhKoembIJOMfIjHCLgbpandek",
+"HNMAfiLGKEjdobPclPEoDcMKaIBhfJnGjcKdONBagpfliHEmFbIGhpEjMNCOALkdAHLbpdgifCNmkOJeCoGinMJFHaKEPDLbmJneklabdoipcfGHpFdKEOcHLBgjMnaiNKpFiADLbMOcEGHjiLohbGKmnJEfdPCaEgBCJhopiDlanKMFdmaJCfNepGHKLIBOKAjlgefCohpIbmDnGicNLkHDEFMbJaopoEfmABpNjkdGHCiLbDHpmJIOcLANgefK",
+"DIJfKobCMlhAPgEnbNmOjEAlkIGPHCFDaGeLNPHMCfOdjIKBkHcPIDGFjeBNlAMopMBEcFlJigDhknOaodKIenmHlAPjFBGCCaLHogIPFbNkEDJmjFNgBadKomeCiPhLHLIkfMndpocbGjaEEJFAhiOBgnlmdKcpnpgdLcjEahkimobFMBocAKPGdjfeNlIHikpNdJEOHcafBMlggeAMpLFnBKIoChdjFoHJGBCinDmLAepklCdBMhkaepJGOfnI",
+"kObNAlhGPmJediFCmcgaFjkebIODlPnhiJPHnCDMFAlkbEOGEDLfpboihGncmaKJBIEkCmljohpGafdNoFjgDpNAlecbHMIKAmdPgeFHjKInOcbLNHclOIBKdFMaeGJpCNiMjhglkpBOFDeAJpAdKneBIcFhGLMoLEhOIApfGnDmKJcBgkfBMdcoElajpNHIDgOiEkmNAJhLcbPfHBKjlfApCDEinOGMplMehOJcNbGFIKAdFANcbgiDMokPJhLe",
+"lPAbfGhEidJMckoncfhGIkLOpNbaEjDMjEonBaMDcfkHLgPIidmKnCJpgEOLBFAhbiFOpDCmALEkNHJGMlEJHoGaBpNdfIKckHpdENiFmJCgOlbagncAkJBLhIfOmPEdeaGicPOndKLjhMfbDokljhfBEAMngCiPFBnmGEdIoCHPkAlJHcjpmlaKfgibdeNOPJdHLIEcnoGfaBMKaGlcDMnJkbpeIOHFoKIFabpHlMDCjNgENMBEOFkgJhAipDcL",
+"dbKepfmcJiLngahoajNgHKIDmboclPEfMOiPbLGNaefHkJcdFCHljeOagkdPMInBELAmdCFhbngKJoiPIfCHNgkeDPjOAblMpKoNIMbJFCaldHGeBGJDAolpEhMICkFnODfcLbNMHGKaPEJIHEgIKpAfoJndBCmLjMpaODcgIleBnFKHlNbkeJHIpMCfOGdaNiDoMHEkcAPGflBjcAlbGiDonfhjEMpKghmJfAPlkdBeiNockPEFCNjBLoIMHDag",
+"laMJIFNBOHdGEkcpoHbePdLcMjFKnIgaIFKcMghAepbNDjLOgPNdeojkaCIlhbmfPejBkndGfoLImhAcdmLIbPaFkNhCgoJeKNohJlCMDAGepFBicgfahEIoJbmpLdKNmBcfDiPhLkAoJENgNiHkAmBEpGjdoCfLaDElOKGjNIcFBMPhJOpGNcflhmeBIaDKFlDPCHmiGekjanOBekamFJOnBLpHcGIdBcGnLaEDiFoMKPhJHjIOGBkPcDnAflEM",
+"aloNFHBMkDEjiPgCbhFClAkemiGpDJONeKidjoGPNhFcmALBMPGJCdInlOABhfekJanliMckEBDGpOhfOdMbPGjafNKhLcIEkEcHdbfLipJoamngFGPINeoHacMlbKJdcMDPelHbogNkfiAjLjEfaCnIBMhdOgKPGiBKoPDFjELanhcmNoHaGKMjcFpiEBdLpNaGHIEcdkBmjLFohcLEbNPOGJiFKdmadbjmkFLGHAONcepIIFKOMJaDPLcegnbH",
+"dMocAfIGNEJhkBLpKbFnLeDJPoaIMcgHAPlGhNkOMBCfiEDjJiEhCbMPkDlgAOnfelpOMijBgndcfhAkcNAFePhdiKojlGBMghKjnClAbPFMDieOiDmbKogFaHElNJPCfKBIOdcHelMNPajgNEJMGLpIDfhacKObHOgDFABkCJiPeNMlpacLJMEnoGkbHDfiMfnaiJolHCgEBPkDLcDKPhnEjmBoGFiAogiEBkFclapDJMhnBjhpDGamfiNKolcE",
+"CAjkngDOlBMHIPefNlOdphcjiFEgBkMAfIhbEkaMpDcnJGOLmEpGFbIlaokjNHCdJHgPiFNBmcAOdlKeINmaLpJkEHdbOfGCBkCEmDOgFjPLAINHdflohCeakNgipjBmOdbIJaMhNkFcLEPgapfnciGEdlJMKBHoLgeMOnkdHibPfcAJHCKJBLFPgaOeMDIneonhDmPIjglkcAFBPJIlAObNCeHfgMDkgBDfKELCoMiAhnjPkmAcgJHFbpndeOlI",
+"hKloaedBpiMjnFCGEcGMFhjnbKlDiPoaAFbjLiPGNECODMhKnPidKCmOfHGajeLBLgDBeMoKAfNHCijpjmFNhacPeobiKGdlkoACNGiFJldPhBEMIHEPdLBJgMkcFanOgnJFokHMIApElcBDbAHEPnGidcJlMokFPDckBFlaHNoMEjgioLMiCjedKgFBpnAhdENHmpaclBigokfJFJogIBNHmdEKALpCMbKaJOflCphngdieCIPlgDKeoJAFbHmN",
+"jNHbMEglpOdKciFaPgfEAbkNjCImhdoLdlMKIoJCfgAhepBNacIOHDfpEblNJkgmbHdAOiPGCJFLnmKeLKcjEaMDOnBiPgHFMFniLKhjGaepBcDoGOEPNCBfmkHdALjICALMGpOBkfnEdHiJoBkhDmEALIjCgfnpFEgdjniHbMPAlOckiJpncFlKhdOgmEABedBgPJciAlKOFnMhKpoCbGaeNHmfIjlDNmJlFhDOiEcBkAPGHiaFklnMDPgjoBEc",
+"mODaLGbEJknhciPfBEHGckPNfIdLoaJMnfcpIJdOgAEMKhblJLiKAMFhBcPONGedhPamdFECoNgBIKlJogeBhaLJiFKpMCdnDkfIGBnMHljCaeopCjlNkoIPAEmDhFGbpMGjbCOIeDHkFLNAEbnfJlhdCmoagpKIIAoCPEGKlbFNdjmHlHkdfNMApJigEbcOGiBoedkFMhLjpnacFdPLMICbNgAEJoHkknjeOhAldPcfBmiGACmHNpJGkobIlDfE",
+"pjGbDAOIknfHMCElkADLfHCnmeOPbijgOmfEPBkjCLiGnHadNiHCgLEmaDJBpofKJbpdKIhcofengALmfLMgbEjOpkaDcNHiEOiAlNdFgChmjBkPcHNKmPgaiBLjedOfMgaIefblDOkChPnJbDKfNcIhlJPEOGmALNjoAkPGBhMiDFCEHCEPOjMdFgnAlkIbgpBJioLKHMcfaeDNAklMhgNBEIDoFJPCIfCHjdaEnPgLkMBoDeOncmfPjabKIlGh",
+"oHaeDjkIBLGFPcmNpbmFHNAGdeCOLJkiJDLcpmEfnKiAHogBNgKIolBcpMjhdeAfkjpMIcOElfhgnABdHlfgAbdnKcOIjMpEdoIAlPGMEjNbfKcheNcbkFHjaPDMIlogMkgdJonBhiLcaFePlFBJGaMHONePKidCIaOnCeLpFGKDmBhjCeHPFdIKMaBjOgNLBmelNiCoJDPkGHFaFpDoegJAChmlBnIKgcjhBKFdiOAnEPLmAInKMhPlGbfEcdJo",
+"bFdAemNJILKgPChoGMKCPHfLBneOdjAIehoPAikbmcJDLfgnLnJIDgcopFhAkmEBfAcoMnLpDbGEhIkJnlbKhCdgFiojaEMPDiGHfjaEckMPBnOLjpMEBkoiNhALcdfGIjldNApmKGCfeOBHhkAncOiDEjbMGPlFPOEmgBHfAdlNIkjcCgFBleJkHOpinAdmaChJODGNLMiKFBpEmEiFklBCJpDHOGnAodplIFmagENbJhckKbNGjPEHoAFcmlid"],
+["onciKbaHdfLpeGjmEGLKoimfjchnABpDJbmdCelPakgoFnihhfpAjDgNbmeIoKcLMkiepnhaCBOlGfdjnOjGlkbDPaifhCmEfadLgcJokeMHiPnbpcBhfMiEGjnDkAlolMgcNFkjhodBpiEaADFnIGeBlPjCmHokKjEPdhomiGfAclbNiHobapcLenKmdJfgbekFhADiOlcJnmgpCLNOejpkMIagBdHfdiambLFgnhpEjoKCgphJmOncfDBKlEAI",
+"GkohfIAnMpDEbcLJaMFijbDpGlcnekoHdjeLmgchfkBOinappBNClkeoiajhMdGfhpGabmIckdLFJeNobiMjdOlEnGpCfahKnOLkpAjFEMhBgIcDfdceghnKjioAPLmbcABgEfpldHNMoJKimljnkChbPOfiAgdeohifajmDcegKLBPnkEpdongibjALcHfmEcabnPkmlFIdhOjgLNKphebGocmJdFiAJfDMiLOahnegkpbCigHOcdFjABKpnMel",
+"iLodcAngJfebMKhpNBeHjIKflPmcgaodjfakpMeOiGdhcNlbpgCMHdBlnAOkjifeOImldkCBFhpjeGAnePNbflGmKoAiDjchgckAohPJedbnilmfDhJfaniemlCgobPKFMhgicLaDNKePobjKoinMpJDBChLfeGAbaPcEGhkOJifnmdlLJdEbOfnamgpHcKiCelonbAhPIFmkdJghDgjKfoIcbnALpEmAnFpLEmcGkjdbHiOmKbigjDphEloAfnC",
+"pdjAMCngfKHlieoBIfnebpJamCoDhLgKmhlBikfoepGajNdckOcGhDlEiNBjPmaFgpAfclbjkinmeOhDEcokgNaDLfjHbpMidNbmKfHiaoePCJlglJHIoMepGBdcnfkAabpjdeoKcmlFghinnMihLgPBodkEaCFjfkdlAicnjhpgObEmceGOJHmfbAINdKPLbLmcPOKhdJAiFgnEJGkdnbiLhefomACPHafnejDcPGMKliboOiEpfagMnlcbkdJh",
+"lkphCOijMGbdeNafEmngfkbhPiacLdojFjIaEnPdhKloBmgCCOdBlGmAFJenIHpkIpjfgdnMeOkbcahlMGhCaEKbdfjLopinolkdjPHICaNmFGbenABEocflGphIKJdmbCaKHmDeilpJgfnoGHFnbAJCOmdePlkiPeoMnilgKCFhdbJADiljkFOpbngamcEhhFgOilenJDcpaKmbkncIphaOlBMGjefDabmpDjcFnEikHOlgJdELMbgkAhofNIcP",
+"NpamdLeFijKHGBCOLjconhkpBfmgeDAIIgFhMOAbPcdeJKlnkebDcJgiolnafhpmObplAMnkFEjihcgDMdNAHfjLckgPoeIbcKjEbiPGnoHDLmFahiGfecDolMaBnjKpgoecInlDhbpJkaMfFAhjkpBmgNCodiELdmikJGOceAflBPnhpNLbfAHemDIkcOjgafDIgbmjkhlCpNoEeConpdfajGbmilHkjLMGoKihdpenAfbcbhKPlEcnaIoFmgDj",
+"pMoEnGkdAHijLBfcfLhDcjbAmpgeonKijCknlpMIobfdheGaaIBgFhOEkncljPDMCHFodmnpGIjKblaEdjlIbcAHeFoPMgnknpabjKegDlMCiOhfEgmkiflOhaBnpdcJkNDlOBHfjEpIacmGMaijkDPcFgnoEHLbobgPEAjnCmlhKfidhecFmiglBkDanjPoloPmhefjidKGCaBNiDNhgOCbpJamFkelgFeCanIKLohbdmjpbkjapLDMncEfgIoH",
+"omhIgDfJkplNbcEaFkPbnohEdcaijlGMeCdliamPgjbhkFOnngjacLBkfEOmhpDibOneKJCipMGdfhaLIDLmFhgaonckejbpkpcfenLoJbHaIgMdaHgjdmpBEFIlnKcoPEfkocdhbiMglaNJCjohabemNlkfpdIGDaiGlpnFchJOmEkblBMnjKigaDpecohFgLKpBiaNhoejDMfcjiBDHeOlmGfCAnPkHnAoMFjcIkdPgbLemfeCpgkdlAnbOIJh",
+"ioclfDNegbHPmjAKNmGfkopJIelaChbddajehlmbncFkPIOgbhkPGicaMDoJlenfCgednAKLJOihbfMplIpJcmBOagNFKdhEkNoMiFjhDpEbGalCHbfApeDglKcmNOIjMFaGDpHkeJbiOLcnOkdBEngiCfmLHpjAjEnioclMHapgfkDbpLhcJbaFonkdeMgIgDInbHePKljoacfmepbhajodfMgcINklfjmklGiCphanDBeOACLoMKfnBidEjgph",
+"bMkpOFALenhgdJICdLeacJhGIfbOMnpkhnoGkdiBcjpMfeLaCifjMpNeDKalhbOgFeChgkbIamOnpldjmogIpcJhkBLdeANFldPbanfojHecigKmkAJnleMDGpiFBocHNpAKeiDmhCgbLFjoOhdfngcjleMakpbiicbEfHlpnoJkGmaDjGLmbaokPdfINChEgbHCDoeafinpJKmlPFmDHlGcbakjoIenajnOIbKfMLdEchGpEkIljmpNOgcHadfB",
+"jcEbMIkNodGflAPhPKLiHjFeNacmobDgdoFHAgbLeikpCmJNGamnopdCJHLbKiefIMcGnhEPKofDajlbhBKdIFgmpjaLencOefPOlkajcnbhmdGinLjAcbOdiGmEFHkpfgBpEnHomkIJDcaLMjAlgcpifedNhobkoiHEkDJbalPcNgfMKNdcfLmahboGjPIeBhOmDaiglfjkPENcCeifjolHgPnabKmDapnkBecfDMHigloJldgJpMNkbCeoIfha",
+"GIaBENlMdokhCJpfholCPDbijgfmKaneNdfMakcjepBIloGhejkPoHfgnAlcbIdmoebkfIAdlhPGjmcNapHIMgJEokcndbfLlnJfbPOCAmedhkIgmCdghlknFBijAPeopboedAmlkjgfiNhcIfNAcjhpmloeGDKBjkGhnoebciDaFlMPdmclIFgKPnHBOEjaKlmoGEdhifapncBjFHeJlmiobcNKpgaDBgpdkCNAhEjOMfLicAInjbpFGdMLehOk",
+"nDhLeCMAfpbkgiOjmcbgIolpaHdjKEFnpFijbhkNolEGdMacaekOJfDgMniChPbllkfbAMhdgjcnEoIpINGhfjckleoPbadMjMcPoigEDfabnkLHeoAdnBpLikmhCJgFKGlacnofbIPdjHmEdpomGeBjhCNFIlKAbIeCpkaHjmLOfGndHjnfdLimkagEOcpbflMkhAeonBjipdCgoBPnlDJIcghamfekchdeMGFbpOKlAnJiGAjIKPncEdFMlbho",
+"icNHDblkgaomeJfpfegDOMhjpIcbNKALkBpmEiafhnljgcOdLjAOpNcGDkeFmIhbphKgBfeNmljoiAdceiBnjhdCKGpaFMLOaodjMkILbfNCPhgEmfLcgaOpehiDJbknoMflkdgIJEbnAPCHjNhAleBocMKpDgifdKcInpmHFOaGblEjGpebCJfAldHIkoNmhdJkfOPeibglCnmabGofAckdnpMhlejiCaMEilnBOJdkHfpGnlipHgjmAcfeODBk",
+"glfikHMDONjbPeAcdmaJiFECplhkbNogeNcpoBjAfIgdKLHmHBoKlgnPMCeadfijOhpLGjinAkdecmBfAeJnbdfmcgiHlKPokfdMPaclNobJgheIbcigekOhLfMpAdjNIKbCdEaghjPFmOnlnaheMObFiDlgJPckpjlfncHKeaomIBGdMdgoJlpikbNchaFefGMhcPLJBeKOniDaCikbANdoGpfLejmHLOEdhigbjmanfCkpjPnAfmkeDHcIOglB",
+"NLgEpkfajcOhBmidfJamEoibLdkgHpcnopDBMhCgeiFNAkljiHKcJnldMPabFOeGDCiFlanhpkBoEjgMakpodmJiGehfLcnBGmElFbkpNjCDihAobNHjCgOeALmIpdFkpFJGbDeoCniamlKhHEcDgfMnkBlPOaJimaNKichLfOdjGeBPlBoiAjPkHmgecNdfeibpOLGcdhJknFmajolakPbmIfNCdgheCdfnHiajOGeMkbpLKgMhnEdfbapljIoC",
+"binmChejlKaGDpfOekcOpbldjMFHginAaJfHGnMoDcPILkBegLpdIFakoenbhCmjjmGckpdBaiOFeLHNLpEahMjcnGbkfdoihNkFEOIaPlmDcjgbdObilgfnEHJcKmAPFgiPaCnemdLoBhJkCeaJDlgmkbhponIfmhdkoIbFgnEjPAcLNBolJkphcfiamEDGodlBfaCPiJKMngEhPahgMekiBocNjflDifmEnjoGhpdlaBKcKcJnBdHLfaGeIOpm",
+"kfgDjohaNeImpBlCmnAlfpEijCkbgOhDpOejcMdBahglnIkfChbiLknGoPDfameJlcoKIFgNeDmaBJPHdInmejaHlKBpcFogEafbpcoMHgNjKldiGpjhkBldIfComnAeJKdOALpfcneGihbmbeCpnhKjFMoilDgaaMiNgDCobJlHEkfPflHgmIbekApdJCnOogKcdnJlPiheFAMbhDmEbaicGLfkOpjniBlaHefPmOjNdgCknJPfoGMkdbaCheil",
+"eBpMaclGdNJoikfhkjLhPDInefAgBocminAGfkeobmchpldJdoFCHjMbiplKnagEBdJNKhcafEmioglPlkeIobGdPJhnAcMfHcMAepNFGodlKjbIgPofiljMcBKaenHdclBdmOkiAhGPFejNAEkPLfbJodnCmhigmGioCnHpjlFedBaKnfhjdgaEkibmcpOljIdKgMohNcebLfPapaNlbEfcmGIjhdkoOHgbnidkLapFJmECfmcejAPLhkOdgiNb",
+"jdpIlcAkeOMhgNfbaoMCfHiDbJgnKlpENlBhmjGEafkPocIdkGefOnBPIcldJHmaijgLNmcBoePkaFdHefhDJokiMaNgbPCLbpnagfEldihcmOJkcMoKaPdHlBfjegniFhdbClpNgmeAIKoJOicEbGhakpJfndLmLkaMDEjfhnoiCbGpPnjgIkOmCDBlhAeFgeFPkilCjHAODmbnMcKjhdnGPlIbFeaohaloebfJNgdMpiKcdBInpamoFkCEljhg",
+"BpehdjOiGMaFLcnkfladkgEpNbCiomHjIOjCNlmBPkhegFdAKnMgaChfLDOjpibEobLkInAmecpdHjfgjDiFEkgConbhMpAlHagnpdLojfMKebICpECmBhFjaGiLdOKnnjKihbpEMAgofLCDcmoLFajKhiDBNegpAgHpmodlfEnciKJbeFdBGicnKljpahomGIfojMkdbpLAcNehDhpElfbGcokNJaMIlknjCeIAdHfmBGpOmCbaOPNhiJEgkdlf"],
+["OfiKjHcdnpbagelmEmhpIAFlocGkdNJblcnAgekbMjfdPhoiJGBDNMpoelhifKACdHclPnImkGaObfejBogjHdaEPinfLcMKAkEfCgojbmlhidpNpNMiLFbKjedcoGhAgpdMobecAkiLhJNFCjKOdIlHFnPeaMbGNElhapmFGBCjkoiDfIAbkjGnHdomEpclhlPGmcnadOkBjifEiBjcfodgLheNMaKPKaonelJPiFmgcbdhmdfebKhiCAJpnLgO",
+"GcdEnKLmhifjaBPobhoPgacJnlemkdfImjIfbohEDKpAgcnlaLknfpiDGocBMJeHhOnMdiPCjAbFEklgEgPkmFjaocNLdhibcfAlKBehmDigPnojDIbjOLGNepKHFacmJeMAhdNkCfoIlGBplnfCemApbghdoIjKipgdljBoknMECfhaOkhbicFgLJaPneMdnMJHaeklPBdciogFFbeOphDiamgnJLkCpDlGcnofiHjKbmaEkAciJgMBFEloHpdN",
+"EgDNLoMphKacbfIJMalofgbiEjPdcHkNIfhcAeKJlObNpDgMpKJbnhdCmigfAeolDecIMjGaNpoKFlhBLHpGDKEobfjAnCmiKbFjIcpndlmhOaEgonmahbfLgCiekJPDNlbdeiamFhcpGojkcJeMBLokAgDihnfpfPakjnHgoELbmIDcGOihpFcdJnkMlBaeBIgLcmjekAfodpNHhCOfGDnbPmejiklAjdkpOAlhibnGeMcFAmNeKpIFCdhljgBo",
+"BDMnOahKIJpeFclGjCAhiFbdMgLknoepGEoIlPcmbdfnaKhjlKFpgNEjoahciBmDoFemhLnIjkbAdPgcNgIlJbdepfcOHmkaHjbCAkgplNdmOiFeKPdafomCHegijlNBiaHgMCFBkpOledJneBKoDjplniagmhCfcnlDKeahfmJbPGoIfmpJngioChEdkABlaIjkedlFgcMhbnPoDocfBHkaeLnPgJIMphGbCmjNdoifleAKmLNEpIogaBKJcFDh",
+"aOhMlJeckDfbnGpijibemhPaOcgndfkLCfPkdNbGHiELJaOmgDnloKifajpMCbEhkgIhEDaNpmLFbjCoonMJbfhpiKacGdlefPldICgOebjHKnmaEbAcjmkLdoNGIphfnmoIAljdCPhefkgBDHefgiOblnKjmcAPlcJGKPfhmABieONDpakbNECmfgodhLiJhEdPfgnkjlmAoIbcIkcnhaleBFDopmjgBjfApomIGhCkledNMlGOcbdJNEiPahFK",
+"pHiJEgMnBaOfkLcdangmHFldPeKcojIbLoBEkpaCDjmighNFfDKCojBilgNhmapeJIdbfnCLgkhAepMOnLaFdKimeobPjGhCoechjBpgMlinFDKagmPkaeohFCjdlnBIifnOcmgAJhPLdbEKcajDNhefkbgMPIOlbKmGloDpnIfeacJhEphlBikJCDaoNmfgkGFaMLjEIpcBhodNdjEipCHOAnlKbfGMHcLNgdfboMejikapmbopIaNkhfDGcelj",
+"ilFOhjpDEBkcMnGaaCDPgmfenLiHbkJoJNKbOAilMfpgChDehemgcKNbAdjofPlIkmjcidOfbhePganLeinlpGCaKodJhmbFGBPAeHlnFMcIdjokFoHDkbJmgAlnpieCodemBnacPIGLJfKHchgfleMPjKnbiOAdLabjDihkoEfMnGcpNpIkFogJdChalEmbbjoiNpDhlGakEcFmdkaeJcbgipmFOlHnmgLHAfeicnOdkBPJPfCnmLkohjBeadig",
+"aNofdJlgciKHbMpedjcimKeHpOBlnaFgpgelcObnAmDFhkjimhKbpaIFjnEgLcoDKmnjiLdBgcopaFehoPLdghnAmeFkciBjCfbEJpkmnahIdGlOiAghfEcOBljDMpNKnoiMlcjPHbGEFdkaHlfkenAdOPmjGbiCgBAphFokldiCeJMnedJCBGmiFknaPOhLjKMNabFeDgLoIHcpfEdOkMGCihPnJlaBbcPgoiHlejAmknDflihaNdPJkfcbOegm",
+"kgfalbMcphdOeNIJdljCHeAgBkINFpOmPnbokidJmceFaghlHiemNFPojglacbdkFcDijLghoaKpmeNBnEOBcdkPhiGmLajfgjLpImfACenbodKhMAhkboenLFjDgipCeOnfAgCdkPBJhlmiabmGeKoIdlfHpjCNlDPhMjbfinAckogeiKcjpHNLgMoeDFbAbMAdGniKfoCljHepCFGeoplbNjHkiMADohknfajmEdPiBcLgjpildCheabMGNKfo",
+"DGjKmLfbpcOaeHnifemoJcAhginKPdBlhipcNgkodlbefAJmlNabPDiefmjHGOKCekNpdjolmbcGifHajMoFchnkLaeIdbGPgcDAIEbpnjhfOLmkIblhgAMFodkpnCEjkFinHPcAeOgjbmldolhdBIemkNFcjpagpabgOnJdIHMlCKfeCjEMfKlGBpaDhioNnHFLKOpjcGimAeDBMPkJABgIhedolncFaOciefdnjKLbmgphbdgElmhCafPnkjio",
+"OhldMgeKJnIpFaCbgnemCLfIkadbPJoHKfBiapOjhmlcGEdncpJAnHdbOGFelikmhMCekaGNpFoJBdliajOKiDhLcbmnefGPBDNgpemfliaHckjofliPojbcedKgnHmANkfobcAEIhGLJMPdpAHCJFlomendigbkeidbgMnPacjkHofLlgmjhiKDBOPfanEcDePflniMGKCaobhjIcgheopaDjBmKLnFmokLfBjGNPhidcaeJbaNdkcHfLeoMpig",
+"kdmiefAjPnLHcbgOoaBhNglpmfecJIDKLgjCiOMhBAkdfnpePfENcKdbJogiMahlAhKgPlENcbmjIofdjeDmgicaohFNBLKpIoNfbdHmEkplaJcgbCpLFJokaiDgeMnhgMokHajfieNbDPLccjlaOBGidPhfkemNdbhPMCneKLJogfiAnIfEdpkLgCaMOHBjHKcOamfDnjBplGeifliJKnbohgcEpdammngbJEpcLdIaHkoFepAdlhIGFMokncjb",
+"gAlnmkiOpFDjhEbcfDpbglCehniaMojKjMkHbApdOCElnfIgOEicfHNJgbMkpadlhiFkpgmndeaoJLCBngBpdfoijlcMEkhadceJhblakPfIomGnalmOjEKcbHgNdPFiPhNeiMGBAojcLDKfBjGlcdEFMkNpAiohiFcmoNakLgHDbjpekodalPJHeiBfgCnMlPJfnohMCakGIBedcbogKiDpNmlefhajeNhDAcFlijObkgmpmKAIEjBgfdphCNLo",
+"KmNoJcBgfIadlhepBGefhAImclpJodnkIHdpklfenBOMGjaCaljCOdnpekGhbMiFlFHnepJakgmodicbeaPBcomLdfjiKNhggIkjNHDfLcbEpAOMOCmdibgkphnAJlFENklGajcoIeFbhpMDCjfhGiedMpKNablODEOmfnPBgahlckjIpBAIlmKHojDCfegnfOBldgAnHMeKicpjMpiebklJAocFngdHjDgamFHCbnipEoklhncKpEoiJdLgmfBa",
+"OfIhGpcNkaElBmDjJmdkbhfEPgioLncAelcnAOJkFdbmipHgBgpaDLMinjCHfeoKaBEIhdlgoKNpCjmfmhJFKcoBLeDAngpIgCnlmipAbFhjEOkdkdopjnEFgcMihAlbhjGcoealMIpfDkbnioLEFkbMdNagpCjhPnKMigDhCLjbofAedaFbpjncEhOkGlimlkhOnfipAMGDjBeCCEbdLmkJhpfnAIgofimGcaHojBlekDNPnpajEBgdiokCMhFl",
+"lEiHNmpckbaoFJgdJnBmdlfKEcGipaoHGoCDIBajMpHflekNkafpogEhndjlMbCIdGJaPfnlhemcOkIbPBlcaohgdiKjenFMnhmoEIkbgfLADpjCeFKiMJCDBonPhGalAdolkNjicHfebmpgmcgEhDbFPaOnJiLkbKpjCaOeLGImndHfhINFLpgmjkdbAceOFpeGbkMoanchIlDJcjAbghinFlEDkOmpoMdkFELpIjbgChnaIlhNjcDaOMpKgfBe",
+"jNBkcLmGdFoaHepifeMdjpnILbhKOCAGcilohDakemgPbjfNhPgAboFEcJnidlMKlfigDmPnKCEoJaBhncoEKaGbjhpmlfIdAdjpFiEhNgBlKoCmkMHbljoCAdIfengpDafhmnIoblkGCpEjgkeLAHcJIPFdmbNoObpcEklFhnmJgidaMjnigBdpOacefhkLpOdFiehaMkjbnGLcBGaJNcKDFiLhpmoEElKNPfjmgoacidhBIhcmOgBlpeDnakjf",
+"MnacFokjiHdpgBElpebhgdcLjOfMNaikIkFjBPeAgnCldhMOdoglHNmIBkEajPcFEgHoifanpLbJCmKdaLiNEjgdkMhCoFBpbfjdckpMeIOGalnHcmkPOblHFdAniJGEfDmGaLoeNCJbhkpIKhcEjmifopldBNAGOjlbphngaeiKmdFcNipADCbkhGMFeOljJcnFKeDblaGHPIomgBEkmaJoDfpiLChnhaomlifpcjneKgdblPdInghcmBkOfeja",
+"fCiPkeJGnLHmDAoBhoGkMdnAbiPfjeClEbaLcfPhOdjGmInkNJMdBIloKeacgFphpMBCiNajgoEdLkhfdijaplfcmHKBeOgNgNeoHmdKFcilaBjPlkhFeGobajNpIdMccaKnoPbDlFmjhgEimpFHlKcNeGoIbjadjEObghiFckdAnplMiLdgAjeMpNbHfCKOkfnjdOhPimgECLbaagPIFckeHBlnomdjoHcMJbGldAfkPnIebdLenamijpCokHfg",
+"fBElpcGDiAkOmJhnjCgoBaLnDHeMipfkaMNKFohipJlCebgDdHpIjEkmGbFnCOaLlocBNfpJhkgEaIdmmGfhkLdbnIcajeopkjdeOiacFMPBnglhnpiamHEGodJlfCKbbiaCgjOlMehkPDnFhfoGIPBKacNDlMjeeKmnhdcfJlIPoabgpDLjanmebFoghKciOnHfebJpcgdiklMAcebmdkFHLPajGnIoilKdCGnaeoMfBHpjgAJPlMioKnbhDfEc",
+"NbfMgjaHeIoKcLDplAEJNpibdmgcfhOKiCHdokmlaPfjbeGNOkgPCfeDnLhbAJmiPgKbfdcNojAlhmiEdnjhiEBkgFpMoacLeMcoJHlaKdINgBpfAFlIpOgmbcehndKjbdofkChgIalpenjMKimgAbnojEcDPflhjEpAdlfiMhNOkGBCCHnlemPJfkBGDIaOgldchiOepbmFJknafJinmGDPhOkAlCEBHpAEbNkcLGjimofdmOBklaJfCndeIphg",
+"lepgbNidMajchKfoFonIgpcJeHKlmaDBmDCbhOkafPgNeljiJkHafmeLOIdbgcnPOjDciHlpAkMgnEbFnLIPmEAghfBojDckhAkecfdBpnLJIogMgbMfkjoNidcePhaldcomaLjEBgHifpKnKfBnPDghJMoACilePIgLokbfCEndAmhJAheJnimcklpFBGodEgldJapMNofHKbicBmFHLGNIdceKOjpacNaoebhkljIPdFmgipjKdcFogbAmLneh",
+"ceAgLOhJdBiKfmpnflMpDcIbNhagoEkJDbnokpAFjEmCGLihJKHIeGnMlofPadBcLcbJnMdPIgOAefhKpaiHoFEcbknjmGdlmGFNjblkhpDeiacokDoeIhgAfCLmpnjbamdBfnjekipHLCoGoIJcMlkhafGnbpedGNlFpICdoJebHkmahpEKbaogmLcDJiNfEOkahdmiGNjfCBlPifGLcKbNpMHodjaEnjpmaefocdblKhgIbhcdgJpLeakinoFm",
+"bgcafOKeiPnldHMjIJmNlcaPdHeKogbFkEfhgbNdOmjCiAlPLpoDimhJgBfaeCknafkMjlEGpconhdibOBjIhdfkEgLMPncAClGpmabNkDIhjFoendheopICajbfmkgLHiEkBgjolnapfMdCpolBdHMAcFkgneJijAdgneCfmOhiBlpKmcNFkIPLJEDbAohgdkPCAjoMfiGelbNheNijcFgbhlMDKpaOfhBlpKdinAcogJEmGmaoEnlHbKPJcifD",
+"kMonfcldAhePGbijJibpEmnOKdgcLahFechagKbJnIFldmPoLgfDIHpaojbmcnkePOcBkaFijgldehnmGdlinJHmecOfpKabHnajCLgepKMbIFoDmfkeoPDbINAHjgClIhmFdgOKcbpeaJLNdEpChfilMAnjbOgkbLjKaNMcDoiGhEFpnAgojbEPflHkMiDcfkDlmiahbpJNOCEgcbnhpojFgeDaklmiapiGBecNLMKofdJHOJemLDkgHfcINpbA",
+"oiKfHMgdenjlAPbcChajlfIbkmGpeDoNBMgnajpeOicDlFkHEpDLCnokBhfagijmLbhInpDgcOAFkMEjgjfkoBeCDPmnIhAlmDpciklaJebHoNgfanoeMHfjlkigPBCdnOMGKeBhfaDijCLpfkIbpLjoMgNcHedahledgcaNpbKJMoFijAcPFdmiHleobkngifNhdAKPgJobClMeDcjmeohLaFpknGiBKElAbGNfichmdjpopGBOjIcmndleFaHk"]];
+const HINT_WAIT=30; // vihjeen odotusaika sekunteina
+const SIZES={4:[2,2],6:[2,3],9:[3,3],16:[4,4]},ORDER=[4,6,9,16]; // laatikon rivit ja sarakkeet
+const CLUES={4:[10,8,6,0],6:[22,17,13,0]}; // valmiit numerot; 0 = niin vähän kuin mahdollista
+const T={
+fi:{cont:'Jatka',start:'Aloita',open:t=>`Kesken, aika ${t}`,kinds:{4:'Pieni ja nopea',6:'Keskikokoinen',9:'Perinteinen sudoku',16:'Suuri'},level:'Vaikeustaso',close:'Sulje',discard:'Hylkää ja aloita uusi',stats:'Tilasto',settings:'Asetukset',lang:'Kieli',theme:'Teema',skins:{rasp:'Vadelma',forest:'Metsä',sea:'Meri',sun:'Aurinko',paper:'Paperi',night:'Yö'},showErr:'Näytä virheet heti',
+ home:'Etusivulle',pause:'Tauko',paused:'Kello on pysäytetty ja peli tallessa.',resume:'Jatka',won:'Ratkaistu!',again:'Uusi samanlainen peli',undo:'Kumoa',notes:'Muistiinpano',hint:'Vihje',erase:'Pyyhi',fit:'Koko ruudukko',grid:'Sudokuruudukko',
+ levels:['Helppo','Keskitaso','Vaikea','Ekspertti'],
+ solved:'Ratkaistu',rate:'Pelatuista',streak:'Päivää putkeen',best:'Paras',avg:'Keskiaika',
+ errs:n=>`virheitä ${n}`,noUndo:'Ei kumottavaa.',given:'Tämä numero kuuluu tehtävään. Valitse toinen ruutu.',eraseFirst:'Pyyhi numero ennen muistiinpanoa.',full:'Ruudukko on täynnä, mutta jokin numero on väärin. Vihje näyttää, missä.',
+ hBox:d=>`Tässä laatikossa numero ${d} sopii vain tähän.`,hRow:(d,i)=>`Rivillä ${i} numero ${d} sopii vain tähän.`,hCol:(d,i)=>`Sarakkeessa ${i} numero ${d} sopii vain tähän.`,hOnly:d=>`Tähän ruutuun sopii enää vain ${d}.`,hHard:d=>`Tähän tulee ${d}. Sen päättely vaatii muistiinpanoja.`,hBad:d=>`Tässä ruudussa ${d} on väärin. Pyyhi se ensin.`,
+ result:(l,t,e,h)=>`${l}, aika ${t}. Virheitä ${e}, vihjeitä ${h}.`,rec:o=>`Uusi ennätys! Edellinen oli ${o}.`,rec1:'Tason ensimmäinen ennätys!',recIs:o=>`Ennätyksesi on ${o}.`,noRec:'Ennätys tallentuu, kun ratkaiset ilman vihjeitä.',
+ cell:(r,c)=>`Rivi ${r}, sarake ${c}: `,bad:', virhe',noted:'muistiinpanot ',empty:'tyhjä',key:(d,n)=>`Numero ${d}, ${n} jäljellä`,inNotes:', muistiinpanoissa',wait:n=>`Vihje, odota ${n} s`},
+en:{cont:'Continue',start:'Start',open:t=>`In progress, time ${t}`,kinds:{4:'Small and quick',6:'Medium size',9:'Classic sudoku',16:'Large'},level:'Difficulty',close:'Close',discard:'Discard and start new',stats:'Statistics',settings:'Settings',lang:'Language',theme:'Theme',skins:{rasp:'Raspberry',forest:'Forest',sea:'Sea',sun:'Sun',paper:'Paper',night:'Night'},showErr:'Show mistakes right away',
+ home:'Home',pause:'Paused',paused:'The clock is stopped and your game is saved.',resume:'Resume',won:'Solved!',again:'New game like this',undo:'Undo',notes:'Notes',hint:'Hint',erase:'Erase',fit:'Whole grid',grid:'Sudoku grid',
+ levels:['Easy','Medium','Hard','Expert'],
+ solved:'Solved',rate:'Of games played',streak:'Days in a row',best:'Best',avg:'Average',
+ errs:n=>`mistakes ${n}`,noUndo:'Nothing to undo.',given:'This number is part of the puzzle. Pick another cell.',eraseFirst:'Erase the number before adding notes.',full:'The grid is full, but a number is wrong. A hint shows where.',
+ hBox:d=>`In this box, ${d} fits only here.`,hRow:(d,i)=>`In row ${i}, ${d} fits only here.`,hCol:(d,i)=>`In column ${i}, ${d} fits only here.`,hOnly:d=>`Only ${d} still fits in this cell.`,hHard:d=>`This is ${d}. Working it out takes notes.`,hBad:d=>`The ${d} in this cell is wrong. Erase it first.`,
+ result:(l,t,e,h)=>`${l}, time ${t}. Mistakes ${e}, hints ${h}.`,rec:o=>`New record! The last one was ${o}.`,rec1:'First record for this level!',recIs:o=>`Your record is ${o}.`,noRec:'Records count when you solve without hints.',
+ cell:(r,c)=>`Row ${r}, column ${c}: `,bad:', wrong',noted:'notes ',empty:'empty',key:(d,n)=>`Number ${d}, ${n} left`,inNotes:', in notes',wait:n=>`Hint, wait ${n} s`}};
+const $=i=>document.getElementById(i),all=q=>document.querySelectorAll(q);
+// Vanhat avainnimet säilyvät, jotta keskeneräinen peli ja ennätykset eivät katoa.
+const KEY='puolukkasudoku-1',REC='puolukkasudoku-ennatykset',CHK='puolukkasudoku-virheet',STAT='sudoku-tilasto',PREF='sudoku-asetukset',WAIT='sudoku-vihje',SLOT='sudoku-peli-';
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const clock=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
+const day=(back=0)=>{const d=new Date();d.setDate(d.getDate()-back);return[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
+let S=null,view='home',noteMode=false,games={},pref={lang:'fi',skin:'rasp',levels:{4:0,6:0,9:0,16:0},stat:9},stats={by:{},streak:0,last:''},hintAt=0,L=T.fi;
+let N,BR,BC,CELLS,PEERS,DIGITS;
+const row=c=>c/N|0,col=c=>c%N,box=c=>(row(c)/BR|0)*BR+(col(c)/BC|0);
+function geometry(n){
+  N=n;[BR,BC]=SIZES[n];CELLS=[...Array(n*n).keys()];DIGITS=[...Array(n).keys()].map(i=>i+1);
+  PEERS=CELLS.map(c=>CELLS.filter(d=>d!==c&&(row(d)===row(c)||col(d)===col(c)||box(d)===box(c))));
+}
+const free=(g,c)=>DIGITS.filter(d=>!PEERS[c].some(p=>g[p]===d));
+// Etsii enintään max ratkaisua ja palauttaa ne.
+function solve(g,max=1,random=false,found=[]){
+  let best=-1,opts;
+  for(const c of CELLS)if(!g[c]){const f=free(g,c);if(!opts||f.length<opts.length){best=c;opts=f}}
+  if(best<0){found.push(g.slice());return found}
+  for(const d of random?shuffle(opts):opts){g[best]=d;solve(g,max,random,found);if(found.length>=max)break}
+  g[best]=0;return found;
+}
+// Pankin tehtävä sekoitetaan: numerot, rivit, sarakkeet ja kääntö. Vaikeustaso säilyy.
+function deal(level){
+  if(N<9){
+    const g=solve(Array(N*N).fill(0),1,true)[0];let n=N*N;
+    for(const c of shuffle(CELLS.slice())){if(n<=CLUES[N][level])break;const v=g[c];g[c]=0;if(solve(g.slice(),2).length>1)g[c]=v;else n--}
+    return{given:g,sol:solve(g.slice())[0]};
+  }
+  const bank=(N===16?BANK16:BANK)[level],src=bank[Math.floor(Math.random()*bank.length)];
+  const digits=shuffle(DIGITS.slice()),lines=()=>shuffle([...Array(BR).keys()]).flatMap(b=>shuffle([...Array(BR).keys()]).map(i=>b*BR+i));
+  const R=lines(),C=lines(),flip=Math.random()<.5;
+  const at=c=>{const r=R[row(c)],k=C[col(c)];return src[flip?k*N+r:r*N+k]};
+  if(N===16){const num=ch=>digits[parseInt(ch,36)-10];return{given:CELLS.map(c=>at(c)<'a'?num(at(c)):0),sol:CELLS.map(c=>num(at(c)))}}
+  const given=CELLS.map(c=>at(c)==='.'?0:digits[at(c)-1]);
+  return{given,sol:solve(given.slice())[0]};
+}
+function newGame(size,level){
+  geometry(size);const{given,sol}=deal(level);
+  S={size,level,given,sol,val:given.slice(),notes:Array(N*N).fill(0),hist:[],sel:given.indexOf(0),t:0,err:0,hints:0,done:false,counted:false};
+  save();openGame();
+}
+// Jokaisella koolla ja tasolla on oma keskeneräinen peli.
+const slot=g=>g.size+'-'+g.level;
+function save(){
+  if(!S)return;const k=slot(S);
+  if(S.done){if(games[k]===S||!games[k]){delete games[k];try{localStorage.removeItem(SLOT+k)}catch{}}}
+  else{games[k]=S;store(SLOT+k,S)}
+}
+const checking=()=>$('chk').checked;
+const left=d=>Math.max(0,N-S.val.filter((v,c)=>v===d&&(v===S.sol[c]||!checking())).length);
+const wrong=c=>S.val[c]&&S.val[c]!==S.sol[c]&&checking();
+const say=t=>{$('say').textContent=t};
+const noted=c=>DIGITS.filter(d=>S.notes[c]>>d&1);
+const stat=(size,level)=>stats.by[size+'-'+level]??={played:0,solved:0,time:0,best:0};
+
+/* Ikkunat avautuvat puhelimen näytön sisään, joten showModal ei käy. */
+function backdrop(on){$('scrim').hidden=!on;$('home').inert=$('app').inert=on}
+function show(id){backdrop(true);$(id).show()}
+function hide(id){backdrop(false);$(id).close()}
+
+/* Etusivu */
+// Android-sovelluksessa järjestelmäpalkit saavat teeman taustavärin.
+function paintBars(){
+  if(!window.SudokuApp)return;
+  const c=document.createElement('canvas').getContext('2d');c.fillStyle=getComputedStyle(document.body).backgroundColor;c.fillRect(0,0,1,1);
+  const[r,g,b]=c.getImageData(0,0,1,1).data;window.SudokuApp.setBars(r,g,b);
+}
+function words(){
+  L=T[pref.lang];document.documentElement.lang=pref.lang;document.documentElement.dataset.skin=pref.skin;paintBars();
+  all('[data-t]').forEach(e=>e.textContent=L[e.dataset.t]);all('[data-a]').forEach(e=>e.setAttribute('aria-label',L[e.dataset.a]));
+}
+function drawHome(){
+  words();
+  $('games').innerHTML=ORDER.map(n=>{const l=pref.levels[n],g=games[n+'-'+l];
+    return`<section class="game" data-n="${n}" aria-labelledby="g${n}"><div><h2 id="g${n}">${n}×${n}</h2><p>${g?L.open(clock(g.t)):L.kinds[n]}</p></div><button class="go main" id="go${n}">${g?L.cont:L.start}</button>
+    <div class="seg" role="group" aria-label="${L.level}">${L.levels.map((t,i)=>`<button data-l="${i}" aria-pressed="${i===l}">${t}</button>`).join('')}</div></section>`}).join('');
+  all('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===pref.lang));
+  $('skins').innerHTML=Object.entries(L.skins).map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===pref.skin}"><i data-skin="${k}" aria-hidden="true"><b>5</b><b>9</b><b>3</b></i><span>${t}</span></button>`).join('');
+  $('statSize').innerHTML=ORDER.map(n=>`<button data-s="${n}" aria-pressed="${n===pref.stat}">${n}×${n}</button>`).join('');
+  let solved=0,played=0;for(const s of Object.values(stats.by)){solved+=s.solved;played+=s.played}
+  const streak=stats.last===day()||stats.last===day(1)?stats.streak:0;
+  $('sum').innerHTML=[[L.solved,solved],[L.rate,played?Math.round(solved/played*100)+' %':'–'],[L.streak,streak]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('th').innerHTML=`<tr><th scope="col">${L.level}</th><th scope="col">${L.solved}</th><th scope="col">${L.best}</th><th scope="col">${L.avg}</th></tr>`;
+  $('tb').innerHTML=L.levels.map((l,i)=>{const s=stat(pref.stat,i);return`<tr><th scope="row">${l}</th><td>${s.solved}</td><td>${s.best?clock(s.best):'–'}</td><td>${s.solved?clock(s.time/s.solved):'–'}</td></tr>`}).join('');
+}
+function openHome(){all('dialog[open]').forEach(d=>hide(d.id));save();view='home';$('app').hidden=true;$('home').hidden=false;drawHome();$('home').scrollTop=0}
+
+/* Zoom: kaksi sormea tai hiiren rulla, siirto vetämällä */
+const ZMAX=()=>N===16?6:4,Z={k:1,x:0,y:0},touches=new Map();let panFrom=null,moved=false;
+function applyZoom(){
+  const a=$('area'),b=$('board'),lim=(size,room)=>Math.max(0,(size*Z.k-room)/2),mx=lim(b.offsetWidth,a.clientWidth),my=lim(b.offsetHeight,a.clientHeight);
+  Z.x=Math.min(mx,Math.max(-mx,Z.x));Z.y=Math.min(my,Math.max(-my,Z.y));
+  b.style.transform=Z.k>1?`translate(${Z.x}px,${Z.y}px) scale(${Z.k})`:'';
+  $('fit').hidden=Z.k===1;$('fit').textContent=L.fit;
+}
+function zoomTo(k,px,py){ // piste px,py on alueen keskipisteestä ja pysyy paikallaan
+  k=Math.min(ZMAX(),Math.max(1,k));if(k<1.03)k=1;
+  Z.x=px-(px-Z.x)*k/Z.k;Z.y=py-(py-Z.y)*k/Z.k;Z.k=k;applyZoom();
+}
+const scale=()=>$('area').getBoundingClientRect().width/$('area').offsetWidth||1; // kehyksen pienennys
+const fromMid=(x,y)=>{const r=$('area').getBoundingClientRect(),f=scale();return[(x-r.left-r.width/2)/f,(y-r.top-r.height/2)/f]};
+function resetZoom(){Z.k=1;Z.x=Z.y=0;applyZoom()}
+function reveal(c){ // tuo valitun ruudun näkyviin, kun ruudukko on zoomattu
+  if(Z.k===1)return;
+  const a=$('area'),u=$('board').offsetWidth/N*Z.k,cx=(col(c)+.5-N/2)*u,cy=(row(c)+.5-N/2)*u,hx=Math.max(0,(a.clientWidth-u)/2),hy=Math.max(0,(a.clientHeight-u)/2);
+  Z.x=Math.min(hx-cx,Math.max(-hx-cx,Z.x));Z.y=Math.min(hy-cy,Math.max(-hy-cy,Z.y));applyZoom();
+}
+function gestures(){
+  const a=$('area'),end=e=>{touches.delete(e.pointerId);panFrom=null;if(!touches.size)a.classList.remove('pan')};
+  a.addEventListener('wheel',e=>{e.preventDefault();const d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);zoomTo(Z.k*Math.exp(-Math.max(-150,Math.min(150,d))*(e.ctrlKey?.01:.002)),...fromMid(e.clientX,e.clientY))},{passive:false});
+  a.addEventListener('pointerdown',e=>{if(e.button)return;if(!touches.size)moved=false;touches.set(e.pointerId,[e.clientX,e.clientY]);panFrom=null});
+  addEventListener('pointermove',e=>{
+    const old=touches.get(e.pointerId);if(!old)return;
+    const now=[e.clientX,e.clientY];
+    if(touches.size===2){
+      const other=[...touches].find(([id])=>id!==e.pointerId)[1],dist=p=>Math.hypot(p[0]-other[0],p[1]-other[1]),mid=p=>fromMid((p[0]+other[0])/2,(p[1]+other[1])/2);
+      const m0=mid(old),m1=mid(now);moved=true;zoomTo(Z.k*dist(now)/Math.max(1,dist(old)),...m0);Z.x+=m1[0]-m0[0];Z.y+=m1[1]-m0[1];applyZoom();
+    }else if(touches.size===1&&Z.k>1){
+      panFrom??=old;
+      if(!a.classList.contains('pan')){if(Math.hypot(now[0]-panFrom[0],now[1]-panFrom[1])<8)return;a.classList.add('pan');moved=true;old[0]=panFrom[0];old[1]=panFrom[1]}
+      const f=scale();Z.x+=(now[0]-old[0])/f;Z.y+=(now[1]-old[1])/f;applyZoom();
+    }
+    touches.set(e.pointerId,now);
+  });
+  addEventListener('pointerup',end);addEventListener('pointercancel',end);
+  // Vedon tai nipistyksen jälkeinen napautus ei valitse ruutua.
+  a.addEventListener('click',e=>{if(moved&&e.detail){e.stopPropagation();e.preventDefault()}moved=false},true);
+  $('fit').onclick=resetZoom;new ResizeObserver(()=>{if(view==='game')applyZoom()}).observe(a);
+}
+
+/* Peli */
+function openGame(){
+  view='game';noteMode=false;geometry(S.size);words();say('');
+  const app=$('app');app.className='n'+N;
+  app.style.setProperty('--n',N);app.style.setProperty('--nc',N===4?2:N===16?4:3);app.style.setProperty('--pc',N===6?4:N===16?6:5);
+  $('board').innerHTML=CELLS.map(c=>`<button class="c" data-c="${c}"></button>`).join('');
+  $('pad').innerHTML=DIGITS.map(d=>`<button id="k${d}" data-d="${d}"></button>`).join('')+`<button id="erase" aria-label="${L.erase}"><svg viewBox="0 0 24 24"><path d="M9 5h11v14H9l-6-7zM12 9.5l5 5M17 9.5l-5 5"/></svg></button>`;
+  $('home').hidden=true;app.hidden=false;touches.clear();resetZoom();draw();
+}
+function draw(){
+  const v=S.sel>=0?S.val[S.sel]:0,peers=S.sel>=0?PEERS[S.sel]:[];
+  CELLS.forEach(c=>{
+    const b=$('board').children[c],x=S.val[c],bad=wrong(c),nn=noted(c);
+    b.className='c'+(col(c)===N-1?' r9':col(c)%BC===BC-1?' r3':'')+(row(c)===N-1?' b9':row(c)%BR===BR-1?' b3':'')+(S.given[c]?' g':'')+(peers.includes(c)?' p':'')+(v&&x===v?' s':'')+(bad?' x':'')+(c===S.sel?' on':'');
+    b.innerHTML=x||(nn.length?'<span class="n">'+DIGITS.map(d=>nn.includes(d)?`<span class="${d===v?'hit':''}">${d}</span>`:'<span></span>').join('')+'</span>':'');
+    b.tabIndex=c===S.sel?0:-1;
+    b.setAttribute('aria-label',L.cell(row(c)+1,col(c)+1)+(x?x+(bad?L.bad:''):nn.length?L.noted+nn.join(' '):L.empty));
+  });
+  const mine=noteMode&&S.sel>=0&&!v?noted(S.sel):[];
+  for(const d of DIGITS){const b=$('k'+d),n=left(d),on=mine.includes(d);b.disabled=n===0&&!on;b.className=on?'noted':'';b.innerHTML=d+(n?`<small>${n}</small>`:'');b.setAttribute('aria-label',L.key(d,n)+(on?L.inNotes:''))}
+  $('erase').setAttribute('aria-label',L.erase);$('notes').setAttribute('aria-pressed',noteMode);
+  $('lvl').textContent=`${N}×${N}, ${L.levels[S.level]}`+(S.err&&checking()?`, ${L.errs(S.err)}`:'');
+  $('time').textContent=clock(S.t);drawHint();
+}
+// Kello voi siirtyä taaksepäin, joten odotus ei koskaan ylitä täyttä aikaa.
+const waitLeft=()=>Math.min(HINT_WAIT,Math.max(0,Math.ceil(HINT_WAIT-(Date.now()-hintAt)/1000)));
+function drawHint(){const w=waitLeft();$('hint').disabled=w>0;$('hintT').textContent=w?`${L.hint} ${w} s`:L.hint;$('hint').setAttribute('aria-label',w?L.wait(w):L.hint)}
+const remember=()=>{S.hist.push([S.val.slice(),S.notes.slice(),S.sel]);if(S.hist.length>150)S.hist.shift();if(!S.counted){S.counted=true;stat(S.size,S.level).played++;store(STAT,stats)}};
+function place(c,d){
+  S.val[c]=d;S.notes[c]=0;
+  if(d===S.sol[c]||!checking())for(const p of PEERS[c])S.notes[p]&=~(1<<d);
+}
+function put(d){
+  const c=S.sel;if(S.done||c<0||d>N)return;
+  if(S.given[c])return say(L.given);
+  if(S.val[c]&&S.val[c]===S.sol[c]&&checking())return;
+  say('');
+  if(noteMode){if(S.val[c])return say(L.eraseFirst);remember();S.notes[c]^=1<<d}
+  else if(S.val[c]===d){remember();S.val[c]=0}
+  else{remember();place(c,d);if(d!==S.sol[c])S.err++}
+  after();
+}
+// 16×16: ykkönen odottaa hetken, tuleeko toinen numero (10–16).
+let one=0;
+function digitKey(d){
+  if(one){clearTimeout(one);one=0;if(d<=6)return put(10+d);put(1)}
+  if(N===16&&d===1){one=setTimeout(()=>{one=0;if(view==='game'&&!document.querySelector('dialog[open]'))put(1)},700);return}
+  if(d)put(d);
+}
+function erase(){const c=S.sel;if(S.done||c<0||S.given[c]||!(S.val[c]||S.notes[c]))return;say('');remember();S.val[c]=0;S.notes[c]=0;after()}
+function undo(){if(S.done)return;const h=S.hist.pop();if(!h)return say(L.noUndo);say('');[S.val,S.notes,S.sel]=h;after()}
+function after(){
+  if(S.val.every((v,c)=>v===S.sol[c]))return win();
+  if(S.val.every(v=>v))say(L.full);
+  save();draw();
+}
+function findHint(){
+  const f=CELLS.map(c=>S.val[c]?[]:free(S.val,c));
+  const order=CELLS.slice().sort((a,b)=>(b===S.sel)-(a===S.sel));
+  for(const[fn,text]of[[box,L.hBox],[row,L.hRow],[col,L.hCol]])
+    for(const c of order)for(const d of f[c])if(!CELLS.some(o=>o!==c&&fn(o)===fn(c)&&f[o].includes(d)))return[c,text(d,fn(c)+1)];
+  for(const c of order)if(f[c].length===1)return[c,L.hOnly(f[c][0])];
+  const c=S.sel>=0&&!S.val[S.sel]?S.sel:CELLS.filter(c=>!S.val[c]).sort((a,b)=>f[a].length-f[b].length)[0];
+  return[c,L.hHard(S.sol[c])];
+}
+function hint(){
+  if(S.done||waitLeft())return;
+  hintAt=Date.now();store(WAIT,hintAt);S.hints++;
+  const bad=CELLS.find(c=>S.val[c]&&S.val[c]!==S.sol[c]);
+  if(bad!==undefined){S.sel=bad;say(L.hBad(S.val[bad]));save();draw();return reveal(bad)}
+  const[c,text]=findHint();remember();S.sel=c;place(c,S.sol[c]);say(text);after();reveal(c);
+}
+function win(){
+  S.done=true;say('');
+  const s=stat(S.size,S.level),old=s.best,best=!S.hints&&(!old||S.t<old);
+  s.solved++;s.time+=S.t;if(best)s.best=Math.max(1,S.t);
+  if(stats.last!==day()){stats.streak=stats.last===day(1)?stats.streak+1:1;stats.last=day()}
+  store(STAT,stats);save();draw();
+  $('res').textContent=L.result(`${N}×${N}, ${L.levels[S.level]}`,clock(S.t),S.err,S.hints)+' '+(best?(old?L.rec(clock(old)):L.rec1):old?L.recIs(clock(old)):L.noRec);
+  show('dWin');
+}
+const busy=()=>view!=='game'||document.hidden||S.done||document.querySelector('dialog[open]');
+function pause(){if(busy())return;$('board').classList.add('hide');save();show('dPause')}
+
+function start(kept){
+  const p=load(PREF);
+  if(p){if(T[p.lang])pref.lang=p.lang;if(L.skins[p.skin])pref.skin=p.skin;if(SIZES[p.stat])pref.stat=p.stat;for(const n of ORDER)if(L.levels[p.levels?.[n]])pref.levels[n]=p.levels[n];if(!p.levels&&SIZES[p.size]&&L.levels[p.level])pref.levels[p.size]=p.level}
+  if(load(CHK)===false)$('chk').checked=false;
+  hintAt=load(WAIT)||0;
+  const st=load(STAT);
+  if(st?.by)stats=st;
+  else for(const[l,t]of Object.entries(load(REC)||{}))Object.assign(stat(9,l),{played:1,solved:1,time:t,best:t}); // vanhan version ennätykset
+  const valid=g=>g&&!g.done&&SIZES[g.size]&&L.levels[g.level]&&g.sol?.length===g.size**2&&g.val?.length===g.size**2;
+  for(const n of ORDER)for(let l=0;l<4;l++){const g=load(SLOT+n+'-'+l);if(valid(g))games[n+'-'+l]=g}
+  const old=load(KEY); // aiempi versio säilytti vain yhden pelin
+  if(old){old.size??=9;if(valid(old)&&!games[slot(old)]){S=old;save();pref.levels[S.size]=S.level;store(PREF,pref)}S=null;try{localStorage.removeItem(KEY)}catch{}}
+  const s=kept?.S||(kept?.sol?kept:null);
+  if(s){s.size??=9;if(valid(s)){S=s;save()}}
+  const setPref=o=>{Object.assign(pref,o);store(PREF,pref);drawHome()};
+  const fitPhone=()=>$('phone').style.setProperty('--s',Math.min(1,(innerHeight-24)/912,(innerWidth-24)/432));
+  fitPhone();addEventListener('resize',fitPhone);
+  $('logo').innerHTML='<rect x="3" y="3" width="98" height="98" rx="18" fill="var(--board)" stroke="var(--thick)" stroke-width="5"/><path d="M36 36h32v32H36z" fill="var(--sel)"/><path d="M36 5v94M68 5v94M5 36h94M5 68h94" stroke="var(--thick)" stroke-width="2.5"/>'+[[20,21,5,0],[84,21,3,0],[52,52,9,1],[20,84,7,0],[84,84,1,0]].map(([x,y,d,on])=>`<text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="24" font-weight="700" fill="var(${on?'--onsel':'--ink'})">${d}</text>`).join('');
+  $('games').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;const n=+b.closest('.game').dataset.n;
+    if(b.dataset.l){setPref({levels:{...pref.levels,[n]:+b.dataset.l}});return document.querySelector(`.game[data-n="${n}"] [data-l="${b.dataset.l}"]`).focus({preventScroll:true})}
+    const g=games[n+'-'+pref.levels[n]];if(g){S=g;openGame()}else newGame(n,pref.levels[n]);
+  });
+  $('statSize').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setPref({stat:+b.dataset.s});document.querySelector(`[data-s="${pref.stat}"]`).focus({preventScroll:true})}});
+  $('bStats').onclick=()=>show('dStats');$('bSet').onclick=()=>show('dSet');
+  all('[data-close]').forEach(b=>b.onclick=()=>hide(b.closest('dialog').id));
+  $('skins').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setPref({skin:b.dataset.k});document.querySelector(`[data-k="${pref.skin}"]`).focus({preventScroll:true})}});
+  $('langs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setPref({lang:b.dataset.lang});if(view==='game'){say('');draw()}}});
+  $('chk').onchange=()=>{store(CHK,checking());if(view==='game')draw()};
+  $('board').addEventListener('click',e=>{const b=e.target.closest('.c');if(b){S.sel=+b.dataset.c;say('');draw()}});
+  $('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.id==='erase'?erase():put(+b.dataset.d)});
+  gestures();
+  $('undo').onclick=undo;$('hint').onclick=hint;$('pause').onclick=pause;
+  $('notes').onclick=()=>{noteMode=!noteMode;draw()};
+  // Androidin takaisin-ele: sulje ikkuna, palaa etusivulle tai (false) sulje sovellus.
+  window.sudokuBack=()=>{const d=document.querySelector('dialog[open]');if(d){d.id==='dWin'?openHome():hide(d.id);return true}if(view==='game'){openHome();return true}return false};
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintBars);
+  $('toHome').onclick=$('pHome').onclick=$('wHome').onclick=openHome;
+  $('resume').onclick=()=>hide('dPause');
+  // Tauolta avatut asetukset palaavat taukoon, ja ruudukko pysyy piilossa.
+  let fromPause=false;
+  $('pSet').onclick=()=>{fromPause=true;hide('dPause');show('dSet')};
+  $('dPause').addEventListener('close',()=>{if(!fromPause)$('board').classList.remove('hide')});
+  $('dSet').addEventListener('close',()=>{if(fromPause){fromPause=false;show('dPause')}});
+  $('pNew').onclick=()=>{hide('dPause');newGame(S.size,S.level)};
+  $('again').onclick=()=>{hide('dWin');newGame(S.size,S.level)};
+  document.addEventListener('keydown',e=>{
+    const d=document.querySelector('dialog[open]');if(d&&e.key==='Escape')return hide(d.id);
+    if(view!=='game'||document.querySelector('dialog[open]')||(e.ctrlKey||e.metaKey)&&e.key!=='z')return;
+    const m={ArrowUp:-N,ArrowDown:N,ArrowLeft:-1,ArrowRight:1}[e.key];
+    if(m){e.preventDefault();const n=S.sel+m;if(n>=0&&n<N*N&&(Math.abs(m)===N||row(n)===row(S.sel))){S.sel=n;draw();$('board').children[n].focus({preventScroll:true});reveal(n)}}
+    else if(/^[0-9]$/.test(e.key))digitKey(+e.key);
+    else if(e.key==='Backspace'||e.key==='Delete')erase();
+    else if(e.key==='z')undo();else if(e.key==='n')$('notes').click();
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+  setInterval(()=>{if(view==='game')drawHint();if(busy())return;S.t++;$('time').textContent=clock(S.t);if(S.t%5===0)save()},1000);
+  if(kept?.view==='game'&&S&&!S.done)openGame();else openHome();
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S,view}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>

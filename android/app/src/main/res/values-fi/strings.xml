@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="old_webview">Peli tarvitsee uudemman Android System WebView -osan. Päivitä se Play Kaupassa ja avaa peli uudelleen.</string>
+</resources>
