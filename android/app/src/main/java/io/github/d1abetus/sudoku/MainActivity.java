@@ -11,6 +11,7 @@ import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
@@ -165,6 +166,17 @@ public class MainActivity extends Activity {
             }
             return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null,
                     new ByteArrayInputStream(new byte[0]));
+        }
+
+        /** Android voi sulkea sivun prosessin muistin loppuessa. Peli on tallessa, joten avataan se uudelleen. */
+        @Override
+        public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+            root.removeView(view);
+            view.destroy();
+            web = null;
+            if (detail.didCrash()) finish();
+            else openGame();
+            return true;
         }
 
         @Override
