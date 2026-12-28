@@ -9,7 +9,7 @@ Sudokupeli puhelimelle suomeksi ja englanniksi. Toimii ilman verkkoyhteyttä eik
 
 ## Asennus Androidiin
 
-1. Lataa uusin `Sudoku-x.y.z.apk` [Releases-sivulta](https://github.com/D1abetus/Sudoku/releases/latest).
+1. Lataa [Sudoku-1.0.0.apk](https://github.com/D1abetus/Sudoku/raw/main/apk/Sudoku-1.0.0.apk) puhelimella.
 2. Avaa tiedosto puhelimessa ja salli asennus tästä lähteestä, jos puhelin kysyy.
 
 Vaatii Android 8.0:n tai uudemman ja ajan tasalla olevan Android System WebView -osan.
