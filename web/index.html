@@ -738,7 +738,7 @@ fi:{cont:'Jatka',start:'Aloita',open:t=>`Kesken, aika ${t}`,kinds:{4:'Pieni ja n
  errs:n=>`virheitä ${n}`,noUndo:'Ei kumottavaa.',given:'Tämä numero kuuluu tehtävään. Valitse toinen ruutu.',eraseFirst:'Pyyhi numero ennen muistiinpanoa.',full:'Ruudukko on täynnä, mutta jokin numero on väärin.',seeHint:' Vihje näyttää, missä.',
  hBox:d=>`Tässä laatikossa numero ${d} sopii vain tähän.`,hRow:(d,i)=>`Rivillä ${i} numero ${d} sopii vain tähän.`,hCol:(d,i)=>`Sarakkeessa ${i} numero ${d} sopii vain tähän.`,hOnly:d=>`Tähän ruutuun sopii enää vain ${d}.`,hHard:d=>`Tähän tulee ${d}. Sen päättely vaatii muistiinpanoja.`,hBad:d=>`Tässä ruudussa ${d} on väärin. Pyyhi se ensin.`,
  result:(l,t,e,h)=>`${l}, aika ${t}. Virheitä ${e}${h===null?'':`, vihjeitä ${h}`}.`,rec:o=>`Uusi ennätys! Edellinen oli ${o}.`,rec1:'Tason ensimmäinen ennätys!',recIs:o=>`Ennätyksesi on ${o}.`,noRec:'Ennätys tallentuu, kun ratkaiset ilman vihjeitä.',noStat:'Peliä ei tilastoitu, koska virheet näytettiin heti.',
- cell:(r,c)=>`Rivi ${r}, sarake ${c}: `,bad:', virhe',noted:'muistiinpanot ',empty:'tyhjä',key:(d,n)=>`Numero ${d}, ${n} jäljellä`,inNotes:', muistiinpanoissa',wait:n=>`Vihje, odota ${n} s`},
+ cell:(r,c)=>`Rivi ${r}, sarake ${c}: `,bad:', virhe',noted:'muistiinpanot ',empty:'tyhjä',key:(d,n)=>`Numero ${d}, ${n} jäljellä`,inNotes:', muistiinpanoissa',wait:n=>`Vihje, odota ${n} s`,hintsLeft:n=>`, ${n} jäljellä`},
 en:{cont:'Continue',start:'Start',open:t=>`In progress, time ${t}`,kinds:{4:'Small and quick',6:'Medium size',9:'Classic sudoku',16:'Large'},level:'Difficulty',close:'Close',discard:'Discard and start new',stats:'Statistics',settings:'Settings',lang:'Language',theme:'Theme',skins:{rasp:'Raspberry',forest:'Forest',sea:'Sea',sun:'Sun',paper:'Paper',night:'Night'},showErr:'Show mistakes right away',errNote:'Games don’t count in statistics while this is on.',reset:'Reset statistics',sure:'Are you sure?',resetText:'Solved games, records and averages are deleted for good. Unfinished games and settings stay.',cancel:'Cancel',update:'Check for updates',version:v=>`Version ${v}`,updTitle:'Update',updDo:'Update',retry:'Try again',checking:'Checking…',loading:'Downloading the update…',latest:v=>`You have the latest version (${v}).`,isNew:v=>`Version ${v} is available. The game closes while it installs. Open it again afterwards to continue where you left off.`,confirm:'Accept the installation in the phone’s own window. If the phone asks for permission to install apps from Sudoku, allow it.',offline:'Could not check for updates. See that the phone is online.',failed:'The update did not succeed. The game works as before.',updWeb:'This is the browser version. Updates are for the game installed on a phone.',noStats:'No statistics yet',
  home:'Home',pause:'Paused',paused:'The clock is stopped and your game is saved.',resume:'Resume',won:'Solved!',again:'New game like this',undo:'Undo',notes:'Notes',hint:'Hint',erase:'Erase',fit:'Whole grid',grid:'Sudoku grid',
  levels:['Easy','Medium','Hard','Expert'],
@@ -746,7 +746,7 @@ en:{cont:'Continue',start:'Start',open:t=>`In progress, time ${t}`,kinds:{4:'Sma
  errs:n=>`mistakes ${n}`,noUndo:'Nothing to undo.',given:'This number is part of the puzzle. Pick another cell.',eraseFirst:'Erase the number before adding notes.',full:'The grid is full, but a number is wrong.',seeHint:' A hint shows where.',
  hBox:d=>`In this box, ${d} fits only here.`,hRow:(d,i)=>`In row ${i}, ${d} fits only here.`,hCol:(d,i)=>`In column ${i}, ${d} fits only here.`,hOnly:d=>`Only ${d} still fits in this cell.`,hHard:d=>`This is ${d}. Working it out takes notes.`,hBad:d=>`The ${d} in this cell is wrong. Erase it first.`,
  result:(l,t,e,h)=>`${l}, time ${t}. Mistakes ${e}${h===null?'':`, hints ${h}`}.`,rec:o=>`New record! The last one was ${o}.`,rec1:'First record for this level!',recIs:o=>`Your record is ${o}.`,noRec:'Records count when you solve without hints.',noStat:'This game isn’t in the statistics, because mistakes were shown right away.',
- cell:(r,c)=>`Row ${r}, column ${c}: `,bad:', wrong',noted:'notes ',empty:'empty',key:(d,n)=>`Number ${d}, ${n} left`,inNotes:', in notes',wait:n=>`Hint, wait ${n} s`}};
+ cell:(r,c)=>`Row ${r}, column ${c}: `,bad:', wrong',noted:'notes ',empty:'empty',key:(d,n)=>`Number ${d}, ${n} left`,inNotes:', in notes',wait:n=>`Hint, wait ${n} s`,hintsLeft:n=>`, ${n} left`}};
 const $=i=>document.getElementById(i),all=q=>document.querySelectorAll(q);
 // Vanhat avainnimet säilyvät, jotta keskeneräinen peli ja ennätykset eivät katoa.
 const KEY='puolukkasudoku-1',REC='puolukkasudoku-ennatykset',CHK='puolukkasudoku-virheet',STAT='sudoku-tilasto',PREF='sudoku-asetukset',WAIT='sudoku-vihje',SLOT='sudoku-peli-';
@@ -845,7 +845,7 @@ function drawHome(){
 }
 // Päivitykset kuten Pasianssissa: Android-sovellus etsii uuden julkaisun GitHubista, kun pelaaja painaa asetusten nappia, ja antaa sen puhelimen asennettavaksi.
 // VERSION näkyy selaimessa. Pidä se samana kuin sovelluksen versionName.
-const VERSION='1.0.7',app=window.SudokuApp?.installUpdate?window.SudokuApp:null,version=app?app.version():VERSION;
+const VERSION='1.0.8',app=window.SudokuApp?.installUpdate?window.SudokuApp:null,version=app?app.version():VERSION;
 let update=null,latest=''; // avoimen päivitysikkunan tila tai null, ja GitHubin uusin versio
 function newer(a,b){
   const x=a.split('.').map(Number),y=b.split('.').map(Number);
@@ -947,9 +947,10 @@ function draw(){
 }
 // Kello voi siirtyä taaksepäin, joten odotus ei koskaan ylitä täyttä aikaa.
 const waitLeft=()=>Math.min(HINT_WAIT,Math.max(0,Math.ceil(HINT_WAIT-(Date.now()-hintAt)/1000)));
-// Ekspertti ratkaistaan ilman vihjeitä.
-const hintless=()=>S.level===3;
-function drawHint(){if($('hint').hidden=hintless())return;const w=waitLeft();$('hint').disabled=w>0;$('hintT').textContent=w?`${L.hint} ${w} s`:L.hint;$('hint').setAttribute('aria-label',w?L.wait(w):L.hint)}
+// Vihjeitä pelissä: Vaikea 3, Ekspertti ei yhtään, muut rajatta.
+const HINTS=[Infinity,Infinity,3,0],hintless=()=>!HINTS[S.level],hintsLeft=()=>Math.max(0,HINTS[S.level]-S.hints);
+function drawHint(){if($('hint').hidden=hintless())return;const n=hintsLeft(),w=n?waitLeft():0,some=n<Infinity;
+  $('hint').disabled=w>0||!n;$('hintT').textContent=w?`${L.hint} ${w} s`:some?`${L.hint} (${n})`:L.hint;$('hint').setAttribute('aria-label',(w?L.wait(w):L.hint)+(some?L.hintsLeft(n):''))}
 const remember=()=>{S.hist.push([S.val.slice(),S.notes.slice(),S.sel]);if(S.hist.length>150)S.hist.shift();if(!S.counted&&!S.helped&&!checking()){S.counted=true;stat(S.size,S.level).played++;store(STAT,stats)}};
 function place(c,d){
   S.val[c]=d;S.notes[c]=0;
@@ -976,7 +977,7 @@ function erase(){const c=S.sel;if(S.done||c<0||S.given[c]||!(S.val[c]||S.notes[c
 function undo(){if(S.done)return;const h=S.hist.pop();if(!h)return say(L.noUndo);say('');[S.val,S.notes,S.sel]=h;after()}
 function after(){
   if(S.val.every((v,c)=>v===S.sol[c]))return win();
-  if(S.val.every(v=>v))say(L.full+(hintless()?'':L.seeHint));
+  if(S.val.every(v=>v))say(L.full+(hintsLeft()?L.seeHint:''));
   save();draw();
 }
 function findHint(){
@@ -989,7 +990,7 @@ function findHint(){
   return[c,L.hHard(S.sol[c])];
 }
 function hint(){
-  if(S.done||hintless()||waitLeft())return;
+  if(S.done||!hintsLeft()||waitLeft())return;
   hintAt=Date.now();store(WAIT,hintAt);S.hints++;
   const bad=CELLS.find(c=>S.val[c]&&S.val[c]!==S.sol[c]);
   if(bad!==undefined){S.sel=bad;say(L.hBad(S.val[bad]));save();draw();return reveal(bad)}
