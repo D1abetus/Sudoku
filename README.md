@@ -3,7 +3,7 @@
 Sudokupeli puhelimelle suomeksi ja englanniksi. Toimii ilman verkkoyhteyttä. Android-sovellus käyttää verkkoa vain, kun painat asetuksissa Tarkista päivitykset.
 
 - Koot 4×4, 6×6, 9×9 ja 16×16, neljä vaikeustasoa
-- Muistiinpanot, kumoaminen, tauko ja vihjeet, jotka kertovat syyn
+- Muistiinpanot, kumoaminen, tauko ja vihjeet, jotka kertovat syyn (ei Ekspertti-tasolla)
 - Zoom kahdella sormella tai hiiren rullalla
 - Kuusi teemaa, tilasto ja oma keskeneräinen peli jokaiselle koolle ja tasolle
 
