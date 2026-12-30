@@ -1,6 +1,6 @@
 # Sudoku
 
-Sudokupeli puhelimelle suomeksi ja englanniksi. Toimii ilman verkkoyhteyttä eikä pyydä oikeuksia.
+Sudokupeli puhelimelle suomeksi ja englanniksi. Toimii ilman verkkoyhteyttä. Android-sovellus käyttää verkkoa vain, kun painat asetuksissa Tarkista päivitykset.
 
 - Koot 4×4, 6×6, 9×9 ja 16×16, neljä vaikeustasoa
 - Muistiinpanot, kumoaminen, tauko ja vihjeet, jotka kertovat syyn
@@ -9,7 +9,7 @@ Sudokupeli puhelimelle suomeksi ja englanniksi. Toimii ilman verkkoyhteyttä eik
 
 ## Asennus Androidiin
 
-1. Lataa [Sudoku-1.0.3.apk](https://github.com/D1abetus/Sudoku/raw/main/apk/Sudoku-1.0.3.apk) puhelimella.
+1. Lataa [Sudoku-1.0.4.apk](https://github.com/D1abetus/Sudoku/raw/main/apk/Sudoku-1.0.4.apk) puhelimella.
 2. Avaa tiedosto puhelimessa ja salli asennus tästä lähteestä, jos puhelin kysyy.
 
 Vaatii Android 8.0:n tai uudemman ja ajan tasalla olevan Android System WebView -osan.
@@ -36,7 +36,13 @@ keyAlias=…
 keyPassword=…
 ```
 
+Uusi versio: nosta `versionCode` ja `versionName`, lisää APK kansioon `apk/` ja päivitä `apk/latest.json`, josta sovellus tarkistaa päivitykset.
+
 Päivitys asentuu vanhan version päälle vain, jos se on allekirjoitettu samalla avaimella.
+
+## Ekspertti-tason tehtävät
+
+`tools/generate-expert.js` luo tehtävät ja `tools/solver.js` mittaa niiden vaikeuden päättelytekniikoiden mukaan.
 
 ## Lisenssit
 

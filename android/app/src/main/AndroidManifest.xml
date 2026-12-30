@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sovellus ei pyydä mitään oikeuksia, ei edes verkkoyhteyttä. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <!-- Vain päivitysten tarkistamiseen, kun pelaaja painaa nappia. Peli itse ei käytä verkkoa. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
         android:allowBackup="true"
         tools:targetApi="33"

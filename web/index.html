@@ -100,7 +100,7 @@ header button{width:44px;height:44px;border-radius:50%;background:var(--key);dis
 .n16 #pad{gap:6px}.n16 #pad button{height:46px;font-size:21px;gap:4px;border-radius:11px}
 .n16 .c{font-size:calc(66cqw/var(--n))}.n16 .c.g{letter-spacing:-.04em}.n16 .n{inset:2%;font-size:calc(21cqw/var(--n))}.n16 .n .hit{padding:0}
 dialog{position:absolute;inset:0;z-index:3;border:0;border-radius:20px;background:var(--board);color:var(--ink);width:min(360px,calc(100% - 32px));height:fit-content;max-height:calc(100% - 24px);overflow-y:auto;padding:22px;margin:auto;user-select:none}
-dialog p{margin:0 0 14px}
+dialog p{margin:0 0 14px}#upd{margin:6px 0 4px;font-size:14px;text-align:center}
 dialog>button{width:100%;min-height:52px;border-radius:12px;margin-top:8px;padding:8px 16px;font-weight:500}dialog>button:not(.main){background:var(--peer)}dialog>button:disabled{opacity:.6;cursor:default}
 @media(orientation:landscape) and (min-width:640px) and (max-height:460px) and (pointer:coarse){
 #app{max-width:1000px;grid-template:auto auto auto 1fr/minmax(0,1.1fr) minmax(0,1fr);column-gap:20px}
@@ -141,14 +141,14 @@ body{background:var(--desk);overflow:hidden}
 <dialog id="dSet" aria-labelledby="hSet"><h2 id="hSet" data-t="settings"></h2>
 <div class="set"><span id="langL" data-t="lang"></span><div id="langs" class="seg" role="group" aria-labelledby="langL"><button data-lang="fi" lang="fi">Suomi</button><button data-lang="en" lang="en">English</button></div></div>
 <div id="skinL" class="set" style="min-height:40px" data-t="theme"></div><div id="skins" role="group" aria-labelledby="skinL"></div>
-<label for="chk"><span data-t="showErr"></span><input type="checkbox" id="chk" checked></label><button id="bReset"></button><button data-close data-t="close"></button></dialog>
+<label for="chk"><span data-t="showErr"></span><input type="checkbox" id="chk" checked></label><button id="bUpdate" hidden></button><p id="upd" role="status" hidden></p><button id="bReset"></button><button data-close data-t="close"></button></dialog>
 <dialog id="dReset" role="alertdialog" aria-labelledby="hReset" aria-describedby="pReset"><h2 id="hReset" data-t="sure"></h2><p id="pReset" data-t="resetText"></p><button class="main" id="resetYes" data-t="reset"></button><button id="resetNo" data-t="cancel"></button></dialog>
 <dialog id="dPause" aria-labelledby="hPause"><h2 id="hPause" data-t="pause"></h2><p data-t="paused"></p><button class="main" id="resume" data-t="resume"></button><button id="pSet" data-t="settings"></button><button id="pHome" data-t="home"></button><button id="pNew" data-t="discard"></button></dialog>
 <dialog id="dWin" aria-labelledby="hWin"><h2 id="hWin" data-t="won"></h2><p id="res"></p><button class="main" id="again" data-t="again"></button><button id="wHome" data-t="home"></button></dialog>
 </div>
 <script>
 {
-// 9×9-tehtäväpankki: helppo, keskitaso, vaikea, ekspertti. 4×4- ja 6×6- ruudukot luodaan sivulla.
+// 9×9-tehtäväpankki: helppo, keskitaso, vaikea. 4×4- ja 6×6- ruudukot luodaan sivulla.
 const BANK=[["...86.1.......1.52.6...938439528741.1.45...38...3.4.7..561.294343......19.7....2.",
 ".89.637..7219584.3.3...1..9...3.7.95....19....95.462.76........318..2.5.95.68.31.",
 "4.......2.624..3898956..4177..39..6.6.9.54....13..7...5..149....765.28....1786.2.",
@@ -238,7 +238,8 @@ const BANK=[["...86.1.......1.52.6...938439528741.1.45...38...3.4.7..561.294343.
 "578..2...24..3.57.1.3.....87...89156681.7.3..9...1.8..3.9...645...64.....62.93781",
 "3..2.68758.93471...671....3..3675....7.....61.2.....59.8.763.12..14.259.7..5...3.",
 "..24.78.5.6.28..71.8..15.4.6.1.793.4....4.12..491.8657..3....1.2.47...3..168...9.",
-".479.....63127...8..8.56.473.9.4..2..5....463.8.5.29.18.376.214.......5..15..93.6"],["...86.1.......1..2.6...9..4.952.741.1..5...38...3.4.7..56..294343......1..7....2.",
+".479.....63127...8..8.56.473.9.4..2..5....463.8.5.29.18.376.214.......5..15..93.6"],
+["...86.1.......1..2.6...9..4.952.741.1..5...38...3.4.7..56..294343......1..7....2.",
 "..9.637..721.584.3.3...1..9...3.7.9.....1.....95.462..6.........18..2.5.95..8..1.",
 "4.......2..24..389895....177..39..6.6.9.54.....3......5..149....765.28.......6.2.",
 "3...7..2....4....9..25...4...13.7986..4..82...8.9....5.1.8..3...7.26.....38715..2",
@@ -327,7 +328,8 @@ const BANK=[["...86.1.......1.52.6...938439528741.1.45...38...3.4.7..561.294343.
 ".8...7...2...658...3..24...8.765.29....7..6.8..9..2.5...3....4..98531.6.1...7.3..",
 ".8...173.....39845.735..6....18....339......4..43..9..23.91......8..639......3..2",
 "...9..6.841.5..7.986..........63.9....4.28.767..4..........3265.8.2593.72......9.",
-"7....1...5..3.7..9..2..9.57..5.4...19..8.34..36..127....3...1...1.....7.697..8.43"],["..8.3.......769...7....4....6......8.946..7251..8..69..4..9...2.......7.3.9.5....",
+"7....1...5..3.7..9..2..9.57..5.4...19..8.34..36..127....3...1...1.....7.697..8.43"],
+["..8.3.......769...7....4....6......8.946..7251..8..69..4..9...2.......7.3.9.5....",
 "....2..1..9.8....3.1....7.8.....4.3.....9.6..5...1.....3...8.9.84....2.6.2..47...",
 "5...78.3..74.3.1......9..2...8......19......5.2...3....51.....2.3.1.2.78.....9...",
 "2.6.83.7................249.5.8...368.1...5.7.4.......1...2...3..96.5........9...",
@@ -416,99 +418,9 @@ const BANK=[["...86.1.......1.52.6...938439528741.1.45...38...3.4.7..561.294343.
 "......197..1.8....3.47..........862.5...26.1.6.......37..269.5...9.......8...5...",
 "..1.94....5..3..7......7.2....4...59..9.....8.458..1...9...........6.8..7.....546",
 "...72.4....1....8......6..94.........5.6.2..........26.3.5......2....8.3.15..96..",
-".3.4....2.6..1....2....5..8....7......82..9546..5..2....43....5.9...4...1........"],["3...8......49..76..2.1...5.9...3...7.1...24..7...6......1...52......4...83....9..",
-"6.9.1..............8...2.65....3.5.9...7.....82....1........8..75...832..4..6....",
-"2...9..7..5.....6......632.4...7........827..86.4...5...8.......918....4.....49..",
-"..8...9....25.......9..617.....15......9.75.3........28.....7..5..3.....26....859",
-"....5.12.136.7......2.4.....678....5......43.....2...67.9....4....7.......8.625.7",
-".....1......8.......36..8.41.9.2..6..6.3..5..4.....2.9.....4.92..4.5.3....6.8..7.",
-"..48...5....75..1.........3.2......5.5...93..7....38.....17..36.7.....2421.......",
-"......3....76..........57.2..63.8.9..8.......2.19....784..6..5..154....6...8.9...",
-"..5....219....5......6..3..6..1.7..5....6..8....5..4.......98.23...485..7........",
-"....6.75.....438...87.1....23...4..994.....2.7.........9....5....6....7....1...36",
-"......2....7..6.18...5.....6.34...81..8......4.27..6...9...782.2......4.....21.5.",
-"..2.6..3......4.5.5.7..29.81...8.....7.......435.1........46.9.........33...596.7",
-"72.1..8.3.61........8.7.........4.5.987.....46.......2...8.3..9...6..517....9....",
-"..67....1.19...6.........4.....6.5...23........19.7..2.4.69..5..6....3....7.428.9",
-".......6..92.6.....615..92....3..7.1......5...8..5.3..3...1.....5.....19..92.76..",
-".7...5....1.89.....84.....5.62..7.3...19.4.2.3..............2..63...91.....14...6",
-"5......1.36.52.7..8...9....1...7.....59...42.......3...8.23.5...4.8.........67...",
-"6...1...7.4.3..5.6.2.........19...8..6....4.5...2.8....9...1...7.3.5.......4.93..",
-"5..8....2...........2.6.9..65.72.......6...3...1.3.8...4......7....1.3..1....54.8",
-"2...4..3.6......7..489..2.........6..3.27.......19..87.9.......5.76.......4.217..",
-"...28.9..3....9....5..4....18.....7.2..7568.15..1..2........5.2.....7.....4....36",
-"2.....93.4..7..........5.825..1......4...9..8.3..2..1..2.9.....1....4..5.....13..",
-"...........6.54....48....21....8...3835....7.1....65..92...........6...5...27..8.",
-"5...97......6......21..39....821..6...........97.5...........4984..751.......8.3.",
-"..1..856...8.2.1.9....5......5.6.......5.9.2.8..24.......4...37.16.......7.3..8..",
-"......4......259..3...9..614.9.3....1.8.....9.....76....3.....8.51.62........95..",
-"5.14..7......89..6.......8.9..2......43.1..5......6.......5.37.........82.4.....9",
-".7.....31..9.18.72.....7.........61..4..36...8.....4.9..57.......28....7....6.15.",
-"..2..4......5..7.247.....919.....36.7......1...5.6......6421...2...9.6.......3...",
-"..64...7....2.7...2....39.4.54.7...6.8....1.3.6.........3.514.....3..6...256.....",
-"7....4....18.7..4..3...68.......92.....54...1..6.21.5.6..7.....2....8.79....5....",
-"..6..3.1.7.......8...62..7..2...91.7.4.2............9.1......5....4.6...96...28..",
-"...9...7.4...6.3..3...85..2.2...36.8....5.....1.....9...3..9.....1....2..4...21..",
-".94.82.........8.......5..2..57...389....4.76..7..9....8..2...46....7....723...5.",
-".....3.4...1....96...9........4....24..7.51..6.............635..8...2..937.......",
-".4...9..2.6...3......27..15..8..1...4.....5...598........94.2..3.....9.41...2....",
-".1..3..7.7..21.94...34.........25..9..41..58.................57.9.......561..7...",
-"2..6..9.3.....9......34..1..39.....4...1.....48..3...7.9.8.6....6......95.7..2...",
-"..1.6..37..2..9.....6....4....2.1..8.6.97..........5..7....26.3...7..9...8.35....",
-"..8.5......13..6..65.......2........9.4...5715......644.6..1..9...8.........954..",
-".9..2....7.5....6.....8.7.1..2..437.........8.4.8.7..94..3...9...61.....3.....2..",
-".1..3..8....5...6...26.............6...3.47.8...7...298....2..4.59.......36......",
-".2..3...1.6....75..18....49.9.8..5.....2..916.....3.....2.8...7..7..5...1.9.2....",
-"..3......9..4.3..6...2.65......6..9...2..7....5...1.43.4....9..5....98.16........",
-".....42.8....2.13.7........6..59.7..3.7.1..8.......4...3..5.82..5.8....42..9.....",
-"..24....9......7...3...1.4...7...5.339.2......4.....7.5...17..64.6.8....1...9....",
-".5......8...6...2.93....6......5.8.7....9.3..3..21..6...........7.9....1.4.12.95.",
-"....64...6.9.8....1.....3.......5.71.8...7..9.6.8..2.4..54.....3.852....2......1.",
-"...9....2.27...14.....3..68..8...315......2..5.......63..45......67..8...9.31....",
-"....48..7....1..5..5.7.9.........6..3618..........5..22...547...7....3...4....268",
-".3.1.....1.85...7...56.3.1......69....1.5...4..4....3.....2935.5.........9....2..",
-"..5...1....3.6.75.8.....4.2.7..9...64......2....8....5..7...5.....6.9.1.....81...",
-"3.....8.6.59.4...........9....3.......645.....7581.6...9.5...87....7.2.3.1..3..6.",
-".36......1827....6...9.1.8.7....8..3....1..2..41.........2..6.7..4.9.....6.....4.",
-"..963..8..68....1..75.18.....72..4..2.......6......5........1...9...5..7....87..4",
-"..5...47..9...2.8...43...2.....36.4....5..........97.....82....8.91..5...317.....",
-"..3...7.4..82..5...5..4.2......2...6..51...9...1.5....4......1.1..86......7..98..",
-"..16......3....7.9....91...7..5..2.......8..1.2.....3.8...5...41.6..98....97.....",
-"4.....2......261.......9.83...135..4....4.61..........3.6.5..9...97......45.6...7",
-".4....2..85....41.2.3.....79...2..7....7.........34..93.2..9..6.94.6...8..85.....",
-"...1.......1.76..2...8...47..2......38...4.1.....5..6..1..8.5.9.2.34...173.......",
-"9....52...3.62.8..6......4.........1....5.7....7..1.8..5.16...9.9....4.6....72...",
-"..26.49.15........4...21.5.......3...8.7....92.1....6.3.5..96...4.....17.........",
-"..7...3.99.36..8...6..7...4.2...864.3....2.9.......2.1.....4....12.6.......5....2",
-"...729..........4.1...54.6957.3.............6..2.......49.8....6....743..2.6...1.",
-"5...7...8.82.......715.93....5......2......1.6...54......7.5.6.....6...4.3.2....7",
-"..7.....23.....5...6..8.....3...9.8.482...6..9......2..9.5...4....8.7...57.6.1...",
-".5....7.....42..6.9....14..8.26..94.....7.21...39..........85...14.6.............",
-"4............9..1..3.27..5.1.9..2..8..7..4..2.5..3....96.3..8.1.........5......3.",
-".6.83.1....7........5.21.8.......8...2.....754....3.......9...2....84.5.3.92...4.",
-"....8523...32...5.....394.1.....6......7....9..692.8...2..5.1..........741.......",
-"..31....48.2..7.......93.7.258..4.1.7.12...39.......4.....26.5...........847.....",
-".....2.4.......6.72.5...1.....5.6..4....8....9..7.4...43.8...9.....75..61.......3",
-".728.3.......7..3....92.5.7.....6.........74.5.97..8..6.......4.4.1.8..9..8......",
-"6....81.5.19.7.3....34.....9......5.........9.3....72.....89....2...1...8..32.6..",
-"3.....8....76....5..6.1..9.....4...8.7.2..4.....7....9.3.........9.2.3.76.1..5.4.",
-"45..2...8.....192....5.34......9..7..3...6.....2...896.46...2.....3......21....3.",
-".92.81....1..2........4.....4.51.7...5....2....3.9..167....8.....4.....1.6.....84",
-"43.92....1...68...97.....28..3...9....4..5.6.....9...4....41..9...2....6.8....7..",
-".2.87..9...3.....78.45......45......1...........19..6...625..7........1.73....6.4",
-"...4........2.1..9.....526...1..259..3......27.5...1...9....4.8.5...6.2...27.9..1",
-".2...8.37...7.......7...2.98.9.........4.3.6..5..8..7.1..6.2.4..9..4...2..2......",
-"...94.......6.25..2....5....8.3.4.5.....9.34...1.....8.57.28.1.1......94..8....7.",
-".5.7.2..6..4...2.........4.6......97...5.....298.1.5.....46.........3..11...5..8.",
-"..7....25.3...6...9..4...1.....62.5.5......7..613......58...2.1......5....4..1.8.",
-"....349.83..95............7.1...3.....628..........4.6....478.9.6...83.2.4.....6.",
-"18.64....2...13..9...........4...16...6.9.3....78......3..8.4.2........39..4...7.",
-".4.2.9...7..6....9..6...4...6..7......74.18....4.5.3..5.9..4.72.2.......6.1.2....",
-"...2..1.......4..954.....6.46.8.2.351....7..4.9.........1.3..7....6.......8..94.3",
-"...9..6.36.4.......178....2.7...5.2...........25.3..1...8....5..3..2...1....1.9.."]];
+".3.4....2.6..1....2....5..8....7......82..9546..5..2....43....5.9...4...1........"]];
 // 16×16: a–p = 1–16 ratkaisussa, isot kirjaimet ovat valmiita numeroita.
-const BANK16=[
-["eApJKDlHMoCIGnBfLMGDpOJCFAnbIHEKiBHfANemkGPjClodnKcoIFgBDhlEApmJfjIBEpOKANDGHCLmMDAHGlBNcKJOEfPiKlOECMfABPihDjGNPgNCJHdILEFMbaKoChMlfEnPjBgdKoIABifAmkhOpcENLdjGdpKGbjcLOIAFMenhjOenDAIGHmKLPBFcGEdkHIAjNFbpOMCLOFBmLCKEijhANGDphCLPnbMfgDoKJIAeANJiOGPDelMCFkHb",
+const BANK16=[["eApJKDlHMoCIGnBfLMGDpOJCFAnbIHEKiBHfANemkGPjClodnKcoIFgBDhlEApmJfjIBEpOKANDGHCLmMDAHGlBNcKJOEfPiKlOECMfABPihDjGNPgNCJHdILEFMbaKoChMlfEnPjBgdKoIABifAmkhOpcENLdjGdpKGbjcLOIAFMenhjOenDAIGHmKLPBFcGEdkHIAjNFbpOMCLOFBmLCKEijhANGDphCLPnbMfgDoKJIAeANJiOGPDelMCFkHb",
 "chIPLfNajBMGDKEoDFmOBPEiKHNcaGljngJBCKhDElOaPmfiKleAMgjOIpdfbnHCADKHiJPcFOEmGLNbepLCOmKhBGjnIfDAmIgNALBFCDpKHOJEOBFJEDGNHaILKCMpJedgkhcLNmAIObPflkaFNEIjPcBOmDGhpnbMfaOgdJKHCEIlhCOiDBMpGflEjAkNBmnLJcDKaEhPfioGgAPkHOLEMIfBNJCDiOcDPNFBLKGJEHAmfjhEGiAMONcdLPBK",
 "PHFeClJBOikGNDmaJBciFaKMNpdeHoGLLknAIgOdMJchEBPfGdOmNeHpBaLfKicJDnJPAcMgEFOKIlBHmfeOHiBJpLnDgcAKCIblOkeNHGJAPFDmAGhKdPFlimBCOejNKPiCmDnAfBHljGeoEjDfPBIKangOMhlcBmLNGhCODEPJaKfihoAgEJLfKCMIDPNboEgJBNPIchfMLakdNCKBJOAELDIPFMHGFLPDKMGHJOAbCNIeiaMhLfdCGkENBJop",
 "onFAHKMeCLDgBIJpDPkJCfGLHBIEonAMIbhLdJAnOMkpEFCGMCegBPIOFJNaHklDhDIFPaNCjEbOGmKLlKnEoHFgMAPIjDbcgMAbJDLiKNcHfOPECJPokBemgDLFAHiNKAldGCoFnHMbPJeiEOBNiLDKPGJCmaHffGmpAEjHlIoKncDbjHcimnbpAFeDKlGOAlgKFOCBIpHNDEMjbiocemPaDKFJlGNhPFjmNGhdECAliBoKnEdHLiKJBOGMCPfA",
@@ -588,38 +500,237 @@ const BANK16=[
 "kfgDjohaNeImpBlCmnAlfpEijCkbgOhDpOejcMdBahglnIkfChbiLknGoPDfameJlcoKIFgNeDmaBJPHdInmejaHlKBpcFogEafbpcoMHgNjKldiGpjhkBldIfComnAeJKdOALpfcneGihbmbeCpnhKjFMoilDgaaMiNgDCobJlHEkfPflHgmIbekApdJCnOogKcdnJlPiheFAMbhDmEbaicGLfkOpjniBlaHefPmOjNdgCknJPfoGMkdbaCheil",
 "eBpMaclGdNJoikfhkjLhPDInefAgBocminAGfkeobmchpldJdoFCHjMbiplKnagEBdJNKhcafEmioglPlkeIobGdPJhnAcMfHcMAepNFGodlKjbIgPofiljMcBKaenHdclBdmOkiAhGPFejNAEkPLfbJodnCmhigmGioCnHpjlFedBaKnfhjdgaEkibmcpOljIdKgMohNcebLfPapaNlbEfcmGIjhdkoOHgbnidkLapFJmECfmcejAPLhkOdgiNb",
 "jdpIlcAkeOMhgNfbaoMCfHiDbJgnKlpENlBhmjGEafkPocIdkGefOnBPIcldJHmaijgLNmcBoePkaFdHefhDJokiMaNgbPCLbpnagfEldihcmOJkcMoKaPdHlBfjegniFhdbClpNgmeAIKoJOicEbGhakpJfndLmLkaMDEjfhnoiCbGpPnjgIkOmCDBlhAeFgeFPkilCjHAODmbnMcKjhdnGPlIbFeaohaloebfJNgdMpiKcdBInpamoFkCEljhg",
-"BpehdjOiGMaFLcnkfladkgEpNbCiomHjIOjCNlmBPkhegFdAKnMgaChfLDOjpibEobLkInAmecpdHjfgjDiFEkgConbhMpAlHagnpdLojfMKebICpECmBhFjaGiLdOKnnjKihbpEMAgofLCDcmoLFajKhiDBNegpAgHpmodlfEnciKJbeFdBGicnKljpahomGIfojMkdbpLAcNehDhpElfbGcokNJaMIlknjCeIAdHfmBGpOmCbaOPNhiJEgkdlf"],
-["OfiKjHcdnpbagelmEmhpIAFlocGkdNJblcnAgekbMjfdPhoiJGBDNMpoelhifKACdHclPnImkGaObfejBogjHdaEPinfLcMKAkEfCgojbmlhidpNpNMiLFbKjedcoGhAgpdMobecAkiLhJNFCjKOdIlHFnPeaMbGNElhapmFGBCjkoiDfIAbkjGnHdomEpclhlPGmcnadOkBjifEiBjcfodgLheNMaKPKaonelJPiFmgcbdhmdfebKhiCAJpnLgO",
-"GcdEnKLmhifjaBPobhoPgacJnlemkdfImjIfbohEDKpAgcnlaLknfpiDGocBMJeHhOnMdiPCjAbFEklgEgPkmFjaocNLdhibcfAlKBehmDigPnojDIbjOLGNepKHFacmJeMAhdNkCfoIlGBplnfCemApbghdoIjKipgdljBoknMECfhaOkhbicFgLJaPneMdnMJHaeklPBdciogFFbeOphDiamgnJLkCpDlGcnofiHjKbmaEkAciJgMBFEloHpdN",
-"EgDNLoMphKacbfIJMalofgbiEjPdcHkNIfhcAeKJlObNpDgMpKJbnhdCmigfAeolDecIMjGaNpoKFlhBLHpGDKEobfjAnCmiKbFjIcpndlmhOaEgonmahbfLgCiekJPDNlbdeiamFhcpGojkcJeMBLokAgDihnfpfPakjnHgoELbmIDcGOihpFcdJnkMlBaeBIgLcmjekAfodpNHhCOfGDnbPmejiklAjdkpOAlhibnGeMcFAmNeKpIFCdhljgBo",
-"BDMnOahKIJpeFclGjCAhiFbdMgLknoepGEoIlPcmbdfnaKhjlKFpgNEjoahciBmDoFemhLnIjkbAdPgcNgIlJbdepfcOHmkaHjbCAkgplNdmOiFeKPdafomCHegijlNBiaHgMCFBkpOledJneBKoDjplniagmhCfcnlDKeahfmJbPGoIfmpJngioChEdkABlaIjkedlFgcMhbnPoDocfBHkaeLnPgJIMphGbCmjNdoifleAKmLNEpIogaBKJcFDh",
-"aOhMlJeckDfbnGpijibemhPaOcgndfkLCfPkdNbGHiELJaOmgDnloKifajpMCbEhkgIhEDaNpmLFbjCoonMJbfhpiKacGdlefPldICgOebjHKnmaEbAcjmkLdoNGIphfnmoIAljdCPhefkgBDHefgiOblnKjmcAPlcJGKPfhmABieONDpakbNECmfgodhLiJhEdPfgnkjlmAoIbcIkcnhaleBFDopmjgBjfApomIGhCkledNMlGOcbdJNEiPahFK",
-"pHiJEgMnBaOfkLcdangmHFldPeKcojIbLoBEkpaCDjmighNFfDKCojBilgNhmapeJIdbfnCLgkhAepMOnLaFdKimeobPjGhCoechjBpgMlinFDKagmPkaeohFCjdlnBIifnOcmgAJhPLdbEKcajDNhefkbgMPIOlbKmGloDpnIfeacJhEphlBikJCDaoNmfgkGFaMLjEIpcBhodNdjEipCHOAnlKbfGMHcLNgdfboMejikapmbopIaNkhfDGcelj",
-"ilFOhjpDEBkcMnGaaCDPgmfenLiHbkJoJNKbOAilMfpgChDehemgcKNbAdjofPlIkmjcidOfbhePganLeinlpGCaKodJhmbFGBPAeHlnFMcIdjokFoHDkbJmgAlnpieCodemBnacPIGLJfKHchgfleMPjKnbiOAdLabjDihkoEfMnGcpNpIkFogJdChalEmbbjoiNpDhlGakEcFmdkaeJcbgipmFOlHnmgLHAfeicnOdkBPJPfCnmLkohjBeadig",
-"aNofdJlgciKHbMpedjcimKeHpOBlnaFgpgelcObnAmDFhkjimhKbpaIFjnEgLcoDKmnjiLdBgcopaFehoPLdghnAmeFkciBjCfbEJpkmnahIdGlOiAghfEcOBljDMpNKnoiMlcjPHbGEFdkaHlfkenAdOPmjGbiCgBAphFokldiCeJMnedJCBGmiFknaPOhLjKMNabFeDgLoIHcpfEdOkMGCihPnJlaBbcPgoiHlejAmknDflihaNdPJkfcbOegm",
-"kgfalbMcphdOeNIJdljCHeAgBkINFpOmPnbokidJmceFaghlHiemNFPojglacbdkFcDijLghoaKpmeNBnEOBcdkPhiGmLajfgjLpImfACenbodKhMAhkboenLFjDgipCeOnfAgCdkPBJhlmiabmGeKoIdlfHpjCNlDPhMjbfinAckogeiKcjpHNLgMoeDFbAbMAdGniKfoCljHepCFGeoplbNjHkiMADohknfajmEdPiBcLgjpildCheabMGNKfo",
-"DGjKmLfbpcOaeHnifemoJcAhginKPdBlhipcNgkodlbefAJmlNabPDiefmjHGOKCekNpdjolmbcGifHajMoFchnkLaeIdbGPgcDAIEbpnjhfOLmkIblhgAMFodkpnCEjkFinHPcAeOgjbmldolhdBIemkNFcjpagpabgOnJdIHMlCKfeCjEMfKlGBpaDhioNnHFLKOpjcGimAeDBMPkJABgIhedolncFaOciefdnjKLbmgphbdgElmhCafPnkjio",
-"OhldMgeKJnIpFaCbgnemCLfIkadbPJoHKfBiapOjhmlcGEdncpJAnHdbOGFelikmhMCekaGNpFoJBdliajOKiDhLcbmnefGPBDNgpemfliaHckjofliPojbcedKgnHmANkfobcAEIhGLJMPdpAHCJFlomendigbkeidbgMnPacjkHofLlgmjhiKDBOPfanEcDePflniMGKCaobhjIcgheopaDjBmKLnFmokLfBjGNPhidcaeJbaNdkcHfLeoMpig",
-"kdmiefAjPnLHcbgOoaBhNglpmfecJIDKLgjCiOMhBAkdfnpePfENcKdbJogiMahlAhKgPlENcbmjIofdjeDmgicaohFNBLKpIoNfbdHmEkplaJcgbCpLFJokaiDgeMnhgMokHajfieNbDPLccjlaOBGidPhfkemNdbhPMCneKLJogfiAnIfEdpkLgCaMOHBjHKcOamfDnjBplGeifliJKnbohgcEpdammngbJEpcLdIaHkoFepAdlhIGFMokncjb",
-"gAlnmkiOpFDjhEbcfDpbglCehniaMojKjMkHbApdOCElnfIgOEicfHNJgbMkpadlhiFkpgmndeaoJLCBngBpdfoijlcMEkhadceJhblakPfIomGnalmOjEKcbHgNdPFiPhNeiMGBAojcLDKfBjGlcdEFMkNpAiohiFcmoNakLgHDbjpekodalPJHeiBfgCnMlPJfnohMCakGIBedcbogKiDpNmlefhajeNhDAcFlijObkgmpmKAIEjBgfdphCNLo",
-"KmNoJcBgfIadlhepBGefhAImclpJodnkIHdpklfenBOMGjaCaljCOdnpekGhbMiFlFHnepJakgmodicbeaPBcomLdfjiKNhggIkjNHDfLcbEpAOMOCmdibgkphnAJlFENklGajcoIeFbhpMDCjfhGiedMpKNablODEOmfnPBgahlckjIpBAIlmKHojDCfegnfOBldgAnHMeKicpjMpiebklJAocFngdHjDgamFHCbnipEoklhncKpEoiJdLgmfBa",
-"OfIhGpcNkaElBmDjJmdkbhfEPgioLncAelcnAOJkFdbmipHgBgpaDLMinjCHfeoKaBEIhdlgoKNpCjmfmhJFKcoBLeDAngpIgCnlmipAbFhjEOkdkdopjnEFgcMihAlbhjGcoealMIpfDkbnioLEFkbMdNagpCjhPnKMigDhCLjbofAedaFbpjncEhOkGlimlkhOnfipAMGDjBeCCEbdLmkJhpfnAIgofimGcaHojBlekDNPnpajEBgdiokCMhFl",
-"lEiHNmpckbaoFJgdJnBmdlfKEcGipaoHGoCDIBajMpHflekNkafpogEhndjlMbCIdGJaPfnlhemcOkIbPBlcaohgdiKjenFMnhmoEIkbgfLADpjCeFKiMJCDBonPhGalAdolkNjicHfebmpgmcgEhDbFPaOnJiLkbKpjCaOeLGImndHfhINFLpgmjkdbAceOFpeGbkMoanchIlDJcjAbghinFlEDkOmpoMdkFELpIjbgChnaIlhNjcDaOMpKgfBe",
-"jNBkcLmGdFoaHepifeMdjpnILbhKOCAGcilohDakemgPbjfNhPgAboFEcJnidlMKlfigDmPnKCEoJaBhncoEKaGbjhpmlfIdAdjpFiEhNgBlKoCmkMHbljoCAdIfengpDafhmnIoblkGCpEjgkeLAHcJIPFdmbNoObpcEklFhnmJgidaMjnigBdpOacefhkLpOdFiehaMkjbnGLcBGaJNcKDFiLhpmoEElKNPfjmgoacidhBIhcmOgBlpeDnakjf",
-"MnacFokjiHdpgBElpebhgdcLjOfMNaikIkFjBPeAgnCldhMOdoglHNmIBkEajPcFEgHoifanpLbJCmKdaLiNEjgdkMhCoFBpbfjdckpMeIOGalnHcmkPOblHFdAniJGEfDmGaLoeNCJbhkpIKhcEjmifopldBNAGOjlbphngaeiKmdFcNipADCbkhGMFeOljJcnFKeDblaGHPIomgBEkmaJoDfpiLChnhaomlifpcjneKgdblPdInghcmBkOfeja",
-"fCiPkeJGnLHmDAoBhoGkMdnAbiPfjeClEbaLcfPhOdjGmInkNJMdBIloKeacgFphpMBCiNajgoEdLkhfdijaplfcmHKBeOgNgNeoHmdKFcilaBjPlkhFeGobajNpIdMccaKnoPbDlFmjhgEimpFHlKcNeGoIbjadjEObghiFckdAnplMiLdgAjeMpNbHfCKOkfnjdOhPimgECLbaagPIFckeHBlnomdjoHcMJbGldAfkPnIebdLenamijpCokHfg",
-"fBElpcGDiAkOmJhnjCgoBaLnDHeMipfkaMNKFohipJlCebgDdHpIjEkmGbFnCOaLlocBNfpJhkgEaIdmmGfhkLdbnIcajeopkjdeOiacFMPBnglhnpiamHEGodJlfCKbbiaCgjOlMehkPDnFhfoGIPBKacNDlMjeeKmnhdcfJlIPoabgpDLjanmebFoghKciOnHfebJpcgdiklMAcebmdkFHLPajGnIoilKdCGnaeoMfBHpjgAJPlMioKnbhDfEc",
-"NbfMgjaHeIoKcLDplAEJNpibdmgcfhOKiCHdokmlaPfjbeGNOkgPCfeDnLhbAJmiPgKbfdcNojAlhmiEdnjhiEBkgFpMoacLeMcoJHlaKdINgBpfAFlIpOgmbcehndKjbdofkChgIalpenjMKimgAbnojEcDPflhjEpAdlfiMhNOkGBCCHnlemPJfkBGDIaOgldchiOepbmFJknafJinmGDPhOkAlCEBHpAEbNkcLGjimofdmOBklaJfCndeIphg",
-"lepgbNidMajchKfoFonIgpcJeHKlmaDBmDCbhOkafPgNeljiJkHafmeLOIdbgcnPOjDciHlpAkMgnEbFnLIPmEAghfBojDckhAkecfdBpnLJIogMgbMfkjoNidcePhaldcomaLjEBgHifpKnKfBnPDghJMoACilePIgLokbfCEndAmhJAheJnimcklpFBGodEgldJapMNofHKbicBmFHLGNIdceKOjpacNaoebhkljIPdFmgipjKdcFogbAmLneh",
-"ceAgLOhJdBiKfmpnflMpDcIbNhagoEkJDbnokpAFjEmCGLihJKHIeGnMlofPadBcLcbJnMdPIgOAefhKpaiHoFEcbknjmGdlmGFNjblkhpDeiacokDoeIhgAfCLmpnjbamdBfnjekipHLCoGoIJcMlkhafGnbpedGNlFpICdoJebHkmahpEKbaogmLcDJiNfEOkahdmiGNjfCBlPifGLcKbNpMHodjaEnjpmaefocdblKhgIbhcdgJpLeakinoFm",
-"bgcafOKeiPnldHMjIJmNlcaPdHeKogbFkEfhgbNdOmjCiAlPLpoDimhJgBfaeCknafkMjlEGpconhdibOBjIhdfkEgLMPncAClGpmabNkDIhjFoendheopICajbfmkgLHiEkBgjolnapfMdCpolBdHMAcFkgneJijAdgneCfmOhiBlpKmcNFkIPLJEDbAohgdkPCAjoMfiGelbNheNijcFgbhlMDKpaOfhBlpKdinAcogJEmGmaoEnlHbKPJcifD",
-"kMonfcldAhePGbijJibpEmnOKdgcLahFechagKbJnIFldmPoLgfDIHpaojbmcnkePOcBkaFijgldehnmGdlinJHmecOfpKabHnajCLgepKMbIFoDmfkeoPDbINAHjgClIhmFdgOKcbpeaJLNdEpChfilMAnjbOgkbLjKaNMcDoiGhEFpnAgojbEPflHkMiDcfkDlmiahbpJNOCEgcbnhpojFgeDaklmiapiGBecNLMKofdJHOJemLDkgHfcINpbA",
-"oiKfHMgdenjlAPbcChajlfIbkmGpeDoNBMgnajpeOicDlFkHEpDLCnokBhfagijmLbhInpDgcOAFkMEjgjfkoBeCDPmnIhAlmDpciklaJebHoNgfanoeMHfjlkigPBCdnOMGKeBhfaDijCLpfkIbpLjoMgNcHedahledgcaNpbKJMoFijAcPFdmiHleobkngifNhdAKPgJobClMeDcjmeohLaFpknGiBKElAbGNfichmdjpopGBOjIcmndleFaHk"]];
+"BpehdjOiGMaFLcnkfladkgEpNbCiomHjIOjCNlmBPkhegFdAKnMgaChfLDOjpibEobLkInAmecpdHjfgjDiFEkgConbhMpAlHagnpdLojfMKebICpECmBhFjaGiLdOKnnjKihbpEMAgofLCDcmoLFajKhiDBNegpAgHpmodlfEnciKJbeFdBGicnKljpahomGIfojMkdbpLAcNehDhpElfbGcokNJaMIlknjCeIAdHfmBGpOmCbaOPNhiJEgkdlf"]];
+// Ekspertti-tason tehtävät koon mukaan, samalla merkinnällä. Luotu ohjelmalla tools/generate-expert.js.
+const EXPERT={4:[
+"CabdBDaCacdBdbca",
+"acdbDBAcbacdcDBa",
+"dAcBcBadbCdAadbc",
+"cBDAdaBcaDcbbcad",
+"aDBccBadbCDadacb",
+"dBCaacdbcABdbdAc",
+"cbaDDacBadbcBcdA",
+"bCdAadcbdbACcabD",
+"bCadADCbdabccbDa",
+"acdbBdCadabcCBAd",
+"BacDcdbadbacAcDB",
+"dcabbAdCcDbAabcD",
+"adBcbcADcADbdbca",
+"abdccDaBbAcDdcbA",
+"DaCbbcdaAdbcCbAd",
+"CbADadbCDacbbcda",
+"cbdaDACbbDAcacbd",
+"BDcacAbddcabaBDc",
+"AbdCdcabBdCAcabd",
+"baCddcbaAbdcCDAb",
+"cdbAabDCdacbbCaD",
+"DcAbbadcAbCdCdba",
+"cdAbbACDdCbaabdc",
+"CBAddAcbadBcbcda",
+"dcBaabdcBACdCdab",
+"CabdBDcaabdcDcaB",
+"BdacCABdacdbdbCa",
+"cbadDAbCacdbbDcA",
+"bcdadAcbcBADadBc",
+"BcdadacbcbAdAdBC",
+"bacddcbACdabABdC",
+"DaBcbcadadCbCbDa",
+"cbdaaDbCbAcdDCab",
+"badcdCaBcDbaaBcD",
+"dacBBcdAAdbCcbad",
+"dBcAacbdbadCcdAB",
+"dCBAabcdcAdBbdac",
+"AdbCbcdaDacbCbaD",
+"dcBAbadCcbadAdcB",
+"cadbDbaCAcbDbdcA"],
+6:[
+"debcafFcaBedeDCafBbAfEdcabdFcEcfeDba",
+"deFaCbcBaEfdFAebDcbcdfeAAfcdbeeDbcaf",
+"bFaecDECdfbafbCaDedaeBfcaDfCeBcebdAf",
+"febdaCAdcfebdbAeCFcfeBdabadcFeECfAbd",
+"FadBcEeBcfADbDeafcAcfeDbDFbceAceadbf",
+"CfabdEbdefCaEbCAFdFadebCdeBcafacfDeb",
+"cBdeAfafECdbdEAbFcfcbdeaeacfbDBdface",
+"fbDCaecAefdBEcadbfdfbeCAAdFbecbecaFd",
+"acBdfedfeCabebafcdfDcBEabaFedCcEdabF",
+"dcAEfbBefaDccFedbAabDcEfeabFcDfdcbae",
+"dfaBcEebcfDaBdfAeCacEdbffEbcAdcAdefB",
+"dAefBcCfbDeafbdAcEaecbFdBCAedfedFcab",
+"ECBdafDafbcebFceDaaeDcfBcbafeDfdeAbc",
+"dBafeceFcbADBcdeFaaefdCbCDeabFfabcde",
+"ecFabddabEfCbecdAfafDceBfDeBcacBAfde",
+"bfdEAccEABdfacefbDDBfaceFAcdEbedbcfa",
+"baecdffCdBaeebAdFCcdfebaDfcAEbaEbfcD",
+"faDBecebCdFadEfacBbcaFdecDbEafAfecbd",
+"abecfDcDfAEbEfdbCaBcaedfdEbFacfaCdbe",
+"aFbcdEDecBfacdEabFBafeCdecdfaBFbadec",
+"ebdfcafACdBeDebAfCcfaedbbdECafAcfbeD",
+"ecADfbbfdeCadecabFFAbCedABefdCcDfBae",
+"faBecddcebfAeFcdAbbDacEfcbfadeAedfBC",
+"befcaDDcAbeFabedfcfdceBAeAdfCbcfBade",
+"FcbdaedAebcfAbfeDceDCfbAbeaCFdCfdaeB",
+"beafcDFdCeabDcbaFEafedBccAdbefEbfcDa",
+"dfbcAECEafdBFdcbeaaBedCFBadefceCfabd",
+"fBceadEadCbfacfdEbdeBAfcbdAfCecFebdA",
+"ceBaFDfdaCebeBcdaFaFDbcedAfeBcbcEfda",
+"dbfecAaeCFbdeCBadffdabEcbFdcAecaedfB",
+"bcadFefdEacBDefCbaaBceDFefdbaccABfed",
+"DfBaeCecadfbCeFbdaaBdeCffaecbDbdCFAe",
+"aCFBdeDbefaceaBDcfcFdaEbbdcefAfeacBd",
+"FecdBaDabfeccBdaFEafebcdeDfCabbcAEdf",
+"CbaEfddfeAcBaEdfbcfcbdAebdFceaeaCbDf",
+"EfaDCbdbCafEadeFbcfcBeDacefbadbADCef",
+"BfcEdaaedcfbedAbCfcBfdaeDabfeCFcEabD",
+"facDbeeBdfcacdFeabbeACfdAcebdFdfbaEC",
+"dfACEbcBefAdeAbdfcFdcEbaaedbCFbcfAde",
+"deafcbcFbaDeaDFbeCbcedfAeaDcBffBcEad",
+"dafBcEbcedAfFbaedCceDAfbafBcedEDcfba",
+"ecBADfadfcebBeadfcDfCebAFadBcecbEfaD",
+"fcDAeBbeadfccdBFaeAfebcDEbFcdadaceBf",
+"CafdebdEBacffdEcbAabcfDeeCabFDBfdeaC",
+"BedacfcFaBdefcbdeADaEfbcabCefDedfcAb",
+"cBAefDdfeAbcaebcdFfcDbeaEdcFabBafdCe",
+"BcfdeAeDafcbcfEaBdAbdcFedecbaFfabeDC",
+"cdBfEAafEbdcbAfdceEcDafbdBceaFfeaCbd",
+"FebAcdacDeFbbfEcDadAcbefeBfdaccdafbE",
+"daBfeCcfeBdabEFcAdacdebfedCAFbFbadce",
+"ecdfbabaFeCdDbecaFafcbdeCEaDfbfDbAec",
+"becadFfDAcbeaBdfeCEcfbadCaedfBdFbeCa",
+"EbCAfddAfecbfebDaccdafBEacebdFBfdcEa",
+"fDebCAcbaFedbeCDAfdafebcEcdafbafBCDe",
+"AbcfedFEdCaBeCfdbadaBEfccfabDebdeacF",
+"cdbeafFAecdbabCdfEdeFBCaefdaBcbcAFed",
+"BfeDcaCAdbeffEBcAdadcEfbebaFdCdcfaBe",
+"bCEfadFadbcedbfaeCcEadFbAdcebFefBcdA",
+"edcfaBfbAcedceDabFBafEdcdCebFAAfbdCe",
+"aDecfBBcfeadCbdAefefAbdcdabFceFEcdBa"],
+9:[
+"gfeIaDhbcaibfhCeDgHdcBgefaidaigehCfbEhFCdBGIaBcgaiFdheCgAHfiBedIEhdbgaCffBdecaIGh",
+"fhiaeDcbGaCdFbgehIbegiHCAFdEghbiFDcadAfechigBcibdGaHefIfchDbgaeHdagfEbICgBecAifdH",
+"fdhaeIbgcGIaDbcEhfecbfhgDiAieFbdHcagbHgeCaiFdCAdGifhBehgEiadFCbABchFegdIDfiCgbaeh",
+"eCfgbDaHiBgaicHdfEhidaeFcbGAhEBfgiDcDfieHcbGaGbcDiaFehiabhdegCffDhCgieAbcEgfAbHid",
+"gdcBFihAEebAcgHidffIhaeDgcBbEgHdcafiDafibgcEhChIfaeBgDHcDEiafbGigBdcFehaafeghbdIC",
+"gfBcahideiHcdgebafeadBIfgCHBcEfhIAGdFgaedBchidihAcgFebCbGIEdhFaadfhbCEigheIgFaDbc",
+"eghFibdAcaIbcgDFeHCfDheaGibbAgdFechiDeigChabffhCBAIeGdGdaiBchFehbfEdGicaIceahfbDg",
+"gfaiBHecdibDCegafhhecDafBIgEHigCdFabfdbehAigCcaGfibDHeDihagEcbfaGebFchdibCFhdigeA",
+"IHcAeFBdggdABiChfEfbEdGhaicCehfBdIgAafbghiEcddGIecaFbHeagidbChfhidcFegAbBcfhaGdei",
+"giDabecHfehfGCibdABachFdiGeiEabdfgcHfbHcegDAidcgIahefbaGEdHbFiccDbfiAheghfiegCaBd",
+"cDbhaeiGfGhEFicbdAifagDbehChgdcfIabebIfaEdHcgeaCBgHDfiachibgfeDdBIecfGahFegDhAcIB",
+"eFghdCiaBbcafGiehdhdIbaeCFgDAbgiHfEcfhEdCAgbiGiceBfHdaiedCfbAghcBfahgdiEaGHIedBcf",
+"HAieCFBgdedcbiGFhagBfhDaiecFcHDgieaBdEgFabCIhbiacHedfgafeGbchDIihbafdgCecGDiEHabf",
+"adbgfhCIehFciEdbaggIecaBhdfbgIDheAfcdCAfBGehifeHaicgBDeHGbdIfCacAdHgfiebibfeCaDgh",
+"agibdHEfCfchaEiBDGedbgfcAhiDAgCifheBChfEaBigdBIeDHgfcaGFcibedahIeDHGacbfhBafCdGie",
+"gfHcideAbEbiaFGdhCadcBhEifgIhafgcbeDbceHDaGifdGfIebhcaceBgaifdhfigdChabEhAdebFCGi",
+"IhCDfabEgagdceBhiFbefgihcDAEfabCIdGhhDIfGeacbGcbHadeFicagEBfIhdFihadcgbedbeiHgfAC",
+"hgaCfibeDFBEhadcGiDcibGEfhaaDgIchefbbEhFDAgicifcebgadHeibaHFdcGchdGebIafgAfdIchBe",
+"hgEcfAbidbadHiGFceiCfEdbhgaaebgcHDfifhcdeIGAbgDiBafcEhdbAiGcehfcfHabEiDgeIGfhdAbc",
+"gfEBiDAchabigChefDHdcFaeibgCeadHfBgidhBiegfAcfigcbaDHEBaDEgChIfechafIgdbIGfhdbcEa",
+"beGaiHcfdcAIdfBeghHdfcegIaBdfeiGAbHcgbheCFaDiiCAhbdFeGEidfhcGbafhBgAidceagCBdeHiF",
+"gbiHdcFeaDcfeGAihbHeAibfDcgeaCFhbgdIIdhaEGcbfbfgdcieAhcIdbfHagEagBciEhFdfheGADBic",
+"ifadeBHcgdhCgaFibEEGbhicfdacefidabGhhAgCbeDFiBdiFhgAecFIdecHGAbacHBgdeifgBeAfichd",
+"ahDCfbigeiCfDGEbhAegbhaIFdCCBaedgHIffiGaBhcedhdeFicAbgbaiGcdEfhdfHbeAgciGecIHfdab",
+"GabehIfdCEIfgCdBahdhcBfaiegIcgDbeaHfhDEFagcbifBahicEgdbgiaDfhceafdcEHGIbcehiGbdFA",
+"digBafCehAcFheDgibhEbCIgaDfebAgdifHcchIfBedgAGfDachibeBaeDGchfifdciHbeaGighEfAbcd",
+"GaFhicbedeBdgAfhIcIhcEdbagfbFAicgdhehgeFbDICadciAehfbGcEhbfaGdiaibDgecfHFDgcHIeaB",
+"efCBiGdHaBaiChdegFhgDfeacbiieHADbgfcaCBegfhIdgdFicHaebdIahbeFcgchgDfiBaefbEgaCiDH",
+"FdgaCibhehabGeDifccEihbFAgdebdfhAgcIgfcdiBHeaIHaegCdbFbGFIdecAhDcebahFigaiHcfgEdB",
+"aiECFghdBBcfedhIagdhGAbifeCfdHbgeciagbaiCfdHeceIdhaGbFiGcHabEfdhFbgeDAcieadfIcbGh",
+"igdhbCeafcfBeiAGDhahEdFGcbIeaicDhfgbHcfgAbIEdBdGfeihcagbcahfdiefeaIgdBhCDiHbceaFg",
+"dbiAgCfheGAFhedcibHecfIBadgfCdihgBeabiEcFahGdaHgbdEifCefaGciDbHIdBeahGcfcghdBFeai",
+"cdIAhebgFaghBDfCIeFbeiGCDhaDcgHIafebbeFgCdIaHhiAfebgdciadcFhebGgfbeAihCdeHcDbgafi",
+"dHfBeagicbaegcidFhcgIFdhBeAhfAcbeIDgidcafGEHBebGhIdacfAIhdgCfbegeBihfCaDfcDeAbhGi",
+"FicebdhAGhDbagCEfiagEFIHdbcBfahdgIceecGiaBfhDdhiCeFagbIahgcEBdFgeDbfacihcbfdHiGea",
+"fAeDhcGBidHGbEicaFbiCgfahEdcdbAiefhgiGhcBFedaefahgdICbhbIeagdfcgedfCBAihacFIDHbgE",
+"gfahidCEbicefbahdGDhbGcEiAFEihdgbafcfAGEhcdBicbdIaFegHbEIafHGcdhdfcegbiaAgcbDiFhe",
+"EhCaGfbdidbgceifAHfIaBhdgcEcefGihdBaAghdcbeiFbDieFahgcgaehDCIFbicdfbEahghfBIagcED",
+"gHAcfbEdibdCeAIfghfeIghDcabigbaceDhfHcdiBFGeAafehdGibcdBhfeCaIgcaGdIHbFeEifbgaHcd",
+"efhbdcAiGcadiGheFBgBIeAfDcHicGdBafhebdeFhgiaCaHfCeIbgdheCafbgDidiAgCehbFfGBhiDceA",
+"aGiedbcfhhfDIAcgBeecbghFIaDgeFhiadCbiBhfcdegadacBeGfhichADgebiFbdgaFIHeCfIecbHadG",
+"hfbgAeIdcgdcihfaEBEaiCBDgfhdiAbfchgefChaegdbibGeHDifCAahGdcbEIFiBfeGAchdcedFihbAg",
+"DbfiCaegHgEcdfHaibaihegBDcfcdBhAiGfeehgCBFIdafaigdeHbCHgefIcbaDbfdahGceIiCABEdfhg",
+"HaIgcEbfdCDeHFbiGafbGdAiCheGhbcdafEiaeDIbfhcgiFcEHGadbbchaedgiFegfbihdAcdiAfGCEbh",
+"bFHAeDcGiagcFHibeddIeCgbAhfcAFbdhgIeEhigcAfdbgbdifeHaChcbeigdFaidAHBfECgfEGdacibh",
+"faIbdgChEcbdehiGfAEhgfcAdIBDeHifcAbggFahBdeCibicgaEfdHHDbAEFigcagfcIHbedIceDgbhaf",
+"DfaceIHbgHeCagBFdIGbihfDaceicdGbhEfaahbfiedgCfgeDaCbIhbDhEcGiAfCifbhAgEDeagIdfcHb",
+"gbaFCiHEdCdFahegIBHeidgbafcDfcgBHeaiaGEIdfcbhbIhceAdgfiHgEfcbdafcdBagIheeAbhiDfcG",
+"gcabFHiEDhDbGiefacefiDachgBciEadfbHgdHFEgBciaBaGchiEdfibdhCAgfefgCiedABhaEHFbgdCi",
+"bfIdHegcaCaHiGFebDedgaBcfhiFcdgibHaeIhbEcAdgfagefDhciBheAbfGIdcgifcadbEhDbCheiAfG",
+"dbciFehaghEfbaGCiDgaIcdhbfecfhdgiEbaBDgheaFcIeiafCBdgHacBEiDgHfFgdAhciEbIheGBfadc",
+"dcbaiehfGaHfgcdEBiegIBFhAcDcfAIebdghgEdhafbicBihCdgfEaiAefHcGdbhdGeBicafFbCDgaiHe",
+"AbciGhFdEidhBefacgefgadchIbcEBdhgiaffGaecIdbHhIdfABgEcbafgieChdDheCFabgigcIhbDeFa",
+"dFHbicageeighDaCBfCbaFeGHdIhAcdbIEfgIdFegHbCabgecafdiHaeDIFbghcGcIahdfebfHbgcEiaD",
+"EdbaHgficfGhceiadBIcadfBgEHBEDgiAhcfghiFdcbaeAFcebHIgdhAebgDcFiCifhaeDbgdbGIcfEha",
+"bhcEgDfiAFdGAihcbeEiacfbGHdIgdfbaechCaFheIBdgHeBdCGaFiGcHBdEiaFabeIhfdgcdfigacHeB",
+"DacIfEHgbBfighcadeheGbDAficIDbFagEchfgEdChIbAacheibdfGEIAcBDghfchdagfbEigbFheiCad",
+"CgbfEDihAahigbCEdFDefHiacgbFbdchEaiGeAcIGbHfdhiGadfbeCbfHeagdCigDebcifahicAdfhgBE",
+"gaiehBfcDHEbdCfGiacFdGaibehfcgibhAdEDbHagEifceIafdchgBidEbfAchGaGChIdeBFbhfCegdAi",
+"GeDcBAIhfafchiDEgbhbigFeAdcdAfecHbigcghiDbfaeeiBaGfdChbdgfacHeIihABegcFdFCedHigBa",
+"ieAbGfHcdGdBchEiafFHcidabegabehiDfGccfDebgAiHhgiFacEdbeafgChdbiBcHdEiGFaDIgaFBchE",
+"CDbaehiFGfIhgDBEacgAeifcbdhahcdIgfbEifGeBAHcdEbdChfGiahciFaedGbDeabgichfbgFhCDaei",
+"daGiCebfhfehabgICDiBchdfegAegdfacHBicibDehgafHfaBGicdeBCieFdahGgDEchAfibahfgIbdEC",
+"IbhefGcAdEfadicHbGcdgBahFeibHdCEaGiFaiegHFdCbfgcIBdaheGcbAdiEfhhaifgeBDcDEfhcbiga",
+"dicbgFaeHhebAIcdgffaghEdBiCcFiebghDaEHdfCAgbibgAIdhcfegdhCfEIaBAbfgHiecdIcedabFhG",
+"BfDcheAGiciGbdahfehEaiFgCdbFdceaHbigighfBCeaDeabdgIFHcdBiacFgeHGCfhEdIbaahegiBDCf",
+"gEdFIcHbaaiBdghfecHfCEbadigfbAhDegcIEchiaGbFddgicfBaHeiAfbCdeghCdegHfiaBbhGaeicDF",
+"ahbecDigfCiEhGfaDbfdGAibheCHCiDfgBaebfDiaEGchegacBHdFIdBhfeaciGgEcbdiFhAiAfghceBd",
+"ACbeDgiFHefdahicbGHgibCfAedgbahfceDIdeFgiBhAccihdAEfgbfhEiGdBcabaGCehdifIdCfbAGhe",
+"AifCegBhdDecfhBiGabghdiaEcffHgbdEcaicbdiAfgeheaIgCHdFbifaeGdHbcGDbhFcaIehCEAbiFdg",
+"iGcAfdhbedbHIcEfGaEafbhgCDiHdIgacEfbGfBeDhiacacefiBdhgCedHgabiFBigdefachfhacbIGEd",
+"chIEGbdfAfDbcaIhgegaedfhBiChefAcGIBDabdhifcEgiCgbDeahfeiaFHCGdbDfhGbaEciBgciedFah",
+"bcHiAedgFfGICdbeHaaDefghBIccEfdBiHagdabHfGceihigECafbdEfaghCIdBibcAEdgfhgHdbiFaCE",
+"iebfcAhdgHAcgIDFebdgfheBiaCbdhigEcfaeIGcafDbHfcaBdheGIcBeAfigHdghDebcaIfAFidhgbce",
+"IEbGaChDffhAidbECgGdchFeBiaeGfbihdAchcIaEdgfbBAdcgFIeHabeFhIcgDdfhecGabicigDbaFhe",
+"eicbDhgafBahGfEidcdfgcIAeHbhgIDabCfeFedHcIAbGCbaeGfhidGHeAbdfCiaDFiecbgHiCbfhgdEa",
+"BhFgiCedaIacbEdhfGegdafhicBADhEcfbGifbGdaIcEHciEHgbDafdCifhgAbEGebIdaFhchfacbegid",
+"bfAecHDigdgIBFacheehcIdGbfaibdcgeFAHgCfahBiedAehfIdgbcCagHbfedIhDBgEiacFfIedachGb",
+"dgcEiaFHbBhEfgCdiafaibHDcegeBFCdgIahcIgabhEdFhdaiFeGbCiebgAfhcdaFdHciBgEGchdebafi",
+"aCFgEdhbIHbifAcegddgEhbifACbIachEdfgcfdAIgbEHeHgDFbiCAidCBgfaheGabedhciFfEhiCaGdb",
+"cfdiAeBgHIbEdghcfAgahfcbdEidifhBgeaCaeGCidhbFBhcaefIdgEDiGhafCbhGbeFcaidfCAbDighe",
+"FagcHBiEDbIefgdaHcchdEaIbgfieChbfGdaHFbgdacIedgAiechfBgDFBcheaiabhdiefCGeCiAFgdbH",
+"aghidfecbIbdCehAgfFcEbagdHIcifdgEbaHedahFbgIcGhBAcifdEheGfiDCbaBfcGhaieddaiebChFg",
+"aEhdbgcifigFaHcbeDdCbEfiAHgFaiBeDhgcghecIfdabbdcHgAefIefDgchiBaHIafDbgcECBgiaeFdH",
+"dgeAhbFiccafegiBhDBiHDfcgAeAediBFhcggfChEdABIhbiGcadEfFHGbiecdAiDbcagefHecafdhIgb",
+"hfcaeBgDiEGadhibCfbidCfgAeHfaegdhCiBGdbIcefhacHIbafDgedehfBCIagAbghiDefciCFegAHbd",
+"ifEacbhDGdhcIegFabaGBfHdeicbdhGFaIceFaieDcbghCeghbidfAecDbafGHihIadgEcBFgbfCiHaed",
+"cfdAHgIebBhAeifcDgeGibCdafhiCgdBafhefabhgeDicdEHIfCbgAhifgabecdADcFehgBigbEcDIHaf",
+"EciDahfgbFdBecGiAhhAgfibDecbhcigeAfdGIdabfCheaefCHDbigibagecHdFcfEhdAgBiDghBfIeca",
+"egdhaFBciCIabGedhFfbhcdiEgAhcGieDafbbFighacedDaEFCbhigiHCabGfDeadFEiHgbcGebdfcIAh"],
+16:[
+"epanglfKjMIdbOHcLocfIpdeGbhkJNammKGiaBhjcNoefPLDbDhjOMNcfaLpkgEiIBohedApmlkfGcnJFCnPHkboaDjgeiMlDmjklFGNPiEcabohGaLejcmihobNpDfKajEoPnIdBfcmhlKGnFidboCAkHgLmjPeHlkCmGJfePnoDaiBPgMbkElHiJDanFCOJnFgdaElOCmhIkBPOeplNikMDgfBcHjaciBmfhPglKajoednkHDacJObnepiLmgf",
+"PMFIckhjgaLDenbOnBglAMdeKophFjCicadJpNobifemhlGkOhkeIlGfnjBcADpmliJhdGfmapkbNeOCdOpaeBkCmnilJgFHKcmbnaJofEhGlpidfNEglHPIDcjobkmaBgicMjaLeKFNohdpEJlogpCkbhdImfanmpNfhebDoGAjiCkLadHKfOincLmpgBeJHEbdOcNPlmgakIjfIlcMjfEaPBnKdoHGjfonKdmghicePaLbGkApbiLhJDofCmNe",
+"lJCnkOfDmbIePAGHopKHbMenfDagIClJdegMihalcjKPbfonAFibcpGJOlHnmkdEplEgDJicNhFAobMkChajOlKgbiDmfnepfoMiebnAgCpkjlhdbDnkpFHMlEojAGcIKNFohajBEgCLDpimjCHlfndpAKmigebOiMDPgklEjfBoNHacegbamIcodpnhkJfLmiLcnEBfkAJDhopgGkjdaCPhIOeBlmNFhbOEjgmiPnlfcdKanApFlDokHmgcEIjb",
+"lHNepmdcIKJoFbgakbmFejghpACliOnddpcoabilFhgNKeJMiaGjnOfkmbdElChPeMpAHkjfoCbiglDnjcIlBPOgDenhaKmFogkbdaENLMFpCjiHhfDnlIcmgJAkOPEbneJcGDBpAiomhfLkfOLhMNAEjPkGdIbcGiaKfchOblEDmnpJPdbMjlKinFhcegaOMjEGkhNdcolBPafiaLfiCgmbkdpjnhoEbKoPIelAHnmfJdcgcnHDofpJegIaBmkl",
+"NgodhicAeLmfJpKbEjpFBknmagHdlOCiBmahljepCIOKdFngkliCgfodbpnJAHeMlDFmiHakOePNbgJCpHniOCJeKmbgfLdacAbKPnlGjDFHmeIooejGFdMblcianKpHdfhnKBGlIACmEjOpgIcoaepNfkJlhbmdaPkejMDHnogBcIfLjBMlCOfiDhEpgNaKfOlbdpKchjAEimgNhkEAngiomfLcPdBJmndpEaHjgBKiocLFIcGJMLbfpndokahe",
+"aPfbCedLMOghkJniHlmnkOIjpdEcBgafIgcobFMhkNJadLpejKdenPAGlfibHMoCefNaJmpCGidolbhKChiglDBFaemKnojPKDJlaghofbpneIcmbopMikEnjcHLafgdPjLIGaoBdknefCmHdmgfPhneCAbjiKlOnbhcflkDiMoGJpeAOEakmcjihLfPgdbNlnOhEigmbPkFcAdJmAEDhBckoJLIpnFggIbpDJfanhCmOEklfckJonLpEGadMhIb",
+"HmPDbGjkCFloENIaocglMefiAnBhjkPdaNBehdPomJIKlFcgikjFlcnAepgdOMHbnJdoKiMcpBfegaLHmEAhPjLFdgnibckobiFcgAHNLOkjDEMplgKPdoebhMcanjFicfnmopgJIaElhBDKjDlaIhbMnkocfpgeKOigaFdEbHmpclnJepHBCNKlFdjGioamPLciFmahoEDbkGjngBMNekidJlPfahoCFaokjbcpgIhNMdeldhejnlOGkCAmpIBf",
+"dEoiKBHcJFNmGapLNcghpjaeldBkfoMiMblkdIoFacgPhnejapfJmlGnHEiodBKcjlcpANIbEgmhkFOdbKhFOgPmCnJDEilaoAEMfhcDkBLinJGpgiDNjeLKopafbhcmLFponAdhgKcjiMbeknaGimeOpLfBCDjHHdMbgckjNIoElpAFejICbPfLDmhaogNKcgKlhFJiMopnaedbpOjaEdbgiHKLmcfNFHnDlompbAecjkiGImBecknafjdgpLho",
+"PNiedjBhOLgfcKmAahkdCIENpBMjoFlgcMjbGLfoKheANpIDOgFlkMapincdheJbKdhmlcgfajobeNPINaCiJepblDHMfoGkjEbOHdkifgpnMaclgpLfnoMAekiCDjbHBLgPmFheDAnIJckOmCeaobdKHfjlgiNpIODkAgnjCebpLmhfHfnJiPlcmokgBdaeeJagpKolNcFHibDmDiocFhjmbpLkAGEnlbpNeaigJMdoKHfcFkmHbNCdGIaeplOJ",
+"eNiAgcFhkPlobMjdKpOflEBjmCdNgIHacBmDkIPAhjEGoFlNhgjlnMdoafbiepCkOFlhcAedpGijNbkMikdcHljmBOnFAEpgnMBeifgpDKalhjOCAJPgBnoKchMeiLdfbeHIPgnLOmFCKdaJjlgpmdaieNkHcoFbdAkmoJcfibGPlnehfcNoEhKBlajdPgMiGicnjphEFdOkmaBlloaJfkmgnECbDHIPMhFbdOICGlpAjknePdekablnJIhmfcgo",
+"HcAIpnogdLebkmJfejMpkifLHcOadgbnkdNbheJCfgImPOAlolGfBAdMPjnkhEiCNmpLaBHDJeciofKgjFIHlcGnbkmoadepCkeGjoPIAfLDNbmhAbdofMEKgnhPciljfocMGDkpeAbJlnHIdeBaifNHmPKLGjcoghkjcLmeiodNbpfAPilnoJabcHfgMkDEIgfkDpcAnmjhElobbahEnKlJodgFiCPMLPjCmgIoKbaefhNdmNoDEhbFlipCjAgK",
+"hJENDpciOGalfkmblbKgAEMHjiDfpnOcCmdIfbOLpnkhAJegoaPFkjGnmeBCilDhfhnpGajoiLmdkcBEMobjifedCAnkGphlIcLKmNpbEohgjdaFeDgALHKCfpjBmoInkiCbeoDPaFlJNHGmaPHlngbMKdcOEifjdgjecKFAnhIMoblpnfmOhlIJGbePCakdjLIMochfdKGNBepapkadBinGHjfelmcobNfhpmAelcoiDgJkgeOcjdlKBmPAHfni",
+"bkFPhojlgdmaenICeamdbnKiCjhoPglfcIJNgpdFBLkeoAhmoglheCAMiFpNjbkdphCGfKLnoadimejBfjbKcigalHeMDpONMonideHbfPCjgKaLAEdlpjMOnkbGcifhLnHekdfcpMJbAogiGpoBjmiHecalFDNKjdaCObNEKgIfLHmPkFImAlpghOndbcEjDBEOlackmnFHIjpgNMKJIfEpabGchlDOhlpAmGbjDIOknFceicgFNhodjeLPkMBa",
+"FejCdokalMbNIhpgNLokIPGBchejFDmApdhincmfGkaOjlbebaMgElJHdpfikonCCFNMhbEkaIODpJglepBhgAFikjclnmdoJOlacMndhgPBefKiIkgdLjpomfnebAChmikLagOpNbJCHefddhCEmibjPokfLgaNaBPoFHDnElmGcKijgnFjkelCIdhaMbopOJepbDhgfcimaNlklciFOnAmjEgKdPHBhmabjkIloNdpGceFKgdnPFcebALHoiJm",
+"hfnClJakGMbIdEPogaPbcHdmnjoeFkiLOijkpeBgCdflnamHdemlfOInKhApcjgbfcIjbdkpoLEaMnhglBHPNmcejfGkoiDakMgoIalJDCnhEbFpaNedoGhFBpImkClJjlOgeiMdPaknbHCFNDkIhpfleBcjAGOMEhAmkcjbfoLgpdniCpbfgnoaMihDJleKmochDkPileJbGfANpkFAjLnOhgdCimBebjdEafgHiNmolpKciGLnmBeCAKpFhoJD",
+"lBOHnDJipGmCfAkENidaPbcfjEKomhglpFeGkalmBhdINjoCMJCkogheLnAfPbIDeCGmJiOBKplHafdNonHbCfgadjImlEPKaPlFHkeDgcBnoiMjikjDMlpNaOfebchGdGkJlPnHmicBeOafbhpnEoAcflGkidjMcLIOFmDgHaejknbpfmAebjIKODnpCGlHKdnlIHfPCbogjmeAJamcgeKOifhlDPNbHebiaCMjNkpdGlfOgofpdnbleMjAHkcI",
+"LpfmNEcajKbhOgdikJnIgHdFmcopeBAlCoGAKbPlnEIdmjFhbehdjMiogfLakCPNfMpbLdnHijeoakGcjncHIfomAlKgpebDdGoepakCFhmBLNiJiLakEGBJPDcnFohMPdjlboEkcghmIfNaakBFclmpdOnijhEGoIMcHnJgeafkDPlbgHeNfIadBPjlCMOknfdoAcGBkipJhlmeHbLgdkfeoMAcnijpeCIjmPhNlbdFgakOmaKPojLihngEbdCf",
+"cnJmhFgebdpiKloaaPKLbiJcGHnOEfdmhidomlpKaFejbNCgGfbedoanmcLKPjIhdGcnPEloIkhbjaMFPHObNjmidEAFckglLeFkCghAomJndiBpjmiakBfDlpGcheNoebgdINcfjaOhlmpkNjPFLAeBKgDmiOhCkcaHGPoMfbilndjEOlMIjDkhPnCefgabmANCekiJhLBgOpfdFDejacBLNomPgHkiBoHgfmNpeikDACljiklpohdGCJFaMben",
+"pMaCFheioKdJBGNLBofgaKnlMIcEphdjhinEJbmDapgLfCOKLdjkOcPghbfnemaIkfGleDonjcphabimneIapGjCloBmdFkHcboPhMAkNdIfljEgdHmJilfbeGkaoNcPmnHicPBfKladjoGEAkpbLoHmgeJIndfCGlCFdjIebMnohKpaeJdOgNkApFhcIlmBfGBDkeLJCaOpmiHnockmnAdpihLbGejfjaEhbicOFNmGkpLDIplnMfghDjEkcABO",
+"EIgpnokFdmhajlbcFKOaMjDLgBeChpinNhjlcGbeFkipmoDadcmbPIHAOlNjKGfeoaHGepjklnbfCImdBdFclNImEpOKahJGijlefcAoMgdHbNkPmpNkDbghcAjiOElfJFbnkhCPaOmeiDglcgaHIMlbpjfdeKnOLMiOgfEDBcknpjAhkepDoaNJIhGLfmCbgbdfJlMcKeponaHIanEjbdpGHiCmLFoKplcIhKoNjfagdbeMhOkmAEFiNDlbgcPj",
+"AmJkegPdNBhIOlfcofBEikHncMalpjdGhCPlabfogdJKIemNDingjCmLoeFpbhAkBlodgAiFPJncHmKepeFabODmihKgcnLJMNhCkjLpefdOgibajkGIcenhlaMBDFPoCodpLmEafkBhNGjIkJahoDbimCgnFPelNbeFphKGjLiamoCdlgiMFnjcDoPekAHBFpmnDlCbAGoJekiHeDkBnIOjHplFacgmGhlOmFAeKicDjBnpIacjHpgkbnemLdof",
+"KCjlOnBehPAfgDmioanbpdgkcIjmhfLeMhgdfcLIkeBonjPAFpeIJhAMLNdgcKoBngPaCidfbOMKelhJilhjbGopNcfeamDkDeoCmKNjILHapBGfBFkmEahlDjgponICGKcHiLebmAPnfOjDebDNKFjgohiclpamlOipNmCajFedbhkGaJmfhoPdgBkLICEnPdBGljfoAmnikeChjNaOdeKCfglHMibphiLEgBMnpkCjdaFocmfKaPiheDobJGnl",
+"GojeHpmfiLBdcKANLkcMdniaEgPObjFHbPailJOChnfkEmdghFDnKeBgjcMAolPIfdpGjlKMChIbaEnOkmbaGhFpOENJdIclJceoNidblMafpGhkIhnloCaepkDgmfJbAghBckPiFJenlOMDnEIdmfgHaboLjpkcplMCaONjgdkhIBeFoJfkEBlDmpcIhngaMioJpGHNKalcfdBEeAlFbDCknOjpGhimcbKhimjlDFgenAopdNgpfaEObihmkClJ",
+"lokeGihjpnfDAmCBCHfIbadeLoJMgpknBjmdNPkchagelifoanPgmoLfibkCejHDpfocAgnbMLhidkEjMaeJhFiokdCgBnlPiBDnKlEmoFpjHCAGHlGkDcjpbeAnioMFnGcbJhpLamIofedkomAlFEGknPdBchjIFdJPcBAiGKehOLnMKeihOnmdjcLfPgBaDphFLjoNciBKmagejCnOpdFGEhmakbilEklaiMbHdGNpJfocgiBMEkCaFjoLnDph",
+"ihonmPKjfBdAelCgpcEJbgfamHnliKDofgalcidojepkhbnmkMbdNhLeOGcIpjAFDkCfjnapLiHogeMbbOMHEkclpjgdfainElPaGmoibcfnJdhKnjgIFDHbamKecPoLcAnkhoMGeDiJbFLpgdjBalPKcfOmnheimElOIJNfhkbpACGdHfIPdbecnAlGmokjLpkcOAjhgnMbdiFeOndePfBMilaCKGjhjifmlCGDKpEhONBaabHgkEinDoJFlmpC",
+"cnLHmkGbAPfoijDEIgapdefohcLJkMNBdOeFlcijnMbkHgPaBjmknPhaGIdEfolCJcDGIFOnlBkpahemAphiJdlemnGFoCbkMEfLgaBkJOHCdNipnkBophcmiaEdgfjlHMJaFoeiclngBPkdGfKcblJDPeoaNImhEdIBaNkpfhjmClGoOlpnHgMcKDiBeafjficMKbpGEjaHLdonKbnjOMAlDfciPeHgpAgDeiNHokmLjbCFlhoecjDfBgPnMKai",
+"GdecnoMlijHpkaFbNapheDCgOfbkJiMlmFOKjbihnLaedgpclBjipAkfCGDmnOheclidMHGbponfeJkAbgajdPlEmhkCofInepfnIkojgALBMcDhOKHMcFanEijdgblpkmCfliJahPeObNGDjHnpbGECdKfiLmaodoLEkmFPabgniHcJAIgbOnHdJMclpKefFEBAgjNKldmhcPOiHNdoAepmkcijfLbGIjklhCbOfepGADNmpcmGfldiBnOahejK",
+"nHpBfeajIDLCkmOgcikMpldHJGfOaBenoadjknGcbmEpIlhFfEglOimbahKNPcjDEoICDJnmgFhkbPaLPBLgHceKoiJafDnmDJMaiPlfeCNbhGKOKnfhaobgpLDmCjiEHmoIjbkldnpgefcAGDanEfioMBCljKphlpCkndhafeijMOgbjFbeGMCpKAOhdnlimghplkFIcObenadjiLJdcAoenpmFGhbkaknFbhPdlJGIoeMcBCeOmgjnHKadLiFp",
+"nbDcGkIoHpFLmaeJHjaEcMLpogKBiFdNigKlbdfEmnaJpHOCfMophjaNiCdeklbgLKcFeIMAgjHobNPdjDiMnHPbLfeAGkcoaopnFGjCkmBDhEilgEhbkloDnipCAjfmOpnAdeklJbMifcghmCFgOPbjaENhDiLKkIBjMaHfdlcgOpneehldincgpKoFJmAbpfjhLbgKCdIneoMacLekafDiBOjmnghpBnmOJcehfAgpldkIdagiponMehLkcBjF",
+"FDpmaGLhekNOcJbiJnIlfoEkGbcMdpAhcehBmjINfDpaLKgOkogAbPcdlHijFemNladghfmpiCebkonjopFIknBjhamlgDECEhjKCAoLPnDGmiFBBcMndIGEjOKfhalPaLoeJdPmkFhnIBcGNGbPelhimjOcAfdkifCjgbkOdlAenHpmhMkdNCafbigpoLJePbnFOhDCaMjIegklgKLOpMfAnEBHjciDDjahiEngcplkbmoFMieclkjbogFdPnHa"]};
 const HINT_WAIT=30; // vihjeen odotusaika sekunteina
 const SIZES={4:[2,2],6:[2,3],9:[3,3],16:[4,4]},ORDER=[4,6,9,16]; // laatikon rivit ja sarakkeet
-const CLUES={4:[10,8,6,0],6:[22,17,13,0]}; // valmiit numerot; 0 = niin vähän kuin mahdollista
+const CLUES={4:[10,8,6],6:[22,17,13]}; // valmiit numerot, ekspertti tulee pankista
 const T={
-fi:{cont:'Jatka',start:'Aloita',open:t=>`Kesken, aika ${t}`,kinds:{4:'Pieni ja nopea',6:'Keskikokoinen',9:'Perinteinen sudoku',16:'Suuri'},level:'Vaikeustaso',close:'Sulje',discard:'Hylkää ja aloita uusi',stats:'Tilasto',settings:'Asetukset',lang:'Kieli',theme:'Teema',skins:{rasp:'Vadelma',forest:'Metsä',sea:'Meri',sun:'Aurinko',paper:'Paperi',night:'Yö'},showErr:'Näytä virheet heti',reset:'Nollaa tilasto',sure:'Oletko varma?',resetText:'Ratkaistut pelit, ennätykset ja keskiajat poistetaan pysyvästi. Keskeneräiset pelit ja asetukset säilyvät.',cancel:'Peruuta',noStats:'Tilasto on tyhjä',
+fi:{cont:'Jatka',start:'Aloita',open:t=>`Kesken, aika ${t}`,kinds:{4:'Pieni ja nopea',6:'Keskikokoinen',9:'Perinteinen sudoku',16:'Suuri'},level:'Vaikeustaso',close:'Sulje',discard:'Hylkää ja aloita uusi',stats:'Tilasto',settings:'Asetukset',lang:'Kieli',theme:'Teema',skins:{rasp:'Vadelma',forest:'Metsä',sea:'Meri',sun:'Aurinko',paper:'Paperi',night:'Yö'},showErr:'Näytä virheet heti',reset:'Nollaa tilasto',sure:'Oletko varma?',resetText:'Ratkaistut pelit, ennätykset ja keskiajat poistetaan pysyvästi. Keskeneräiset pelit ja asetukset säilyvät.',cancel:'Peruuta',update:'Tarkista päivitykset',version:v=>`Versio ${v}`,checking:'Tarkistetaan…',latest:v=>`Sinulla on uusin versio, ${v}.`,getNew:v=>`Lataa versio ${v}`,isNew:'Uusi versio on saatavilla. Lataa se ja asenna vanhan päälle.',updErr:'Tarkistus ei onnistunut. Tarkista nettiyhteys ja kokeile uudelleen.',noStats:'Tilasto on tyhjä',
  home:'Etusivulle',pause:'Tauko',paused:'Kello on pysäytetty ja peli tallessa.',resume:'Jatka',won:'Ratkaistu!',again:'Uusi samanlainen peli',undo:'Kumoa',notes:'Muistiinpano',hint:'Vihje',erase:'Pyyhi',fit:'Koko ruudukko',grid:'Sudokuruudukko',
  levels:['Helppo','Keskitaso','Vaikea','Ekspertti'],
  solved:'Ratkaistu',rate:'Pelatuista',streak:'Päivää putkeen',best:'Paras',avg:'Keskiaika',
@@ -627,7 +738,7 @@ fi:{cont:'Jatka',start:'Aloita',open:t=>`Kesken, aika ${t}`,kinds:{4:'Pieni ja n
  hBox:d=>`Tässä laatikossa numero ${d} sopii vain tähän.`,hRow:(d,i)=>`Rivillä ${i} numero ${d} sopii vain tähän.`,hCol:(d,i)=>`Sarakkeessa ${i} numero ${d} sopii vain tähän.`,hOnly:d=>`Tähän ruutuun sopii enää vain ${d}.`,hHard:d=>`Tähän tulee ${d}. Sen päättely vaatii muistiinpanoja.`,hBad:d=>`Tässä ruudussa ${d} on väärin. Pyyhi se ensin.`,
  result:(l,t,e,h)=>`${l}, aika ${t}. Virheitä ${e}, vihjeitä ${h}.`,rec:o=>`Uusi ennätys! Edellinen oli ${o}.`,rec1:'Tason ensimmäinen ennätys!',recIs:o=>`Ennätyksesi on ${o}.`,noRec:'Ennätys tallentuu, kun ratkaiset ilman vihjeitä.',
  cell:(r,c)=>`Rivi ${r}, sarake ${c}: `,bad:', virhe',noted:'muistiinpanot ',empty:'tyhjä',key:(d,n)=>`Numero ${d}, ${n} jäljellä`,inNotes:', muistiinpanoissa',wait:n=>`Vihje, odota ${n} s`},
-en:{cont:'Continue',start:'Start',open:t=>`In progress, time ${t}`,kinds:{4:'Small and quick',6:'Medium size',9:'Classic sudoku',16:'Large'},level:'Difficulty',close:'Close',discard:'Discard and start new',stats:'Statistics',settings:'Settings',lang:'Language',theme:'Theme',skins:{rasp:'Raspberry',forest:'Forest',sea:'Sea',sun:'Sun',paper:'Paper',night:'Night'},showErr:'Show mistakes right away',reset:'Reset statistics',sure:'Are you sure?',resetText:'Solved games, records and averages are deleted for good. Unfinished games and settings stay.',cancel:'Cancel',noStats:'No statistics yet',
+en:{cont:'Continue',start:'Start',open:t=>`In progress, time ${t}`,kinds:{4:'Small and quick',6:'Medium size',9:'Classic sudoku',16:'Large'},level:'Difficulty',close:'Close',discard:'Discard and start new',stats:'Statistics',settings:'Settings',lang:'Language',theme:'Theme',skins:{rasp:'Raspberry',forest:'Forest',sea:'Sea',sun:'Sun',paper:'Paper',night:'Night'},showErr:'Show mistakes right away',reset:'Reset statistics',sure:'Are you sure?',resetText:'Solved games, records and averages are deleted for good. Unfinished games and settings stay.',cancel:'Cancel',update:'Check for updates',version:v=>`Version ${v}`,checking:'Checking…',latest:v=>`You have the latest version, ${v}.`,getNew:v=>`Download version ${v}`,isNew:'A new version is available. Download it and install it over this one.',updErr:'The check failed. Check your connection and try again.',noStats:'No statistics yet',
  home:'Home',pause:'Paused',paused:'The clock is stopped and your game is saved.',resume:'Resume',won:'Solved!',again:'New game like this',undo:'Undo',notes:'Notes',hint:'Hint',erase:'Erase',fit:'Whole grid',grid:'Sudoku grid',
  levels:['Easy','Medium','Hard','Expert'],
  solved:'Solved',rate:'Of games played',streak:'Days in a row',best:'Best',avg:'Average',
@@ -660,16 +771,16 @@ function solve(g,max=1,random=false,found=[]){
 }
 // Pankin tehtävä sekoitetaan: numerot, rivit, sarakkeet ja kääntö. Vaikeustaso säilyy.
 function deal(level){
-  if(N<9){
+  if(N<9&&level<3){
     const g=solve(Array(N*N).fill(0),1,true)[0];let n=N*N;
     for(const c of shuffle(CELLS.slice())){if(n<=CLUES[N][level])break;const v=g[c];g[c]=0;if(solve(g.slice(),2).length>1)g[c]=v;else n--}
     return{given:g,sol:solve(g.slice())[0]};
   }
-  const bank=(N===16?BANK16:BANK)[level],src=bank[Math.floor(Math.random()*bank.length)];
-  const digits=shuffle(DIGITS.slice()),lines=()=>shuffle([...Array(BR).keys()]).flatMap(b=>shuffle([...Array(BR).keys()]).map(i=>b*BR+i));
-  const R=lines(),C=lines(),flip=Math.random()<.5;
+  const bank=level===3?EXPERT[N]:(N===16?BANK16:BANK)[level],src=bank[Math.floor(Math.random()*bank.length)];
+  const upTo=n=>shuffle([...Array(n).keys()]),lines=size=>upTo(N/size).flatMap(b=>upTo(size).map(i=>b*size+i));
+  const digits=shuffle(DIGITS.slice()),R=lines(BR),C=lines(BC),flip=BR===BC&&Math.random()<.5;
   const at=c=>{const r=R[row(c)],k=C[col(c)];return src[flip?k*N+r:r*N+k]};
-  if(N===16){const num=ch=>digits[parseInt(ch,36)-10];return{given:CELLS.map(c=>at(c)<'a'?num(at(c)):0),sol:CELLS.map(c=>num(at(c)))}}
+  if(/[a-p]/i.test(src)){const num=ch=>digits[parseInt(ch,36)-10];return{given:CELLS.map(c=>at(c)<'a'?num(at(c)):0),sol:CELLS.map(c=>num(at(c)))}}
   const given=CELLS.map(c=>at(c)==='.'?0:digits[at(c)-1]);
   return{given,sol:solve(given.slice())[0]};
 }
@@ -717,12 +828,24 @@ function drawHome(){
   $('skins').innerHTML=Object.entries(L.skins).map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===pref.skin}"><i data-skin="${k}" aria-hidden="true"><b>5</b><b>9</b><b>3</b></i><span>${t}</span></button>`).join('');
   $('statSize').innerHTML=ORDER.map(n=>`<button data-s="${n}" aria-pressed="${n===pref.stat}">${n}×${n}</button>`).join('');
   let solved=0,played=0;for(const s of Object.values(stats.by)){solved+=s.solved;played+=s.played}
+  drawUpdate();
   $('bReset').disabled=!played&&!solved;$('bReset').textContent=played||solved?L.reset:L.noStats;
   const streak=stats.last===day()||stats.last===day(1)?stats.streak:0;
   $('sum').innerHTML=[[L.solved,solved],[L.rate,played?Math.round(solved/played*100)+' %':'–'],[L.streak,streak]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   $('th').innerHTML=`<tr><th scope="col">${L.level}</th><th scope="col">${L.solved}</th><th scope="col">${L.best}</th><th scope="col">${L.avg}</th></tr>`;
   $('tb').innerHTML=L.levels.map((l,i)=>{const s=stat(pref.stat,i);return`<tr><th scope="row">${l}</th><td>${s.solved}</td><td>${s.best?clock(s.best):'–'}</td><td>${s.solved?clock(s.time/s.solved):'–'}</td></tr>`}).join('');
 }
+// Päivitykset: vain Android-sovelluksessa, joka hakee tiedon GitHubista.
+let update={state:'idle'};
+function drawUpdate(){
+  const app=window.SudokuApp;if(!app?.checkUpdate)return;
+  const v=app.version(),fresh=update.state==='new';
+  $('bUpdate').hidden=$('upd').hidden=false;
+  $('bUpdate').disabled=update.state==='checking';$('bUpdate').classList.toggle('main',fresh);
+  $('bUpdate').textContent=update.state==='checking'?L.checking:fresh?L.getNew(update.version):L.update;
+  $('upd').textContent=fresh?L.isNew:update.state==='latest'?L.latest(v):update.state==='error'?L.updErr:L.version(v);
+}
+window.sudokuUpdate=(state,version)=>{update={state,version};drawUpdate()};
 function resetStats(){
   stats={by:{},streak:0,last:''};store(STAT,stats);try{localStorage.removeItem(REC)}catch{}
   // Keskeneräiset pelit lasketaan pelatuiksi uudelleen seuraavasta siirrosta.
@@ -901,6 +1024,7 @@ function start(kept){
   let fromPause=false;
   $('pSet').onclick=()=>{fromPause=true;drawHome();hide('dPause');show('dSet')};
   $('dPause').addEventListener('close',()=>{if(!fromPause)$('board').classList.remove('hide')});
+  $('bUpdate').onclick=()=>{if(update.state==='new')return window.SudokuApp.openUpdate();window.sudokuUpdate('checking');window.SudokuApp.checkUpdate()};
   let asking=false;
   $('bReset').onclick=()=>{asking=true;hide('dSet');show('dReset');$('resetNo').focus()};
   $('resetYes').onclick=()=>{resetStats();hide('dReset')};$('resetNo').onclick=()=>hide('dReset');
