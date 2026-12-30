@@ -141,7 +141,7 @@ body{background:var(--desk);overflow:hidden}
 <dialog id="dSet" aria-labelledby="hSet"><h2 id="hSet" data-t="settings"></h2>
 <div class="set"><span id="langL" data-t="lang"></span><div id="langs" class="seg" role="group" aria-labelledby="langL"><button data-lang="fi" lang="fi">Suomi</button><button data-lang="en" lang="en">English</button></div></div>
 <div id="skinL" class="set" style="min-height:40px" data-t="theme"></div><div id="skins" role="group" aria-labelledby="skinL"></div>
-<label for="chk"><span data-t="showErr"></span><input type="checkbox" id="chk" checked></label><button id="bUpdate" hidden></button><p id="upd" role="status" hidden></p><button id="bReset"></button><button data-close data-t="close"></button></dialog>
+<label for="chk"><span data-t="showErr"></span><input type="checkbox" id="chk" checked></label><button id="bUpdate"></button><p id="upd" role="status"></p><button id="bReset"></button><button data-close data-t="close"></button></dialog>
 <dialog id="dReset" role="alertdialog" aria-labelledby="hReset" aria-describedby="pReset"><h2 id="hReset" data-t="sure"></h2><p id="pReset" data-t="resetText"></p><button class="main" id="resetYes" data-t="reset"></button><button id="resetNo" data-t="cancel"></button></dialog>
 <dialog id="dPause" aria-labelledby="hPause"><h2 id="hPause" data-t="pause"></h2><p data-t="paused"></p><button class="main" id="resume" data-t="resume"></button><button id="pSet" data-t="settings"></button><button id="pHome" data-t="home"></button><button id="pNew" data-t="discard"></button></dialog>
 <dialog id="dWin" aria-labelledby="hWin"><h2 id="hWin" data-t="won"></h2><p id="res"></p><button class="main" id="again" data-t="again"></button><button id="wHome" data-t="home"></button></dialog>
@@ -835,12 +835,12 @@ function drawHome(){
   $('th').innerHTML=`<tr><th scope="col">${L.level}</th><th scope="col">${L.solved}</th><th scope="col">${L.best}</th><th scope="col">${L.avg}</th></tr>`;
   $('tb').innerHTML=L.levels.map((l,i)=>{const s=stat(pref.stat,i);return`<tr><th scope="row">${l}</th><td>${s.solved}</td><td>${s.best?clock(s.best):'–'}</td><td>${s.solved?clock(s.time/s.solved):'–'}</td></tr>`}).join('');
 }
-// Päivitykset: vain Android-sovelluksessa, joka hakee tiedon GitHubista.
+// Päivitykset: Android-sovellus hakee tiedon GitHubista. Selaimessa sivu on itse uusin versio,
+// joten nappi vain kertoo sen. Pidä VERSION samana kuin sovelluksen versionName.
+const VERSION='1.0.4';
 let update={state:'idle'};
 function drawUpdate(){
-  const app=window.SudokuApp;if(!app?.checkUpdate)return;
-  const v=app.version(),fresh=update.state==='new';
-  $('bUpdate').hidden=$('upd').hidden=false;
+  const v=window.SudokuApp?.version()??VERSION,fresh=update.state==='new';
   $('bUpdate').disabled=update.state==='checking';$('bUpdate').classList.toggle('main',fresh);
   $('bUpdate').textContent=update.state==='checking'?L.checking:fresh?L.getNew(update.version):L.update;
   $('upd').textContent=fresh?L.isNew:update.state==='latest'?L.latest(v):update.state==='error'?L.updErr:L.version(v);
@@ -1024,7 +1024,7 @@ function start(kept){
   let fromPause=false;
   $('pSet').onclick=()=>{fromPause=true;drawHome();hide('dPause');show('dSet')};
   $('dPause').addEventListener('close',()=>{if(!fromPause)$('board').classList.remove('hide')});
-  $('bUpdate').onclick=()=>{if(update.state==='new')return window.SudokuApp.openUpdate();window.sudokuUpdate('checking');window.SudokuApp.checkUpdate()};
+  $('bUpdate').onclick=()=>{if(!window.SudokuApp)return window.sudokuUpdate('latest');if(update.state==='new')return window.SudokuApp.openUpdate();window.sudokuUpdate('checking');window.SudokuApp.checkUpdate()};
   let asking=false;
   $('bReset').onclick=()=>{asking=true;hide('dSet');show('dReset');$('resetNo').focus()};
   $('resetYes').onclick=()=>{resetStats();hide('dReset')};$('resetNo').onclick=()=>hide('dReset');

@@ -16,7 +16,7 @@ Vaatii Android 8.0:n tai uudemman ja ajan tasalla olevan Android System WebView 
 
 ## Selaimessa
 
-Avaa `web/index.html`. Koko peli on siinä yhdessä tiedostossa.
+Avaa `web/index.html`. Koko peli on siinä yhdessä tiedostossa. Tietokoneella se näkyy puhelimen kehyksessä samanlaisena kuin sovelluksessa.
 
 ## APK:n rakentaminen
 
@@ -36,7 +36,7 @@ keyAlias=…
 keyPassword=…
 ```
 
-Uusi versio: nosta `versionCode` ja `versionName`, lisää APK kansioon `apk/` ja päivitä `apk/latest.json`, josta sovellus tarkistaa päivitykset.
+Uusi versio: nosta `versionCode` ja `versionName`, vaihda sama versio tiedoston `web/index.html` vakioon `VERSION`, lisää APK kansioon `apk/` ja päivitä `apk/latest.json`, josta sovellus tarkistaa päivitykset.
 
 Päivitys asentuu vanhan version päälle vain, jos se on allekirjoitettu samalla avaimella.
 
