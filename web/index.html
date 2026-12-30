@@ -141,7 +141,8 @@ body{background:var(--desk);overflow:hidden}
 <dialog id="dSet" aria-labelledby="hSet"><h2 id="hSet" data-t="settings"></h2>
 <div class="set"><span id="langL" data-t="lang"></span><div id="langs" class="seg" role="group" aria-labelledby="langL"><button data-lang="fi" lang="fi">Suomi</button><button data-lang="en" lang="en">English</button></div></div>
 <div id="skinL" class="set" style="min-height:40px" data-t="theme"></div><div id="skins" role="group" aria-labelledby="skinL"></div>
-<label for="chk"><span><span data-t="showErr"></span><small data-t="errNote"></small></span><input type="checkbox" id="chk"></label><button id="bUpdate"></button><p id="upd" role="status"></p><button id="bReset"></button><button data-close data-t="close"></button></dialog>
+<label for="chk"><span><span data-t="showErr"></span><small data-t="errNote"></small></span><input type="checkbox" id="chk"></label><button id="bUpdate"></button><p id="upd"></p><button id="bReset"></button><button data-close data-t="close"></button></dialog>
+<dialog id="dUpdate" aria-labelledby="hUpd"><h2 id="hUpd" data-t="updTitle"></h2><p id="pUpd" role="status"></p><button class="main" id="updGo"></button><button data-close data-t="close"></button></dialog>
 <dialog id="dReset" role="alertdialog" aria-labelledby="hReset" aria-describedby="pReset"><h2 id="hReset" data-t="sure"></h2><p id="pReset" data-t="resetText"></p><button class="main" id="resetYes" data-t="reset"></button><button id="resetNo" data-t="cancel"></button></dialog>
 <dialog id="dPause" aria-labelledby="hPause"><h2 id="hPause" data-t="pause"></h2><p data-t="paused"></p><button class="main" id="resume" data-t="resume"></button><button id="pSet" data-t="settings"></button><button id="pHome" data-t="home"></button><button id="pNew" data-t="discard"></button></dialog>
 <dialog id="dWin" aria-labelledby="hWin"><h2 id="hWin" data-t="won"></h2><p id="res"></p><button class="main" id="again" data-t="again"></button><button id="wHome" data-t="home"></button></dialog>
@@ -730,7 +731,7 @@ const HINT_WAIT=30; // vihjeen odotusaika sekunteina
 const SIZES={4:[2,2],6:[2,3],9:[3,3],16:[4,4]},ORDER=[4,6,9,16]; // laatikon rivit ja sarakkeet
 const CLUES={4:[10,8,6],6:[22,17,13]}; // valmiit numerot, ekspertti tulee pankista
 const T={
-fi:{cont:'Jatka',start:'Aloita',open:t=>`Kesken, aika ${t}`,kinds:{4:'Pieni ja nopea',6:'Keskikokoinen',9:'Perinteinen sudoku',16:'Suuri'},level:'Vaikeustaso',close:'Sulje',discard:'Hylkää ja aloita uusi',stats:'Tilasto',settings:'Asetukset',lang:'Kieli',theme:'Teema',skins:{rasp:'Vadelma',forest:'Metsä',sea:'Meri',sun:'Aurinko',paper:'Paperi',night:'Yö'},showErr:'Näytä virheet heti',errNote:'Pelejä ei tilastoida, kun tämä on päällä.',reset:'Nollaa tilasto',sure:'Oletko varma?',resetText:'Ratkaistut pelit, ennätykset ja keskiajat poistetaan pysyvästi. Keskeneräiset pelit ja asetukset säilyvät.',cancel:'Peruuta',update:'Tarkista päivitykset',version:v=>`Versio ${v}`,checking:'Tarkistetaan…',latest:v=>`Sinulla on uusin versio, ${v}.`,getNew:v=>`Lataa versio ${v}`,isNew:'Uusi versio on saatavilla. Lataa se ja asenna vanhan päälle.',updErr:'Tarkistus ei onnistunut. Tarkista nettiyhteys ja kokeile uudelleen.',noStats:'Tilasto on tyhjä',
+fi:{cont:'Jatka',start:'Aloita',open:t=>`Kesken, aika ${t}`,kinds:{4:'Pieni ja nopea',6:'Keskikokoinen',9:'Perinteinen sudoku',16:'Suuri'},level:'Vaikeustaso',close:'Sulje',discard:'Hylkää ja aloita uusi',stats:'Tilasto',settings:'Asetukset',lang:'Kieli',theme:'Teema',skins:{rasp:'Vadelma',forest:'Metsä',sea:'Meri',sun:'Aurinko',paper:'Paperi',night:'Yö'},showErr:'Näytä virheet heti',errNote:'Pelejä ei tilastoida, kun tämä on päällä.',reset:'Nollaa tilasto',sure:'Oletko varma?',resetText:'Ratkaistut pelit, ennätykset ja keskiajat poistetaan pysyvästi. Keskeneräiset pelit ja asetukset säilyvät.',cancel:'Peruuta',update:'Tarkista päivitykset',version:v=>`Versio ${v}`,updTitle:'Päivitys',updDo:'Päivitä',retry:'Yritä uudelleen',checking:'Tarkistetaan…',loading:'Ladataan päivitystä…',latest:v=>`Sinulla on uusin versio (${v}).`,isNew:v=>`Uusi versio ${v} on saatavilla. Peli sulkeutuu asennuksen ajaksi. Avaa se sitten uudelleen, niin voit jatkaa samasta kohdasta.`,confirm:'Hyväksy asennus puhelimen omassa ikkunassa. Jos puhelin kysyy lupaa asentaa sovelluksia Sudokusta, salli se.',offline:'Päivityksiä ei voitu tarkistaa. Katso, että puhelin on verkossa.',failed:'Päivitys ei onnistunut. Peli toimii entiseen tapaan.',updWeb:'Tämä on selainversio. Päivitykset haetaan puhelimeen asennetussa pelissä.',noStats:'Tilasto on tyhjä',
  home:'Etusivulle',pause:'Tauko',paused:'Kello on pysäytetty ja peli tallessa.',resume:'Jatka',won:'Ratkaistu!',again:'Uusi samanlainen peli',undo:'Kumoa',notes:'Muistiinpano',hint:'Vihje',erase:'Pyyhi',fit:'Koko ruudukko',grid:'Sudokuruudukko',
  levels:['Helppo','Keskitaso','Vaikea','Ekspertti'],
  solved:'Ratkaistu',rate:'Pelatuista',streak:'Päivää putkeen',best:'Paras',avg:'Keskiaika',
@@ -738,7 +739,7 @@ fi:{cont:'Jatka',start:'Aloita',open:t=>`Kesken, aika ${t}`,kinds:{4:'Pieni ja n
  hBox:d=>`Tässä laatikossa numero ${d} sopii vain tähän.`,hRow:(d,i)=>`Rivillä ${i} numero ${d} sopii vain tähän.`,hCol:(d,i)=>`Sarakkeessa ${i} numero ${d} sopii vain tähän.`,hOnly:d=>`Tähän ruutuun sopii enää vain ${d}.`,hHard:d=>`Tähän tulee ${d}. Sen päättely vaatii muistiinpanoja.`,hBad:d=>`Tässä ruudussa ${d} on väärin. Pyyhi se ensin.`,
  result:(l,t,e,h)=>`${l}, aika ${t}. Virheitä ${e}${h===null?'':`, vihjeitä ${h}`}.`,rec:o=>`Uusi ennätys! Edellinen oli ${o}.`,rec1:'Tason ensimmäinen ennätys!',recIs:o=>`Ennätyksesi on ${o}.`,noRec:'Ennätys tallentuu, kun ratkaiset ilman vihjeitä.',noStat:'Peliä ei tilastoitu, koska virheet näytettiin heti.',
  cell:(r,c)=>`Rivi ${r}, sarake ${c}: `,bad:', virhe',noted:'muistiinpanot ',empty:'tyhjä',key:(d,n)=>`Numero ${d}, ${n} jäljellä`,inNotes:', muistiinpanoissa',wait:n=>`Vihje, odota ${n} s`},
-en:{cont:'Continue',start:'Start',open:t=>`In progress, time ${t}`,kinds:{4:'Small and quick',6:'Medium size',9:'Classic sudoku',16:'Large'},level:'Difficulty',close:'Close',discard:'Discard and start new',stats:'Statistics',settings:'Settings',lang:'Language',theme:'Theme',skins:{rasp:'Raspberry',forest:'Forest',sea:'Sea',sun:'Sun',paper:'Paper',night:'Night'},showErr:'Show mistakes right away',errNote:'Games don’t count in statistics while this is on.',reset:'Reset statistics',sure:'Are you sure?',resetText:'Solved games, records and averages are deleted for good. Unfinished games and settings stay.',cancel:'Cancel',update:'Check for updates',version:v=>`Version ${v}`,checking:'Checking…',latest:v=>`You have the latest version, ${v}.`,getNew:v=>`Download version ${v}`,isNew:'A new version is available. Download it and install it over this one.',updErr:'The check failed. Check your connection and try again.',noStats:'No statistics yet',
+en:{cont:'Continue',start:'Start',open:t=>`In progress, time ${t}`,kinds:{4:'Small and quick',6:'Medium size',9:'Classic sudoku',16:'Large'},level:'Difficulty',close:'Close',discard:'Discard and start new',stats:'Statistics',settings:'Settings',lang:'Language',theme:'Theme',skins:{rasp:'Raspberry',forest:'Forest',sea:'Sea',sun:'Sun',paper:'Paper',night:'Night'},showErr:'Show mistakes right away',errNote:'Games don’t count in statistics while this is on.',reset:'Reset statistics',sure:'Are you sure?',resetText:'Solved games, records and averages are deleted for good. Unfinished games and settings stay.',cancel:'Cancel',update:'Check for updates',version:v=>`Version ${v}`,updTitle:'Update',updDo:'Update',retry:'Try again',checking:'Checking…',loading:'Downloading the update…',latest:v=>`You have the latest version (${v}).`,isNew:v=>`Version ${v} is available. The game closes while it installs. Open it again afterwards to continue where you left off.`,confirm:'Accept the installation in the phone’s own window. If the phone asks for permission to install apps from Sudoku, allow it.',offline:'Could not check for updates. See that the phone is online.',failed:'The update did not succeed. The game works as before.',updWeb:'This is the browser version. Updates are for the game installed on a phone.',noStats:'No statistics yet',
  home:'Home',pause:'Paused',paused:'The clock is stopped and your game is saved.',resume:'Resume',won:'Solved!',again:'New game like this',undo:'Undo',notes:'Notes',hint:'Hint',erase:'Erase',fit:'Whole grid',grid:'Sudoku grid',
  levels:['Easy','Medium','Hard','Expert'],
  solved:'Solved',rate:'Of games played',streak:'Days in a row',best:'Best',avg:'Average',
@@ -842,17 +843,32 @@ function drawHome(){
   $('th').innerHTML=`<tr><th scope="col">${L.level}</th><th scope="col">${L.solved}</th><th scope="col">${L.best}</th><th scope="col">${L.avg}</th></tr>`;
   $('tb').innerHTML=L.levels.map((l,i)=>{const s=stat(pref.stat,i);return`<tr><th scope="row">${l}</th><td>${s.solved}</td><td>${s.best?clock(s.best):'–'}</td><td>${s.solved?clock(s.time/s.solved):'–'}</td></tr>`}).join('');
 }
-// Päivitykset: Android-sovellus hakee tiedon GitHubista. Selaimessa sivu on itse uusin versio,
-// joten nappi vain kertoo sen. Pidä VERSION samana kuin sovelluksen versionName.
-const VERSION='1.0.6';
-let update={state:'idle'};
-function drawUpdate(){
-  const v=window.SudokuApp?.version()??VERSION,fresh=update.state==='new';
-  $('bUpdate').disabled=update.state==='checking';$('bUpdate').classList.toggle('main',fresh);
-  $('bUpdate').textContent=update.state==='checking'?L.checking:fresh?L.getNew(update.version):L.update;
-  $('upd').textContent=fresh?L.isNew:update.state==='latest'?L.latest(v):update.state==='error'?L.updErr:L.version(v);
+// Päivitykset kuten Pasianssissa: Android-sovellus etsii uuden julkaisun GitHubista, kun pelaaja painaa asetusten nappia, ja antaa sen puhelimen asennettavaksi.
+// VERSION näkyy selaimessa. Pidä se samana kuin sovelluksen versionName.
+const VERSION='1.0.7',app=window.SudokuApp?.installUpdate?window.SudokuApp:null,version=app?app.version():VERSION;
+let update=null,latest=''; // avoimen päivitysikkunan tila tai null, ja GitHubin uusin versio
+function newer(a,b){
+  const x=a.split('.').map(Number),y=b.split('.').map(Number);
+  for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}
+  return false;
 }
-window.sudokuUpdate=(state,version)=>{update={state,version};drawUpdate()};
+const hasUpdate=()=>!!app&&/^\d+(\.\d+)*$/.test(latest)&&newer(latest,version);
+function drawUpdate(){
+  $('bUpdate').textContent=L.update;$('upd').textContent=L.version(version);
+  if(!update)return;
+  const{state,percent}=update;
+  $('pUpd').textContent={web:L.updWeb,checking:L.checking,latest:L.latest(version),offline:L.offline,offer:L.isNew(latest),progress:L.loading+(percent>=0?` ${percent} %`:''),confirm:L.confirm,failed:L.failed}[state];
+  $('updGo').hidden=!['offline','offer','confirm','failed'].includes(state);$('updGo').textContent=state==='offer'?L.updDo:L.retry;
+}
+function updateTo(state,percent){update={state,percent};drawUpdate();if(!$('dUpdate').open)show('dUpdate')}
+function checkUpdate(){if(!app)return updateTo('web');updateTo('checking');app.checkUpdate()}
+function installUpdate(){updateTo('progress');app.installUpdate()}
+// Android kutsuu. Tilat: latest (version), offline, progress (percent), confirm, cancelled, failed.
+window.sudokuUpdate=e=>{
+  if(!update||!$('dUpdate').open||(e.state==='latest'||e.state==='offline')&&update.state!=='checking')return; // ikkuna suljettiin tai siinä on jo muuta
+  if(e.state==='latest')latest=e.version;
+  updateTo(e.state==='latest'?hasUpdate()?'offer':'latest':e.state==='cancelled'?'offer':e.state,e.percent);
+};
 function resetStats(){
   stats={by:{},streak:0,last:''};store(STAT,stats);try{localStorage.removeItem(REC)}catch{}
   // Keskeneräiset pelit lasketaan pelatuiksi uudelleen seuraavasta siirrosta.
@@ -1037,8 +1053,10 @@ function start(kept){
   let fromPause=false;
   $('pSet').onclick=()=>{fromPause=true;drawHome();hide('dPause');show('dSet')};
   $('dPause').addEventListener('close',()=>{if(!fromPause)$('board').classList.remove('hide')});
-  $('bUpdate').onclick=()=>{if(!window.SudokuApp)return window.sudokuUpdate('latest');if(update.state==='new')return window.SudokuApp.openUpdate();window.sudokuUpdate('checking');window.SudokuApp.checkUpdate()};
-  let asking=false;
+  let asking=false; // asetuksista avattu ikkuna palaa asetuksiin
+  $('bUpdate').onclick=()=>{asking=true;hide('dSet');checkUpdate()};
+  $('updGo').onclick=()=>update.state==='offline'?checkUpdate():installUpdate();
+  $('dUpdate').addEventListener('close',()=>{update=null;if(asking){asking=false;show('dSet')}});
   $('bReset').onclick=()=>{asking=true;hide('dSet');show('dReset');$('resetNo').focus()};
   $('resetYes').onclick=()=>{resetStats();hide('dReset')};$('resetNo').onclick=()=>hide('dReset');
   $('dReset').addEventListener('close',()=>{asking=false;show('dSet')});

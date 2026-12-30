@@ -36,7 +36,7 @@ keyAlias=…
 keyPassword=…
 ```
 
-Uusi versio: nosta `versionCode` ja `versionName`, vaihda sama versio tiedoston `web/index.html` vakioon `VERSION`, lisää APK kansioon `apk/` ja päivitä `apk/latest.json`, josta sovellus tarkistaa päivitykset.
+Uusi versio: nosta `versionCode` ja `versionName`, vaihda sama versio tiedoston `web/index.html` vakioon `VERSION`, ja tee GitHub-julkaisu tagilla `Sudoku-<versio>`, jossa APK on mukana. Sovellus löytää julkaisun, lataa APK:n ja pyytää puhelinta asentamaan sen. Lisää APK myös kansioon `apk/` ja päivitä `apk/latest.json`: versiot 1.0.4–1.0.5 tarkistavat päivitykset sieltä.
 
 Päivitys asentuu vanhan version päälle vain, jos se on allekirjoitettu samalla avaimella.
 
